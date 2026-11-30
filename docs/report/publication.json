@@ -1,8 +1,8 @@
 {
-  "catalog_sha256": "de0ac4a5cf7b4a684ab99019286255998810a5a8eb9314e66fcad341be99f194",
+  "catalog_sha256": "aa75c1a18c1f3a722031f51802ab3caffdd8cf2064e155cf518da40ec30f1d21",
   "values": {
-    "CatalogCount": "10,143",
-    "CatalogLatest": "2026-11-27",
+    "CatalogCount": "10,145",
+    "CatalogLatest": "2026-11-29",
     "MeanMagnitude": "3.21",
     "LargeFive": "393",
     "LargeSeven": "6",
