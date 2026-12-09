@@ -1,12 +1,12 @@
 {
-  "catalog_sha256": "d8cd28ddcf40bc213cec3d2f4c8f9f8fb7362382659a282b2b87164bb73befa2",
+  "catalog_sha256": "72ae2328b14cdaabc719901aafae5f781d5629c9b067465cea26d70fa78207ef",
   "values": {
-    "CatalogCount": "10,170",
-    "CatalogLatest": "2026-12-07",
+    "CatalogCount": "10,172",
+    "CatalogLatest": "2026-12-08",
     "MeanMagnitude": "3.21",
     "LargeFive": "393",
     "LargeSeven": "6",
-    "ShallowPercent": "73.4",
+    "ShallowPercent": "73.3",
     "RawB": "0.35",
     "RawMc": "2.4",
     "FixedB": "0.73",
