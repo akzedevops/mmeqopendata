@@ -44,7 +44,7 @@ def main():
     if not reports or reports[0]["conclusion"] != "success":
         raise ValueError("Latest report deployment did not succeed")
     published = fetch_json(f"{args.site.rstrip('/')}/report/publication.json")
-    expected = hashlib.sha256(Path(args.catalog).read_bytes()).hexdigest()
+    expected = hashlib.sha256(Path(args.catalog).read_bytes().replace(b"\r\n", b"\n")).hexdigest()
     if published.get("catalog_sha256") != expected:
         raise ValueError("Published report does not match the current catalog")
     print("Scheduled heartbeats and published catalog hash are current")

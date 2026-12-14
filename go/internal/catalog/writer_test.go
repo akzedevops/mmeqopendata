@@ -401,7 +401,10 @@ func TestProductionCombinedJSONRoundTrip(t *testing.T) {
 	if err != nil {
 		t.Skipf("production combined JSON not available: %v", err)
 	}
-	recs := loadCombinedRecords(path)
+	recs, err := loadCombinedRecords(path)
+	if err != nil {
+		t.Fatalf("loadCombinedRecords: %v", err)
+	}
 	if len(recs) == 0 {
 		t.Fatal("decoded zero records from production combined JSON")
 	}
@@ -505,4 +508,3 @@ func TestMergeCombinedJSONNaNIDsNeverCollapse(t *testing.T) {
 		t.Errorf("expected 2 surviving NaN-id records, got %d:\n%s", c, got)
 	}
 }
-

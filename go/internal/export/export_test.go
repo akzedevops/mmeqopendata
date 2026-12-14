@@ -2,10 +2,12 @@ package export
 
 import (
 	"encoding/json"
+	"fmt"
 	"net/http"
 	"net/http/httptest"
 	"os"
 	"path/filepath"
+	"reflect"
 	"strconv"
 	"strings"
 	"testing"
@@ -19,74 +21,76 @@ func date(y int, m time.Month, d int) time.Time {
 	return time.Date(y, m, d, 0, 0, 0, 0, time.UTC)
 }
 
-func TestAddMonthClamped(t *testing.T) {
-	cases := []struct{ in, want time.Time }{
-		{date(2026, time.January, 31), date(2026, time.February, 28)}, // relativedelta clamp
-		{date(2024, time.January, 31), date(2024, time.February, 29)}, // leap year
-		{date(2026, time.March, 31), date(2026, time.April, 30)},
-		{date(2026, time.January, 15), date(2026, time.February, 15)}, // no clamp needed
-		{date(2026, time.December, 5), date(2027, time.January, 5)},   // year rollover
-	}
-	for _, c := range cases {
-		if got := addMonthClamped(c.in); !got.Equal(c.want) {
-			t.Errorf("addMonthClamped(%s) = %s, want %s",
-				c.in.Format(dateLayout), got.Format(dateLayout), c.want.Format(dateLayout))
-		}
-	}
-}
-
 func TestDateRanges(t *testing.T) {
-	t.Run("multi-month", func(t *testing.T) {
-		// last event 2026-04-20 -> current walks Apr 21, May 21, Jun 21, Jul 21;
-		// Jul 21 > 2026-07-02 so July is NOT fetched (the stepped day-of-month
-		// governs inclusion, exactly like Python's `while current <= end_date`).
-		got := dateRanges(date(2026, time.April, 20), date(2026, time.July, 2))
-		want := []monthRange{
-			{2026, 4, "2026-04-01", "2026-04-30"},
-			{2026, 5, "2026-05-01", "2026-05-31"},
-			{2026, 6, "2026-06-01", "2026-06-30"},
-		}
-		if len(got) != len(want) {
-			t.Fatalf("got %d ranges %v, want %d", len(got), got, len(want))
-		}
-		for i := range want {
-			if got[i] != want[i] {
-				t.Errorf("range[%d] = %+v, want %+v", i, got[i], want[i])
+	cases := []struct {
+		name         string
+		last, cutoff time.Time
+		want         []monthRange
+	}{
+		{
+			"nonfirst cursor includes final month",
+			date(2026, time.April, 20), date(2026, time.July, 2),
+			[]monthRange{
+				{2026, 4, "2026-04-01", "2026-04-30"},
+				{2026, 5, "2026-05-01", "2026-05-31"},
+				{2026, 6, "2026-06-01", "2026-06-30"},
+				{2026, 7, "2026-07-01", "2026-07-31"},
+			},
+		},
+		{
+			"month rollover refetches prior cutoff month",
+			date(2026, time.July, 1), date(2026, time.July, 2),
+			[]monthRange{
+				{2026, 6, "2026-06-01", "2026-06-30"},
+				{2026, 7, "2026-07-01", "2026-07-31"},
+			},
+		},
+		{
+			"leap day",
+			date(2024, time.February, 29), date(2024, time.March, 1),
+			[]monthRange{
+				{2024, 2, "2024-02-01", "2024-02-29"},
+				{2024, 3, "2024-03-01", "2024-03-31"},
+			},
+		},
+		{
+			"December to January",
+			date(2025, time.December, 31), date(2026, time.January, 2),
+			[]monthRange{
+				{2025, 12, "2025-12-01", "2025-12-31"},
+				{2026, 1, "2026-01-01", "2026-01-31"},
+			},
+		},
+		{
+			"future cursor returns previous and current cutoff months",
+			date(2026, time.December, 31), date(2026, time.July, 2),
+			[]monthRange{
+				{2026, 6, "2026-06-01", "2026-06-30"},
+				{2026, 7, "2026-07-01", "2026-07-31"},
+			},
+		},
+		{
+			"floor at configured start year",
+			date(config.StartYear-1, time.December, 31), date(config.StartYear, time.February, 2),
+			[]monthRange{
+				{config.StartYear, 1, fmt.Sprintf("%04d-01-01", config.StartYear), fmt.Sprintf("%04d-01-31", config.StartYear)},
+				{config.StartYear, 2, fmt.Sprintf("%04d-02-01", config.StartYear), fmt.Sprintf("%04d-02-28", config.StartYear)},
+			},
+		},
+	}
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			got := dateRanges(tc.last, tc.cutoff)
+			if len(got) != len(tc.want) {
+				t.Fatalf("got %d ranges %v, want %d", len(got), got, len(tc.want))
 			}
-		}
-	})
-
-	t.Run("last window is not clamped to endDate", func(t *testing.T) {
-		// current = Jul 1 <= Jul 2 -> the July window runs to Jul 31 even though
-		// endDate is Jul 2; Python never clamps (the validation cutoff filters).
-		got := dateRanges(date(2026, time.June, 30), date(2026, time.July, 2))
-		want := monthRange{2026, 7, "2026-07-01", "2026-07-31"}
-		if len(got) != 1 || got[0] != want {
-			t.Errorf("got %v, want [%+v]", got, want)
-		}
-	})
-
-	t.Run("empty when up to date", func(t *testing.T) {
-		if got := dateRanges(date(2026, time.July, 2), date(2026, time.July, 2)); len(got) != 0 {
-			t.Errorf("expected no ranges, got %v", got)
-		}
-		if got := dateRanges(date(2026, time.July, 3), date(2026, time.July, 2)); len(got) != 0 {
-			t.Errorf("expected no ranges when last > end, got %v", got)
-		}
-	})
-
-	t.Run("day-31 stepping does not skip February", func(t *testing.T) {
-		// current starts at Jan 31; naive AddDate would jump Jan 31 -> Mar 3 and
-		// emit no February window. relativedelta semantics keep Feb.
-		got := dateRanges(date(2026, time.January, 30), date(2026, time.March, 1))
-		var months []int
-		for _, r := range got {
-			months = append(months, r.Month)
-		}
-		if len(got) != 2 || got[0].Month != 1 || got[1].Month != 2 {
-			t.Errorf("expected [Jan Feb], got months %v (%v)", months, got)
-		}
-	})
+			for i := range tc.want {
+				if got[i] != tc.want[i] {
+					t.Errorf("range[%d] = %+v, want %+v", i, got[i], tc.want[i])
+				}
+			}
+		})
+	}
 }
 
 func TestLastUpdatedDate(t *testing.T) {
@@ -290,6 +294,258 @@ func TestRunEndToEnd(t *testing.T) {
 	}
 	if len(payload.Earthquakes) != 3 {
 		t.Errorf("combined JSON has %d events, want 3 (m1,m2,j1)", len(payload.Earthquakes))
+	}
+}
+
+func TestRunRetainsBackfillAndRetriesFailedMonth(t *testing.T) {
+	byFrom := map[string][]map[string]any{
+		"2026-05-01": {v2Event("fresh", "2026-05-20T01:00:00Z", 22.0, 96.1, 12, 4.5, "Fresh")},
+		"2026-07-01": {v2Event("later", "2026-07-01T01:00:00Z", 22.5, 96.1, 12, 4.5, "July")},
+	}
+	srv := fakeV2(t, byFrom, map[string]bool{"2026-06-01": true})
+	defer srv.Close()
+
+	dir := t.TempDir()
+	for _, sub := range exportSubdirs {
+		if err := os.MkdirAll(filepath.Join(dir, sub), 0o755); err != nil {
+			t.Fatal(err)
+		}
+	}
+	backfill := []catalog.Quake{{
+		ID: "backfill", Time: date(2026, time.May, 31),
+		Latitude: 21.0, Longitude: 96.0, Depth: 10, Mag: 4.0,
+		TimeUTC: "2026-05-31 23:59:00", TimeMMT: "2026-06-01 06:29:00",
+		Extra: map[string]any{"location": "Backfilled"},
+	}}
+	monthlyCSV := filepath.Join(dir, "csv", "monthly", "earthquakes_2026_05.csv")
+	if err := catalog.WriteMonthlyCSV(backfill, monthlyCSV, catalog.DefaultColumns); err != nil {
+		t.Fatal(err)
+	}
+	if err := catalog.WriteJSON(backfill, filepath.Join(dir, "json", "monthly", "earthquakes_2026_05.json")); err != nil {
+		t.Fatal(err)
+	}
+	combinedCSV := filepath.Join(dir, "csv", "combined", "earthquakes_combined.csv")
+	if err := os.WriteFile(combinedCSV, []byte("id,time_utc\nbackfill,2026-04-30 00:00:00\n"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	opts := Options{
+		BaseURL: srv.URL, ExportDir: dir, DataDir: filepath.Join(dir, "no-such-data"),
+		Workers: 2, Route: "v2",
+		Now: func() time.Time { return time.Date(2026, time.July, 2, 12, 0, 0, 0, time.UTC) },
+	}
+	if err := Run(opts); err == nil {
+		t.Fatal("partial month failures must return an error")
+	}
+	for _, ext := range []string{"csv", "json"} {
+		for group, name := range map[string]string{"monthly": "2026_07", "yearly": "2026", "combined": "combined"} {
+			file := filepath.Join(dir, ext, group, "earthquakes_"+name+"."+ext)
+			b, err := os.ReadFile(file)
+			if err != nil || strings.Contains(string(b), "later") != (group == "monthly") {
+				t.Fatalf("July should be in monthly stores only after a June error: %s (%v)", file, err)
+			}
+		}
+	}
+	for _, store := range []string{
+		"csv/monthly/earthquakes_2026_05.csv",
+		"json/monthly/earthquakes_2026_05.json",
+		"csv/combined/earthquakes_combined.csv",
+		"json/combined/earthquakes_combined.json",
+	} {
+		b, err := os.ReadFile(filepath.Join(dir, store))
+		if err != nil {
+			t.Fatal(err)
+		}
+		if !strings.Contains(string(b), "backfill") {
+			t.Errorf("%s lost backfill: %s", store, b)
+		}
+	}
+	if got := dateRanges(lastUpdatedDate(combinedCSV), date(2026, time.July, 1)); len(got) == 0 || got[0].Month != int(time.May) {
+		t.Errorf("failed June must remain retryable; next ranges = %v", got)
+	}
+	before, err := os.ReadFile(monthlyCSV)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := Run(opts); err == nil {
+		t.Fatal("repeat partial run must still return an error")
+	}
+	after, err := os.ReadFile(monthlyCSV)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if string(before) != string(after) {
+		t.Errorf("repeat run is not idempotent\nbefore: %s\nafter: %s", before, after)
+	}
+}
+
+func TestRunPreservesFreshFieldsAndStoredBackfillsOnReplay(t *testing.T) {
+	freshRecord := func(id, timeAdded, mag string) map[string]any {
+		return map[string]any{
+			"latitude": "21.0", "longitude": "96.0", "depth": "10.0", "mag": mag,
+			"magType": "mb", "nst": "", "gap": "", "dmin": "", "rms": "", "net": "th",
+			"id": id, "updated": "", "location": "Test", "place": "", "country": "Myanmar",
+			"continent": "Asia", "type": "earthquake", "timeAdded": timeAdded,
+			"timestamp": "", "locationInferred": "", "state": "", "initialPosition": "",
+			"shakemapURL": "", "shakemapLastUpdated": "",
+			"time": "2026-05-20T01:00:00Z",
+		}
+	}
+	var fresh []map[string]any
+	for _, r := range []map[string]any{
+		freshRecord("fresh", "00123", "4.0"),
+		freshRecord("revised", "00124", "4.1"),
+	} {
+		fresh = append(fresh, r)
+	}
+	failJune := true
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.URL.Path != "/api/v2/export" {
+			http.NotFound(w, r)
+			return
+		}
+		from := r.URL.Query().Get("from")
+		if from == "2026-06-01" && failJune {
+			http.Error(w, "partial fetch", http.StatusBadRequest)
+			return
+		}
+		var events []map[string]any
+		if from == "2026-05-01" {
+			events = fresh
+		}
+		_ = json.NewEncoder(w).Encode(map[string]any{
+			"meta":        map[string]any{"total": len(events), "limit": 10000, "offset": 0},
+			"earthquakes": events,
+		})
+	}))
+	defer srv.Close()
+
+	dir := t.TempDir()
+	combinedCSV := filepath.Join(dir, "csv", "combined", "earthquakes_combined.csv")
+	if err := os.MkdirAll(filepath.Dir(combinedCSV), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(combinedCSV, []byte("id,time_utc\nseed,2026-04-30 00:00:00\n"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	opts := Options{
+		BaseURL: srv.URL, ExportDir: dir, DataDir: filepath.Join(dir, "no-data"),
+		Workers: 1, Route: "export",
+		Now: func() time.Time { return time.Date(2026, time.July, 2, 12, 0, 0, 0, time.UTC) },
+	}
+	if err := Run(opts); err == nil {
+		t.Fatal("partial June fetch must fail")
+	}
+	failJune = false
+	if err := Run(opts); err != nil {
+		t.Fatal(err)
+	}
+
+	// A stored same-ID revision must lose to fresh; JSON-only and CSV-only
+	// backfills must each survive without being stacked as duplicate rows.
+	monthlyJSON := filepath.Join(dir, "json", "monthly", "earthquakes_2026_05.json")
+	jsonOnly := catalog.Quake{ID: "json_only", Latitude: 21, Longitude: 96, Depth: 10, Mag: 4,
+		TimeUTC: "2026-05-21 01:00:00", TimeMMT: "2026-05-21 07:30:00",
+		Extra: map[string]any{"id": "json_only", "timeAdded": "00999", "state": ""}}
+	csvOnly := catalog.Quake{ID: "csv_only", Latitude: 22, Longitude: 97, Depth: 11, Mag: 4.2,
+		TimeUTC: "2026-05-20 01:00:00", TimeMMT: "2026-05-20 07:30:00",
+		Extra: map[string]any{"id": "csv_only", "timeAdded": "00555", "state": ""}}
+	if err := catalog.WriteMergedCSV([]catalog.Quake{csvOnly}, filepath.Join(dir, "csv", "monthly", "earthquakes_2026_05.csv"), catalog.DefaultColumns); err != nil {
+		t.Fatal(err)
+	}
+	if err := catalog.MergeCombinedJSON(monthlyJSON, []catalog.Quake{jsonOnly}, monthlyJSON); err != nil {
+		t.Fatal(err)
+	}
+	// Store a deliberately older same-ID revision in both monthly stores.
+	old := catalog.Quake{ID: "revised", Latitude: 21, Longitude: 96, Depth: 10, Mag: 9.9,
+		TimeUTC: "2026-05-20 01:00:00", TimeMMT: "2026-05-20 07:30:00",
+		Extra: map[string]any{"id": "revised", "timeAdded": "99999", "state": ""}}
+	if err := catalog.MergeCombinedJSON(monthlyJSON, []catalog.Quake{old}, monthlyJSON); err != nil {
+		t.Fatal(err)
+	}
+	if err := Run(opts); err != nil {
+		t.Fatal(err)
+	}
+
+	for _, rel := range []string{
+		"csv/monthly/earthquakes_2026_05.csv",
+		"csv/yearly/earthquakes_2026.csv",
+		"csv/combined/earthquakes_combined.csv",
+	} {
+		data, err := os.ReadFile(filepath.Join(dir, rel))
+		if err != nil {
+			t.Fatal(err)
+		}
+		header := strings.Split(strings.SplitN(string(data), "\n", 2)[0], ",")
+		if len(header) != 32 {
+			t.Errorf("%s has %d fields, want 32: %v", rel, len(header), header)
+		}
+		for _, token := range []string{"00123", "00555", "00999"} {
+			if !strings.Contains(string(data), token) {
+				t.Errorf("%s lost string field %s", rel, token)
+			}
+		}
+	}
+	combinedJSON := filepath.Join(dir, "json", "combined", "earthquakes_combined.json")
+	payload, err := catalog.ReadMonthlyJSON(combinedJSON)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(payload) != 4 {
+		t.Fatalf("combined has %d rows, want 4", len(payload))
+	}
+	for _, r := range payload {
+		if state, ok := r.Extra["state"]; !ok || state != "" {
+			t.Errorf("%v lost all-empty state: %#v", r.ID, r.Extra["state"])
+		}
+		if r.ID == "fresh" && r.Extra["timeAdded"] != "00123" {
+			t.Errorf("fresh timeAdded coerced: %#v", r.Extra["timeAdded"])
+		}
+		if r.ID == "revised" && r.Mag != 4.1 {
+			t.Errorf("stored older revision won: %#v", r)
+		}
+	}
+	before, err := os.ReadFile(combinedJSON)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := Run(opts); err != nil {
+		t.Fatal(err)
+	}
+	after, err := os.ReadFile(combinedJSON)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !reflect.DeepEqual(before, after) {
+		t.Error("replay changed the combined JSON")
+	}
+}
+
+func TestRunRejectsCorruptMonthlyJSON(t *testing.T) {
+	dir := t.TempDir()
+	combinedCSV := filepath.Join(dir, "csv", "combined", "earthquakes_combined.csv")
+	if err := os.MkdirAll(filepath.Dir(combinedCSV), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(combinedCSV, []byte("id,time_utc\nseed,2026-05-20 00:00:00\n"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	monthlyJSON := filepath.Join(dir, "json", "monthly", "earthquakes_2026_05.json")
+	if err := os.MkdirAll(filepath.Dir(monthlyJSON), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(monthlyJSON, []byte(`{"earthquakes": [`), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	srv := fakeV2(t, map[string][]map[string]any{}, nil)
+	defer srv.Close()
+	err := Run(Options{BaseURL: srv.URL, ExportDir: dir, DataDir: filepath.Join(dir, "none"),
+		Route: "v2", Now: func() time.Time { return time.Date(2026, time.July, 2, 12, 0, 0, 0, time.UTC) }})
+	if err == nil || !strings.Contains(err.Error(), "stored monthly") {
+		t.Fatalf("corrupt store must fail clearly, got %v", err)
+	}
+	preserved, readErr := os.ReadFile(monthlyJSON)
+	if readErr != nil || string(preserved) != `{"earthquakes": [` {
+		t.Errorf("corrupt store was changed: %q, %v", preserved, readErr)
 	}
 }
 

@@ -45,15 +45,40 @@ def _grade(composite: float) -> str:
     return "Low"
 
 
+_SIZE_FIELDS = ("height_m", "capacity_mw", "total_storage_mcm")
+_SIZE_FACTORS = (0.3, 0.02, 0.005)
+
+
 def _dam_size(dam) -> tuple:
-    """Parse (height_m, capacity_mw, total_storage_mcm) from a dam row, 0 if missing."""
+    """Parse finite, nonnegative size values; preserve missing values as NaN."""
     vals = []
-    for key in ("height_m", "capacity_mw", "total_storage_mcm"):
+    for key in _SIZE_FIELDS:
         try:
-            vals.append(float(dam.get(key) or 0))
+            value = float(dam.get(key))
         except (ValueError, TypeError):
-            vals.append(0)
+            value = float("nan")
+        vals.append(value if math.isfinite(value) and value >= 0 else float("nan"))
     return tuple(vals)
+
+
+def _exposure_score_bounds(dam) -> tuple:
+    """Return deterministic (lower, upper, missing fields) exposure bounds.
+
+    Known values, including legitimate zeros, contribute to both endpoints.
+    Missing fields contribute nothing to the lower endpoint and permit the
+    existing score cap of 10 at the upper endpoint. These are sensitivity
+    bounds, not statistical confidence intervals.
+    """
+    values = _dam_size(dam)
+    missing = [key for key, value in zip(_SIZE_FIELDS, values) if not math.isfinite(value)]
+    known_contribution = sum(
+        value * factor
+        for value, factor in zip(values, _SIZE_FACTORS)
+        if math.isfinite(value)
+    )
+    lower = min(10.0, known_contribution / 5)
+    upper = 10.0 if missing else lower
+    return lower, upper, missing
 
 
 def _component_scores(pga: float, dist_fault: float, dist_to_major: float, dam) -> tuple:
@@ -65,8 +90,7 @@ def _component_scores(pga: float, dist_fault: float, dist_to_major: float, dam) 
     seismic_score = min(10, pga / 0.05 * 10)
     fault_score = min(10, 10 / max(1, dist_fault / 10)) if not math.isnan(dist_fault) else 5
     prox_score = min(10, 10 / max(1, dist_to_major / 50))
-    h, c, s = _dam_size(dam)
-    exposure_score = min(10, (h * 0.3 + c * 0.02 + s * 0.005) / 5)
+    exposure_score, _, _ = _exposure_score_bounds(dam)
     return seismic_score, fault_score, prox_score, exposure_score
 
 
@@ -184,6 +208,7 @@ def load_dams_df(path: Optional[str] = None) -> Optional[pd.DataFrame]:
                     "name": props.get("name", "Unnamed Dam"),
                     "status": props.get("status", ""),
                     "function": props.get("function", ""),
+                    "dam_type": props.get("dam_type", ""),
                     "capacity_mw": props.get("capacity_mw", ""),
                     "height_m": props.get("height_m", ""),
                     "river": props.get("river", ""),
@@ -446,13 +471,15 @@ def _smoothed_seismicity(
 ):
     """Grid-bin + Gaussian-smooth the declustered catalog into per-cell annual
     rates (events >= Mc/yr). Site-independent, so it is computed once and cached
-    on the catalog identity + grid params — cmd_report calls compute_hazard_curve
+    on source coordinates, magnitudes and grid parameters — cmd_report calls compute_hazard_curve
     once per dam (254x) and this O(cells^2) smoothing must not repeat (Kilo
     review of PR #38). Returns (cell_lat, cell_lon, annual_rate_cell), or None
-    when the (filtered) catalog is empty. Keyed on the ORIGINAL catalog object
+    when the (filtered) catalog is empty. Keyed on source contents
     so the per-dam calls (which pass the same df_dec) share one computation.
     """
-    key = (id(declustered_df), len(declustered_df), float(mc), float(catalog_years),
+    # Content keys handle in-place edits and Python object-id reuse across scenarios.
+    key = (declustered_df[["latitude", "longitude", "mag"]].to_numpy(dtype=float).tobytes(),
+           float(mc), float(catalog_years),
            cell_deg, smooth_sigma_km)
     cached = _SMOOTHED_CACHE.get(key)
     if cached is not None:
@@ -495,6 +522,17 @@ def _smoothed_seismicity(
     return result
 
 
+def magnitude_bins(mc, minimum, maximum, step, b):
+    """Return midpoint magnitudes and exact G-R mass for each bounded interval."""
+    start = max(mc, minimum)
+    if not np.isfinite([mc, minimum, maximum, step, b]).all() or step <= 0 or b <= 0 or start >= maximum:
+        raise ValueError("Invalid magnitude range, b-value or bin width")
+    lower = np.arange(start, maximum, step)
+    edges = np.append(lower[lower < maximum - 1e-12], maximum)
+    survival = 10.0 ** (-b * (edges - mc))
+    return (edges[:-1] + edges[1:]) / 2, -np.diff(survival)
+
+
 def compute_hazard_curve(
     site_lat: float,
     site_lon: float,
@@ -520,7 +558,7 @@ def compute_hazard_curve(
     a dam 1 km from any fault trace was assigned the recurrence of every M5-8
     event in the ~2,000x950 km catalog box at 1 km, inflating near-fault
     475-yr PGA to ~2.1-2.5 g vs ~1.0 g on-fault in the dedicated Myanmar PSHA
-    literature (Thant et al. 2023, Geoscience Letters). (2026-07-06 audit,
+    literature (Yang et al. 2023, Geoscience Letters). (2026-07-06 audit,
     finding C3 / spec 006.)
 
     Source model: declustered events >= mc are binned on a cell_deg grid;
@@ -561,10 +599,9 @@ def compute_hazard_curve(
     rate_by_r = np.zeros(len(r_centers))
     np.add.at(rate_by_r, r_idx, annual_rate_cell)
 
-    # --- Gutenberg-Richter magnitude bins anchored at mc ---
-    mags = np.arange(max(min_mag, mc), max_mag + delta_m, delta_m)
-    frac_bin = 10.0 ** (-b_val * (mags - mc)) - 10.0 ** (-b_val * (mags + delta_m - mc))
-    frac_bin = np.maximum(frac_bin, 0.0)
+    # Integrate only [max(min_mag, Mc), Mmax]. Retain the original GR rate
+    # above Mc without redistributing the omitted tails. Evaluate at midpoints.
+    mags, frac_bin = magnitude_bins(mc, min_mag, max_mag, delta_m, b_val)
 
     log_pga_targets = np.log(pga_levels)
     rates = np.zeros(len(pga_levels))
@@ -579,7 +616,7 @@ def compute_hazard_curve(
             eps = (log_pga_targets - math.log(pga_median)) / sigma_ln
             rates += lam_r * frac * norm.sf(eps)
 
-    prob_50yr = 1.0 - np.exp(-rates * 50)
+    prob_50yr = -np.expm1(-rates * 50)
     return pd.DataFrame({
         "pga_g": pga_levels,
         "annual_rate": rates,
@@ -657,7 +694,9 @@ def sensitivity_analysis(
             rjb_km = dist_fault if (not math.isnan(dist_fault) and dist_fault > 0) else dist_to_major
         vs30 = vs30_map.get(f"{dam['latitude']:.4f},{dam['longitude']:.4f}", 760.0)
         pga = estimate_pga(major_mag, major_depth, rjb_km, vs30=vs30)
-        per_dam_scores.append(_component_scores(pga, dist_fault, dist_to_major, dam))
+        base_scores = _component_scores(pga, dist_fault, dist_to_major, dam)
+        _lower, exposure_upper, _missing = _exposure_score_bounds(dam)
+        per_dam_scores.append((*base_scores, exposure_upper))
 
     rng = np.random.RandomState(42)
     results = []
@@ -666,9 +705,15 @@ def sensitivity_analysis(
         w_seismic, w_fault, w_prox, w_exp = w
 
         counts = {"Critical": 0, "High": 0, "Moderate": 0, "Low": 0}
-        for seismic_score, fault_score, prox_score, exposure_score in per_dam_scores:
-            composite = seismic_score * w_seismic + fault_score * w_fault + prox_score * w_prox + exposure_score * w_exp
+        upper_counts = {"Critical": 0, "High": 0, "Moderate": 0, "Low": 0}
+        for seismic_score, fault_score, prox_score, exposure_score, exposure_upper in per_dam_scores:
+            fixed_weight_score = (
+                seismic_score * w_seismic + fault_score * w_fault + prox_score * w_prox
+            )
+            composite = fixed_weight_score + exposure_score * w_exp
+            composite_upper = fixed_weight_score + exposure_upper * w_exp
             counts[_grade(composite)] += 1
+            upper_counts[_grade(composite_upper)] += 1
 
         results.append({
             "w_seismic": round(w_seismic, 3),
@@ -679,6 +724,10 @@ def sensitivity_analysis(
             "high": counts["High"],
             "moderate": counts["Moderate"],
             "low": counts["Low"],
+            "critical_upper": upper_counts["Critical"],
+            "high_upper": upper_counts["High"],
+            "moderate_upper": upper_counts["Moderate"],
+            "low_upper": upper_counts["Low"],
         })
 
     return pd.DataFrame(results)
@@ -690,6 +739,11 @@ def dam_risk_scores(
     a_val: float,
     mc: float,
 ) -> pd.DataFrame:
+    """Score dams with lower-endpoint legacy columns and explicit upper bounds.
+
+    Exposure bounds describe deterministic missing-data sensitivity, not
+    confidence intervals. Unknown sizes remain NaN in numeric exports.
+    """
     _log_effective_risk_config()
     dams_df = _load_dams_df()
     if dams_df is None or dams_df.empty:
@@ -730,24 +784,19 @@ def dam_risk_scores(
         vs30 = vs30_map.get(f"{dam['latitude']:.4f},{dam['longitude']:.4f}", 760.0)
         pga = estimate_pga(major_mag, major_depth, rjb_km, vs30=vs30)
 
-        nearby = eq_df[
-            ((eq_df["latitude"] - dam["latitude"]).abs() < 1.0)
-            & ((eq_df["longitude"] - dam["longitude"]).abs() < 1.0)
-        ]
-        if len(nearby) == 0:
-            nearby = eq_df
-
         seismic_score, fault_score, prox_score, exposure_score = _component_scores(
             pga, dist_fault, dist_to_major, dam
         )
+        _, exposure_upper, missing_size_fields = _exposure_score_bounds(dam)
         h, c, s = _dam_size(dam)
 
-        composite = (
+        fixed_weight_score = (
             seismic_score * RISK_WEIGHTS["seismic"]
             + fault_score * RISK_WEIGHTS["fault"]
             + prox_score * RISK_WEIGHTS["proximity"]
-            + exposure_score * RISK_WEIGHTS["exposure"]
         )
+        composite = fixed_weight_score + exposure_score * RISK_WEIGHTS["exposure"]
+        composite_upper = fixed_weight_score + exposure_upper * RISK_WEIGHTS["exposure"]
 
         return_period_m6 = compute_return_period(6.0, b_val, a_val, catalog_years)
 
@@ -755,6 +804,7 @@ def dam_risk_scores(
             "name": dam["name"],
             "status": dam["status"],
             "function": dam["function"],
+            "dam_type": dam.get("dam_type", ""),
             "river": dam["river"],
             "state": dam["state"],
             "latitude": dam["latitude"],
@@ -771,8 +821,12 @@ def dam_risk_scores(
             "fault_score": round(fault_score, 1),
             "proximity_score": round(prox_score, 1),
             "exposure_score": round(exposure_score, 1),
+            "exposure_score_upper": round(exposure_upper, 1),
             "composite_risk": round(composite, 1),
+            "composite_risk_upper": round(composite_upper, 1),
             "risk_grade": _grade(composite),
+            "risk_grade_upper": _grade(composite_upper),
+            "missing_size_fields": "|".join(missing_size_fields),
             "return_period_m6_yrs": round(return_period_m6, 1),
         })
 

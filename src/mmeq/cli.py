@@ -218,11 +218,11 @@ def cmd_report(args) -> None:
             risk_df.to_csv(risk_csv, index=False)
             logging.info(f"Dam risk scores saved -> {risk_csv}")
             grades = risk_df["risk_grade"].value_counts()
-            print("\nDam Risk Assessment:")
+            print("\nInventory screening grades at lower exposure bound:")
             for g in ["Critical", "High", "Moderate", "Low"]:
                 if g in grades.index:
                     print(f"  {g}: {grades[g]} dams")
-            print(f"  Top risk: {risk_df.iloc[0]['name']} ({risk_df.iloc[0]['composite_risk']:.1f})")
+            print(f"  Highest lower score: {risk_df.iloc[0]['name']} ({risk_df.iloc[0]['composite_risk']:.1f})")
 
     if not args.no_validation:
         try:
@@ -245,9 +245,17 @@ def cmd_report(args) -> None:
     forecast_params = None
     if not args.no_forecast:
         logging.info("Running aftershock forecast...")
-        forecast_df, forecast_params = modified_omori_forecast(df, min_mag=3.0)
+        from mmeq.analysis.seismology import select_scenario_event
+        main = select_scenario_event(df)
+        cutoff = main.time_utc + pd.Timedelta(days=30)
+        if args.min_mag > 3 or df.time_utc.max() < cutoff:
+            logging.warning("Day-30 M>=3 diagnostic needs the full training window and magnitude coverage")
+        else:
+            forecast_df, forecast_params = modified_omori_forecast(
+                df, mainshock_time=main.time_utc, min_mag=3.0, as_of=cutoff
+            )
         if forecast_params:
-            print(f"\nAftershock Forecast (p={forecast_params['p']:.2f}):")
+            print(f"\nRegional day-30 hindcast, exploratory (p={forecast_params['p']:.2f}):")
             print(f"  Expected M>=3 in 7d: {forecast_params['expected_aftershocks_7d']:.0f}")
             print(f"  Expected M>=3 in 30d: {forecast_params['expected_aftershocks_30d']:.0f}")
             print(f"  Expected M>=3 in 90d: {forecast_params['expected_aftershocks_90d']:.0f}")
@@ -322,7 +330,7 @@ def cmd_report(args) -> None:
             a_value=a,
             mc=mc,
             output_path=os.path.join(args.output, "myanmar_earthquake_report.pdf"),
-            map_image=os.path.join(args.output, "earthquake_clusters.png") if not args.no_clusters else None,
+            map_image=None,
             cluster_image=os.path.join(args.output, "earthquake_clusters.png") if not args.no_clusters else None,
         )
         print(f"  PDF report: {args.output}/myanmar_earthquake_report.pdf")
@@ -343,7 +351,7 @@ def cmd_report(args) -> None:
             print(f"  Stress shadow (ΔCFS<0): {n_shad} dams")
             print(f"  Results: {coulomb_path}")
 
-    if not args.no_fragility:
+    if not args.no_fragility and risk_df is not None:
         from mmeq.analysis.fragility import compute_dam_fragilities
         logging.info("Computing dam fragility analysis...")
         frag_results = compute_dam_fragilities(risk_df)
@@ -351,12 +359,13 @@ def cmd_report(args) -> None:
             import json as _json
             frag_path = os.path.join(args.output, "dam_fragility.json")
             with open(frag_path, "w") as f:
-                _json.dump(frag_results, f, indent=2)
+                _json.dump(frag_results, f, indent=2, allow_nan=False)
             ds_counts = {}
             for r in frag_results:
                 ds = r["most_likely_damage"]
                 ds_counts[ds] = ds_counts.get(ds, 0) + 1
-            print("\nDam Fragility Analysis:")
+            print("\nIllustrative fragility by reported type:")
+            print(f"  Unclassified: {ds_counts.get(None, 0)} records")
             for ds in ["None", "Slight", "Moderate", "Extensive", "Complete"]:
                 print(f"  {ds}: {ds_counts.get(ds, 0)} dams")
             print(f"  Results: {frag_path}")
@@ -365,15 +374,14 @@ def cmd_report(args) -> None:
         # spec 006 / audit M7: the per-dam hazard-curve CSVs on the dashboard
         # were frozen pre-declustering artifacts no pipeline stage refreshed.
         from mmeq.analysis.dam_risk import compute_hazard_curve, load_dams_df
-        from mmeq.analysis.seismology import b_value as _bval, decluster_catalog
+        from mmeq.analysis.integrity import pga_at_475
 
         dams_df = load_dams_df()
         if dams_df is not None and not dams_df.empty:
             logging.info("Computing per-dam hazard curves (smoothed seismicity)...")
-            df_dec = decluster_catalog(df)
             _t = pd.to_datetime(df["time_utc"], errors="coerce").dropna()
             cat_years = max((_t.max() - _t.min()).days / 365.25, 1.0)
-            b_dec, _a_dec, mc_dec = _bval(df_dec["mag"])
+            b_dec, mc_dec = b, mc
             vs30_map = {}
             _vs30_csv = os.path.join(os.environ.get("MMEQ_REPORT_DIR", "report"), "dam_vs30.csv")
             if os.path.exists(_vs30_csv):
@@ -392,7 +400,7 @@ def cmd_report(args) -> None:
             os.makedirs(hz_dir, exist_ok=True)
             import numpy as _np
             import re as _re
-            seen_names = {}
+            seen_names = set()
             pga475 = []
             manifest = []
             for _, dam in dams_df.iterrows():
@@ -404,13 +412,14 @@ def cmd_report(args) -> None:
                 )
                 slug = _re.sub(r"[^A-Za-z0-9_-]+", "_", str(dam["name"])).strip("_") or "dam"
                 # deduplicate filenames (several dams share a name)
-                seen_names[slug] = seen_names.get(slug, 0) + 1
-                if seen_names[slug] > 1:
-                    slug = f"{slug}_{seen_names[slug]}"
+                base_slug, suffix = slug, 1
+                while slug.casefold() in seen_names:
+                    suffix += 1
+                    slug = f"{base_slug}_{suffix}"
+                seen_names.add(slug.casefold())
                 fname = f"{slug}.csv"
                 hc.to_csv(os.path.join(hz_dir, fname), index=False)
-                rates = hc["annual_rate"].values
-                p475 = float(_np.interp(1.0 / 475.0, rates[::-1], hc["pga_g"].values[::-1])) if rates.max() > 1.0 / 475.0 else 0.0
+                p475 = pga_at_475(hc)
                 pga475.append(p475)
                 manifest.append((fname, str(dam["name"]), p475))
 
@@ -453,6 +462,10 @@ def main() -> None:
     parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     parser.add_argument("-v", "--verbose", action="store_true", help="Debug output")
     subparsers = parser.add_subparsers(dest="command", help="Available commands")
+
+    p_audit = subparsers.add_parser("audit", help="Run retrospective scientific diagnostics")
+    p_audit.add_argument("--data", default=None)
+    p_audit.add_argument("--report", default="docs/report")
 
     p_publish = subparsers.add_parser("publish", help="Synchronize publication numbers and check site links")
     p_publish.add_argument("--data", default=os.path.join(EXPORT_DIR, "csv/combined/earthquakes_combined.csv"))
@@ -534,6 +547,13 @@ def main() -> None:
         cmd_visualize(args)
     elif args.command == "report":
         cmd_report(args)
+    elif args.command == "audit":
+        from pathlib import Path
+        from mmeq.analysis.integrity import write_diagnostics
+        report = Path(args.report)
+        write_diagnostics(load_data(args.data), pd.read_csv(report / "dam_risk_scores.csv"),
+                          report / "scientific_checks.json")
+        print(f"Scientific diagnostics saved in {report}")
     elif args.command == "publish":
         from pathlib import Path
         from mmeq.publication import check_site_links, publish

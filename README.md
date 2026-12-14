@@ -4,7 +4,7 @@
 [![Daily Fetch](https://github.com/akzedevops/mmeqopendata/actions/workflows/daily_data_fetch.yml/badge.svg)](https://github.com/akzedevops/mmeqopendata/actions/workflows/daily_data_fetch.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Python 3.9+](https://img.shields.io/badge/Python-3.9+-green.svg)](https://python.org)
-[![Events](https://img.shields.io/badge/Earthquakes-10%2C185-orange.svg)](https://akzedevops.github.io/mmeqopendata/)
+[![Events](https://img.shields.io/badge/Earthquakes-10%2C190-orange.svg)](https://akzedevops.github.io/mmeqopendata/)
 
 A hobby project for collecting, analyzing, and visualizing historical and recent earthquake data in Myanmar. Built on the [Myanmar Earthquake API](https://mmeq.akze.net); coverage depends on the available catalog and network history.
 
@@ -12,16 +12,20 @@ A hobby project for collecting, analyzing, and visualizing historical and recent
 
 **Write-up:** [`paper/main.pdf`](paper/main.pdf) — a casual hobby write-up on Myanmar dam seismic risk with 14 figures and open data.
 
-**Scientific audit:** [`docs/scientific-audit.md`](docs/scientific-audit.md) records corrected methods, independent reference checks, and remaining limitations. These outputs support screening, not engineering safety decisions.
+**December 2026 correction** · [Methods, evidence and limitations](docs/scientific-integrity.md) · [Reproducible checks](docs/report/scientific_checks.json)
+
+Missing capacity previously forced the maximum exposure score. The published 63% headline is withdrawn. The revised study reports bounds for a 2018 inventory of mixed project statuses.
+
+**Earlier scientific audit:** [`docs/scientific-audit.md`](docs/scientific-audit.md) records corrected methods, independent reference checks, and remaining limitations. These outputs support screening, not engineering safety decisions.
 
 ## What It Does
 
 - Fetches earthquake data from the API, validates, deduplicates, exports as CSV + JSON
-- Scores 254 dams by seismic risk using PGA, fault proximity, and structural exposure
+- Screens 254 inventory entries under two assumptions about missing size information
 - Computes site-specific Vs30 from the USGS ShakeMap grid (Wald & Allen 2007 slope proxy)
 - Builds probabilistic hazard curves (Cornell-McGuire PSHA) at each dam
 - Uses Abrahamson & Silva (2008) GMPE with rupture distance to fault trace
-- Runs b-value / completeness analysis, aftershock forecasting (Omori law)
+- Runs b-value / completeness analysis, retrospective aftershock fits (Omori law)
 - DBSCAN clustering in UTM coordinates, Monte Carlo sensitivity on risk weights
 - Approximate Coulomb stress transfer using an idealized seven-segment, uniform-slip rupture
 - Generates interactive maps (Folium), dashboards (Plotly), 3D views, animated timelines
@@ -94,7 +98,7 @@ Full pipeline — all analyses + all outputs in one command.
 mmeq report --output ./report       # Generate everything
 mmeq report --no-pdf                # Skip PDF
 mmeq report --no-3d                 # Skip 3D cross-section
-mmeq report --no-forecast           # Skip aftershock forecast
+mmeq report --no-forecast           # Skip retrospective aftershock fit
 mmeq report --no-dashboard          # Skip Plotly dashboard
 mmeq report --no-animated           # Skip animated map
 mmeq report --no-population         # Skip population exposure
@@ -139,7 +143,7 @@ mmeq publish --check-links        # Check local homepage/hazard-index links only
 ## Publication and Automation
 
 - Daily data fetch runs the Go exporter at **00:17 UTC**; GitHub schedules may be delayed.
-- A nightly Python-versus-Go export comparison checks byte parity against the live API.
+- A nightly Python-versus-Go export comparison checks values against the live API. Both revisit the prior and current cutoff months using a 24-hour delay.
 - The report workflow tests the code, rebuilds the report, synchronizes publication
   data, regenerates figures and the paper, checks links, and deploys GitHub Pages.
 - The freshness monitor runs at **12:43 UTC** and opens or updates an issue for
@@ -149,9 +153,11 @@ mmeq publish --check-links        # Check local homepage/hazard-index links only
 
 ## How the Dam Risk Scoring Works
 
-254 dams from [Open Development Mekong](https://data.opendevelopmentmekong.net/en/dataset/myanmar-dams) (IFC/WLE, CC BY-SA 4.0).
+254 inventory entries from [Open Development Mekong](https://data.opendevelopmentmekong.net/en/dataset/myanmar-dams) (IFC/WLE, CC BY-SA 4.0).
 
-Each dam gets a composite risk score from four components:
+The source includes prospective sites and possible aliases. The source status describes the inventory snapshot. Current operating status remains unverified. Screening uses four components.
+
+Missing size inputs remain blank. The lower score includes only observed contributions. The upper score allows maximum exposure whenever any size input is missing. In the CSV, `exposure_score`, `composite_risk`, and `risk_grade` are lower endpoints. Corresponding `_upper` fields give upper endpoints. Grades use unrounded scores. The independent construction-type classification withholds ambiguous and disputed entries.
 
 | Component | Weight | What it measures |
 |---|---|---|
@@ -169,11 +175,11 @@ The station diagnostic uses USGS event-specific rupture distances, station Vs30,
 **Generated results** — synchronized by `mmeq publish` on every report build:
 
 <!-- BEGIN PUBLICATION -->
-Catalog through **2026-12-13**: **10,185 events**, mean M 3.21; 393 M≥5 and 6 M≥7.
+Catalog through **2026-12-13**: **10,190 events**, mean M 3.21; 393 M≥5 and 6 M≥7.
 
-Dam screening: **160/254 Critical or High (63.0%)**. Critical: 44, High: 116, Moderate: 45, Low: 49. These are heuristic screening grades, not failure probabilities.
+**Inventory screening** places **80–167 of 254 records** in High or Critical under the two missing-exposure assumptions. Of 160 entries marked Complete in the source, 71–142 meet that threshold. These are sensitivity bounds for a heuristic score. They do not measure failure probability.
 
-Catalog-only 475-year PGA: **0.002–0.562g**, mean 0.143g; 172 dams above 0.1g.
+Catalog-only 475-year PGA: **0.002–0.573g**, mean 0.148g; 176 dams above 0.1g.
 
 Scenario building exposure: 3,395 Severe (VIII), 5,864 Very Strong (VII), 7,058 Strong (VI); 1,674 schools and 583 hospitals above 0.1g. These are modeled values, not measured damage.
 
@@ -190,7 +196,7 @@ Current catalog counts are generated above, rather than frozen in prose.
 
 **Clustering:** DBSCAN in UTM Zone 47N coordinates (so distances are in meters, not degrees) identifies ~6 seismic zones (the exact count is sensitive to the DBSCAN radius; the dominant central cluster is the robust feature). The central Myanmar cluster contains ~96% of all events.
 
-**Aftershock forecasting:** Modified Omori law fitted by maximum likelihood (Ogata 1983) to the 2025 M7.7 Sagaing sequence gives p ≈ 0.77 with c ≈ 16 h — a slow decay, partly reflecting early-sequence catalog incompleteness after the mainshock — forecasting expected M≥3 aftershocks at 7, 30, and 90 day windows. (Earlier releases quoted p = 0.93 from a biased least-squares fit that had also selected the 1988 Lancang M7.7 as the mainshock.)
+**Sequence diagnostics** compare retrospective day-30 Omori fits across magnitude thresholds and rupture corridors. Run `mmeq audit` after building the report. The [diagnostics](docs/report/scientific_checks.json) include held-out counts, completeness checks and three-site hazard sensitivities. Use [strict JSON](docs/report/catalog.json) for parsers that reject legacy NaN tokens. All 32 research fields are retained.
 
 **Coulomb stress proxy:** The default model uses an idealized seven-segment Sagaing trace with uniform moment-derived slip, **not** the archived USGS 530-patch slip solution. It classifies 16 dam locations positive and 72 negative at ±0.01 MPa. These are approximate crustal-receiver stress indicators, not dam structural loads or failure probabilities; the paper describes the limitations.
 

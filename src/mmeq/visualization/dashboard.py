@@ -28,7 +28,7 @@ def build_dashboard(
             "Frequency-Magnitude Distribution",
             "Magnitude vs Depth",
             "Monthly Earthquake Count",
-            "Dam Seismic Risk (Top 20)" if risk_df is not None else "Top Earthquakes",
+            "Inventory screening (top 20 lower scores)" if risk_df is not None else "Top Earthquakes",
         ),
         specs=[
             [{"type": "scatter"}, {"type": "histogram"}],
@@ -126,7 +126,7 @@ def build_dashboard(
                 y=top["composite_risk"],
                 marker_color=[bar_colors.get(g, "#888") for g in top["risk_grade"]],
                 text=top["risk_grade"],
-                name="Dam Risk",
+                name="Lower screening score",
             ),
             row=3, col=2,
         )
@@ -142,10 +142,10 @@ def build_dashboard(
     fig.update_xaxes(title_text="Month", row=3, col=1)
     fig.update_yaxes(title_text="Count", row=3, col=1)
     fig.update_xaxes(title_text="Dam", tickangle=45, row=3, col=2)
-    fig.update_yaxes(title_text="Risk Score", row=3, col=2)
+    fig.update_yaxes(title_text="Lower score", row=3, col=2)
 
     fig.update_layout(
-        title_text="Myanmar Earthquake & Dam Risk Dashboard",
+        title_text="Myanmar Earthquakes and Dam Inventory Screening",
         title_font_size=20,
         height=1200,
         showlegend=False,

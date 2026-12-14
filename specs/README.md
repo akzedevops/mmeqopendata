@@ -53,3 +53,9 @@ new spec from `TEMPLATE.md`, then drive steps 2–5 until every acceptance crite
 | [010](010-publication-integrity.md) | Correct station validation, publication integrity, and automation monitoring | Done |
 | [011](011-animated-timeline.md) | Restore chronological animation and visible timeline controls | Done |
 | [012](012-map-year-filters.md) | Year-filtered maps with responsive explorer controls | Done |
+| [013](013-scientific-baseline.md) | Establish the integrity baseline | Done |
+| [014](014-catalog-integrity.md) | Close partial-month gaps in both exporters | Done |
+| [015](015-dam-integrity.md) | Bound missing exposure and preserve dam types | Done |
+| [016](016-sequence-integrity.md) | Audit magnitude completeness and aftershock forecasts | Done |
+| [017](017-hazard-integrity.md) | Check hazard calculations and source assumptions | Done |
+| [018](018-publication-integrity.md) | Synchronize the scientific correction | Done |

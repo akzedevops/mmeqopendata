@@ -7,7 +7,7 @@ import pandas as pd
 import folium
 from folium.plugins import HeatMap, MarkerCluster
 
-from mmeq.analysis.dam_risk import load_dams_df
+from mmeq.analysis.dam_risk import _dam_size, load_dams_df
 from mmeq.visualization.assets import copy_vendor, use_local_assets
 from mmeq.visualization.map_controls import MapYearFilter, prepare_map_events
 from mmeq.config import (
@@ -126,23 +126,22 @@ def build_earthquake_map(
 
     dams_df = load_dams_df(dams_path) if show_dams else None
     if show_dams and dams_df is not None and not dams_df.empty:
-        dams_layer = folium.FeatureGroup(name="Dams")
+        dams_layer = folium.FeatureGroup(name="Dam inventory (all project statuses)")
         for _, row in dams_df.iterrows():
             name = row["name"]
             status = row["status"]
             func = row["function"]
-            capacity = row["capacity_mw"]
-            height = row["height_m"]
+            height, capacity, _ = _dam_size(row)
             river = row["river"]
             popup_html = f"<b>Dam:</b> {_esc(name)}"
             if status:
                 popup_html += f"<br><b>Status:</b> {_esc(status)}"
             if func:
                 popup_html += f"<br><b>Function:</b> {_esc(func)}"
-            if capacity:
-                popup_html += f"<br><b>Capacity:</b> {_esc(capacity)} MW"
-            if height:
-                popup_html += f"<br><b>Height:</b> {_esc(height)} m"
+            capacity_label = f"{capacity:g} MW" if pd.notna(capacity) else "Unknown"
+            height_label = f"{height:g} m" if pd.notna(height) else "Unknown"
+            popup_html += f"<br><b>Capacity:</b> {capacity_label}"
+            popup_html += f"<br><b>Height:</b> {height_label}"
             if river:
                 popup_html += f"<br><b>River:</b> {_esc(river)}"
             icon_color = "blue"

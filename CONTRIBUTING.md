@@ -12,7 +12,7 @@ git clone https://github.com/akzedevops/mmeqopendata.git && cd mmeqopendata
 python3 -m venv .venv && source .venv/bin/activate
 pip install -e ".[dev]"          # Python 3.9+
 ruff check .                     # lint (must be clean)
-pytest tests/ -v                 # 109 tests (must pass)
+pytest tests/ -v                 # all tests must pass
 (cd go && go test ./...)         # only if you touch go/
 ```
 
@@ -122,9 +122,9 @@ Bugs here are silent and end up in the paper. The load-bearing rules:
 
 ## Good first contributions
 
-- **Myanmar-specific dam fragility curves** — the current ones use generic HAZUS
-  parameters, and every dam is currently treated as earthfill (no construction-
-  type data). Real curves would be high-impact.
+- **Myanmar-specific dam fragility curves** — the current illustrative curves apply only to
+  selected material labels. Unknown and conflicting materials are withheld.
+  Independent verification and calibration would be high-impact.
 - **A fault-source PSHA term** using Sagaing Fault slip rates — the biggest known
   limitation; would turn the catalog-only lower bound into a full hazard model.
 - **Magnitude homogenization** (mb/ml → Mw) before b-value/moment work.

@@ -16,14 +16,14 @@
 \setlength{\parindent}{0pt}
 \input{generated/stats.tex}
 
-\title{\Large How Dangerous Is Myanmar's Dam Infrastructure?\\[0.3em]
+\title{\Large Screening Myanmar Dam Sites for Seismic Shaking\\[0.3em]
 \large A Hobby Seismology Project After the 2025 M7.7 Mandalay Earthquake}
 
 \author{Aung Khant Zaw\\[0.3em]
 \small \texttt{aungkhantzawd@gmail.com}\\
 \small \url{https://github.com/akzedevops/mmeqopendata}}
 
-\date{Catalog through \CatalogLatest\\Scientific audit: November 2026}
+\date{Catalog through \CatalogLatest\\Integrity correction, December 2026}
 
 \begin{document}
 
@@ -31,13 +31,13 @@
 
 \begin{abstract}
 \noindent
-After the devastating March 2025 earthquake in Myanmar, I wanted to understand how many of the country's 254 dams are actually at risk.
-This write-up documents a hobby project that pulls earthquake data from a public API, scores every dam for seismic risk, and runs probabilistic hazard analysis---all with open-source Python tools.
-The Abrahamson \& Silva (2008) ground-motion model is compared with a small set of instrumental recordings using event-specific rupture distances and site conditions. The heuristic screening grades classify \HighPercent\% of the inventory as Critical or High; these grades are not probabilities of dam failure.
+This study screens \DamCount{} georeferenced entries in a 2018 Myanmar dam inventory after the March 2025 Sagaing earthquake. The inventory includes planned projects and possible aliases. It cannot supply a national count of operating dams.
+The Abrahamson \& Silva (2008) ground-motion model is compared with instrumental recordings using event-specific distances and site conditions. With unreported size inputs varied between two exposure assumptions, \HighCount{} to \HighUpper{} entries meet the High or Critical screening threshold. These scores do not measure structural failure probability.
 An OpenStreetMap-based scenario analysis estimates PGA above 0.1$g$ at \SchoolCount{} schools and \HospitalCount{} hospitals. These are modeled exposures, not observed damage.
 Everything---code, data, interactive maps---is on GitHub.
 \end{abstract}
 
+\clearpage
 \tableofcontents
 \newpage
 
@@ -49,15 +49,13 @@ On March 28, 2025, a magnitude 7.7 earthquake hit central Myanmar along the Saga
 The rupture was enormous---475~km of surface break, supershear velocity, 5--7~m of slip.
 The archived Naypyidaw station has two horizontal PGA peaks near 0.57$g$ and 0.62$g$; their geometric mean is about 0.60$g$. The vertical peak is a different component and must not be compared directly with a horizontal GMPE. This paper does not establish disaster casualty totals or observed dam-damage counts.
 
-Myanmar has at least 254 documented dams (irrigation, hydropower, multi-purpose), many built before modern seismic codes existed.
-The Sagaing Fault runs right through the middle of the country where most of these dams are.
-I wanted to know: which dams are most at risk, and can we quantify it with open data?
+The inventory combines operating and proposed sites from multiple sources. Some locations may represent the same project. The analysis therefore asks how the recorded locations compare under a fixed earthquake scenario and how missing data affect that comparison.
 
 \subsection{What This Project Does}
 
 \begin{itemize}
     \item Pulls \CatalogCount{} earthquake records (through \CatalogLatest) from the \href{https://mmeq.akze.net}{Myanmar Earthquake API}
-    \item Scores all 254 dams for seismic risk using a proper ground-motion model
+    \item Screens inventory entries using modeled shaking and explicitly bounded exposure scores
     \item Runs probabilistic hazard curves, Coulomb stress transfer, fragility analysis
     \item Validates predictions against actual recorded ground motions
     \item Publishes everything as an open-source toolkit with interactive maps
@@ -76,7 +74,7 @@ default Coulomb calculation; neither should be confused with a reproduced input.
 \textbf{Data} & \textbf{Source} & \textbf{License} \\
 \midrule
 Earthquakes & Myanmar Earthquake API (USGS/ISC) & Open \\
-Dams (254) & Open Development Mekong (IFC/WLE) & CC BY-SA 4.0 \\
+Dam inventory (2018) & Open Development Mekong (IFC/WLE) & CC BY-SA 4.0 \\
 Fault traces (395) & GEM Global Active Faults Database & CC BY-SA 4.0 \\
 Site $V_{S30}$ & USGS ShakeMap $V_{S30}$ grid (Wald \& Allen 2007) & Public domain \\
 Population grid & WorldPop 2020 (1\,km) & CC BY 4.0 \\
@@ -110,13 +108,13 @@ The Gutenberg-Richter law says $\log_{10} N = a - bM$.
 The tricky part is that the catalog is incomplete at small magnitudes---the 1970s network couldn't detect M2 events, but the modern network can.
 Fitting the full catalog with automatic completeness gives $b = \RawB$ at $M_c = \RawMc$. After Gardner-Knopoff (1974) declustering, $M_c = \DeclusteredMc$ and $b = \DeclusteredB$; these are the rates used for the probabilistic hazard below. A plausible b-value alone does not establish catalog completeness or a stationary Poisson process.
 
-A stability analysis (Figure~\ref{fig:fmd}b) shows the b-value stabilizes around $M_c \approx 4.0$--$4.5$; the headline fit uses $M_c = 4.0$.
-Using that cutoff: $b = \FixedB$ with \FixedCount{} events. No confidence interval is asserted here without accounting for catalog heterogeneity and magnitude uncertainty.
+For comparison across snapshots, I also fit a fixed threshold of $M_c=4.0$.
+This gives $b = \FixedB$ with \FixedCount{} events. The threshold is a sensitivity choice. The stability plot alone cannot establish detection completeness.
 
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=\textwidth]{figures/fig2_fmd.png}
-    \caption{(a) Frequency-magnitude distribution with G-R fit above $M_c = 4.0$. (b) b-value stability---it stabilizes around $M_c \approx 4.0$--$4.5$, confirming the catalog is incomplete below M4. The G-R line in (a) uses the Aki (1965) MLE b-value at $M_c = 4.0$, the same estimate quoted in the text.}
+    \caption{(a) Frequency-magnitude distribution with G-R fit above $M_c = 4.0$. (b) b-value sensitivity to the magnitude threshold. The G-R line in (a) uses the Aki (1965) MLE b-value at $M_c = 4.0$, the same estimate quoted in the text.}
     \label{fig:fmd}
 \end{figure}
 
@@ -204,33 +202,31 @@ The screening traces are not a complete active-fault inventory and are distinct 
 
 \subsection{Results}
 
-With the corrected GMPE:
+An earlier version inadvertently assigned maximum exposure when capacity was missing. That affected 167 entries and invalidated the single headline percentage. The corrected calculation keeps unknown inputs blank. The lower exposure score is the sum of known contributions, $(0.3h+0.02c+0.005s)/5$, capped at 10, where $h$ is height in m, $c$ is capacity in MW and $s$ is storage in million cubic metres. If any input is unknown, the upper exposure score is 10. Otherwise both endpoints coincide. The upper case deliberately tests the score cap even for sites without documented power generation.
 
 \begin{table}[htbp]
 \centering
-\caption{Dam risk grades (corrected ASK08 GMPE).}
+\caption{Inventory screening under the two exposure assumptions.}
 \input{generated/risk_table.tex}
 \end{table}
 
-\HighPercent\% of the inventory is Critical or High under this heuristic screening scheme (thresholds 7, 5, and 3). The scores are not engineering safety classifications or calibrated failure probabilities.
-The spatial pattern (Figure~\ref{fig:risk_map}) is clear: the highest-risk dams line up along the Sagaing Fault.
+\MissingSize{} entries lack at least one input. Under the two assumptions, \HighPercent\% to \HighUpperPercent\% reach High or Critical (thresholds 7, 5, and 3, applied before rounding). Of \CompleteCount{} rows marked Complete in the source, \CompleteLow{} to \CompleteHigh{} reach this threshold. These are deterministic sensitivity bounds under fixed weights. Current status, structural integrity and downstream consequences require separate evidence.
 
 \begin{figure}[htbp]
     \centering
     \includegraphics[height=0.7\textheight]{figures/fig4_dam_risk_map.png}
-    \caption{Dam risk map. The Sagaing Fault corridor dominates.}
+    \caption{Screening grades for all source statuses at the lower exposure endpoint.}
     \label{fig:risk_map}
 \end{figure}
 
 \subsection{Sensitivity to Weights}
 
-The weights (0.35/0.30/0.20/0.15) are somewhat arbitrary, so I ran 100 Monte Carlo iterations with random Dirichlet-sampled weights.
-The median Critical+High fraction across draws is $\sim$67\%, but the grading is genuinely weight-sensitive: 22 of the 100 draws fall below a 30\% Critical+High fraction (minimum $\sim$12\%, 5th percentile $\sim$17\%), typically when the proximity weight dominates. The headline conclusion---that a substantial fraction of the portfolio carries elevated risk---holds for the large majority of weightings, but the exact grade counts should be read as conditional on the chosen weights.
+Across \DrawCount{} uniform Dirichlet draws over four weights, the median fraction in High or Critical is \SensitivityLow\% under the lower exposure assumption and \SensitivityHigh\% under the upper assumption. Varying weights and missing values tests the score design. It does not calibrate risk against damage observations.
 
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=\textwidth]{figures/fig7_risk_distribution.png}
-    \caption{(a) Risk score histogram. (b) Grade counts. (c) Monte Carlo weight sensitivity.}
+    \caption{(a) Screening scores at both exposure endpoints. (b) Grade counts by endpoint. (c) High or Critical counts across weight draws.}
     \label{fig:risk_dist}
 \end{figure}
 
@@ -239,10 +235,11 @@ The median Critical+High fraction across draws is $\sim$67\%, but the grading is
 \section{Probabilistic Hazard}
 % ============================================================
 
-Beyond the single-event PGA, the Cornell-McGuire-style calculation integrates the G-R magnitude distribution and GMPE over the sampled M5--8 range, with fixed log-ground-motion variability ($\sigma_{ln} = 0.65$).
+Beyond the single-event PGA, the Cornell-McGuire-style calculation integrates the G-R magnitude distribution and GMPE over the sampled M5--8 range, using 0.1-unit bins clipped at M8. The model evaluates shaking at bin midpoints, retaining the G-R mass within each bin without reallocating the tails. It uses fixed log-ground-motion variability ($\sigma_{ln} = 0.65$).
 
 The 475-year PGA (approximately 10\% chance of exceedance in 50 years under a stationary Poisson model) ranges from \HazardMin$g$ to \HazardMax$g$, with a mean of \HazardMean$g$. The Frankel (1995)-style smoothed-seismicity source model uses the declustered catalog ($b = \DeclusteredB$) and integrates over source-to-site distance.
-\HazardAboveOne{} dams exceed 0.1$g$ and \HazardAboveTwo{} exceed 0.2$g$. Annual exceedance \emph{rate} $\lambda$ is distinct from annual probability $1-e^{-\lambda}$; the export now distinguishes these fields.
+\HazardAboveOne{} sites exceed 0.1$g$ and \HazardAboveTwo{} exceed 0.2$g$. Annual exceedance \emph{rate} $\lambda$ is distinct from annual probability $1-e^{-\lambda}$; the export now distinguishes these fields.
+Of \SourceCount{} declustered events at or above $M_c$, \DeepSources{} are at least 70 km deep. The report compares three sites with and without these sources while holding $b$ and $M_c$ fixed. This depth screen cannot identify a tectonic setting.
 These are \emph{catalog-only estimates}: there is no fault-source recurrence term, and a single regional completeness model is applied despite network and temporal heterogeneity. AS08 is also extrapolated for distant source cells. Comparisons with Yang et al.\ (2023) and GEM are contextual only: their source models, locations, site conditions, and assumptions differ. Agreement in regional ranges does not validate this model or establish it as a lower bound.
 
 \begin{figure}[htbp]
@@ -279,8 +276,7 @@ At $\pm$0.01\,MPa, 16 dam locations are labeled positive (``Triggered'') and 72 
 
 \subsection{Dam Fragility Curves}
 
-The exploratory lognormal curves assign the largest state probability to ``None'' or ``Slight'' at most sites. Current outputs are in \path{docs/report/dam_fragility.json}.
-All dams are assumed earthfill because the inventory lacks construction types. Concrete and rockfill parameter sets are plotted for illustration only. These assumed medians are not calibrated Myanmar fragility curves or a direct implementation of HAZUS; they do not establish dam safety.
+The source supplies \TypedCount{} nonempty type descriptions. After excluding ambiguous labels and two records with conflicting sources, \ClassifiedCount{} entries receive an illustrative curve. Unclassified rows retain shaking estimates and have null damage and loss fields. Construction labels may refer to designs. The assumed curves have no Myanmar calibration and cannot establish dam failure or loss probabilities. The correction record documents exclusions and references.
 
 \begin{figure}[htbp]
     \centering
@@ -291,7 +287,7 @@ All dams are assumed earthfill because the inventory lacks construction types. C
 
 \subsection{Monte Carlo PGA Uncertainty}
 
-The GMPE has aleatory uncertainty ($\sigma_{ln} = 0.65$), meaning the actual PGA at any site could easily be 2$\times$ higher or lower than the median.
+The scenario uses assumed aleatory variability ($\sigma_{ln} = 0.65$), meaning the actual PGA at any site could easily be 2$\times$ higher or lower than the median.
 The pipeline draws 1,000 lognormal samples per dam. These illustrate conditional ground-motion variability, not epistemic uncertainty in the source model, an annual event probability, or the probability of dam failure; current results are in \texttt{docs/report/monte\_carlo\_pga.csv}.
 
 \begin{figure}[htbp]
@@ -343,6 +339,9 @@ The repository lacks measured construction classes, occupancy, vulnerability, an
 \end{figure}
 
 % ============================================================
+\section{Correction and reproducibility}
+The \href{https://akzedevops.github.io/mmeqopendata/scientific-integrity.md}{December 2026 correction record} documents the baseline, five recovered catalog entries, nine revised events, classification conflicts, references and numerical checks. The accompanying \href{https://akzedevops.github.io/mmeqopendata/report/scientific_checks.json}{diagnostics} report magnitude, selection and hazard sensitivities.
+
 \section{What I Learned}
 % ============================================================
 
@@ -352,12 +351,13 @@ The repository lacks measured construction classes, occupancy, vulnerability, an
     Correct coefficients are necessary but not sufficient: component choice, rupture distance, quality flags, and site conditions must also match when checking observations.
 
     \item \textbf{Catalog completeness is sneaky.}
-    The raw b-value of 0.34 looked alarming but was just an artifact of mixing 1970s data (only M4.5+ detected) with 2020s data (M2+ detected) and the 2025 aftershock burst.
-    A second caveat: the catalog pools magnitude types (\raise.17ex\hbox{$\scriptstyle\sim$}74\% $m_l$, \raise.17ex\hbox{$\scriptstyle\sim$}22\% $m_b$, \raise.17ex\hbox{$\scriptstyle\sim$}2\% $M_w$) without converting to a common moment-magnitude scale, so the FMD slope carries some inter-scale bias on top of the completeness effect.
-    Always check stability before trusting a b-value.
+    The current raw estimate is \RawB. Network changes, mixed scales and aftershock sequences complicate interpretation. The diagnostics compare common thresholds across epochs and flag untyped zero magnitudes. Resampling intervals describe conditional sampling variability only.
+
+    \item \textbf{Sequence selection matters.}
+    In the first 30 days after the mainshock, \RegionalSample{} catalog events had $M\ge3$. A 100-km corridor around the projected rupture retains \LocalSample{}. A modified Omori fit in that corridor predicts \LocalExpected{} events in the following 30 days, compared with \LocalObserved{} recorded. This retrospective test uses revised data. The corridor is a sensitivity choice, and early detection may be incomplete.
 
     \item \textbf{Screening is not a safety assessment.}
-    \HighCount{} inventory entries (\HighPercent\%) meet the chosen Critical/High thresholds. This inventory is not all Myanmar dams, and these heuristic grades do not demonstrate observed damage or structural failure risk.
+    \HighCount{} to \HighUpper{} inventory entries meet the chosen Critical/High thresholds. This inventory is not all Myanmar dams, and these heuristic grades do not demonstrate observed damage or structural failure risk.
 
     \item \textbf{Open data makes this possible.}
     USGS ShakeMap, GEM faults, WorldPop, Copernicus DEM, Open Development Mekong---all free, all accessible via API or download.
@@ -374,7 +374,7 @@ This is a hobby project, not a professional PSHA. Key caveats:
 
 \begin{itemize}
     \item No actual dam structural data (age, construction quality, foundation)
-    \item Fragility curves use generic HAZUS parameters, not Myanmar-specific
+    \item Fragility curves use illustrative coefficients without site calibration
     \item The AS08 model doesn't account for directivity (the supershear rupture would amplify PGA in the forward direction)
     \item Only \StationCount{} unflagged horizontal station pairs, with \InRangeStations{} within 200\,km; geometric-mean peaks approximate GMRotI50
     \item Mixed magnitude types, nonuniform completeness, simplified source depths and rupture geometry, and uncalibrated screening weights
@@ -427,7 +427,7 @@ Live dashboard: \url{https://akzedevops.github.io/mmeqopendata/}
     \item Wald, D.J.\ \& Allen, T.I.\ (2007). Topographic slope as a proxy for Vs30. \textit{BSSA}, 97(5):1379--1395.
     \item Wald, D.J.\ et al.\ (1999). Relationships between peak ground acceleration/velocity and Modified Mercalli Intensity in California. \textit{Earthquake Spectra}, 15(3):557--564.
     \item Wang, Y.\ et al.\ (2014). Active tectonics and earthquake potential of Myanmar. \textit{JGR}, 119(4):3767--3822.
-    \item Zhang, L.M., Xu, Y.\ \& Jia, J.S.\ (2009). Dam failure risk from earthquakes. \textit{ICOLD 23rd Congress}.
+
 \end{enumerate}
 
 \end{document}

@@ -1,12 +1,43 @@
 {
-  "catalog_sha256": "855f0779bd1fe3792f36154de3065cf1c3872e0dee88912bcc8757997cf469b1",
+  "catalog_sha256": "57208a3e23d2724897503c55c4f05893082c8aba61765af0cc9ac2a599ec256c",
+  "provenance": {
+    "inventory_sha256": "c81ce56376f85e89776cdb486bbc2070e03a7003056cd3fcf94b1b6dfa4c9890",
+    "rupture_sha256": "6e256168653aa263821e227d40e70ef00df73a8a26767c2e7f9c485d7ada6dcb",
+    "scenario_id": "gfz2025gbpv",
+    "rupture_id": "us7000pn9s",
+    "risk_weights": {
+      "seismic": 0.35,
+      "fault": 0.3,
+      "proximity": 0.2,
+      "exposure": 0.15
+    },
+    "thresholds": {
+      "critical": 7.0,
+      "high": 5.0,
+      "moderate": 3.0
+    },
+    "sigma_ln": 0.65,
+    "grade_basis": "lower exposure endpoint",
+    "hash_basis": "UTF-8 file bytes with LF line endings",
+    "risk_sha256": "012c37e22bc45096c308305ff75679a277ab73fba429d69bbeab4cff6c68c1aa"
+  },
   "values": {
-    "CatalogCount": "10,185",
+    "HighUpper": "167",
+    "HighRange": "80\u2013167",
+    "HighUpperPercent": "65.7",
+    "CompleteCount": "160",
+    "CompleteLow": "71",
+    "CompleteHigh": "142",
+    "MissingSize": "186",
+    "SensitivityLow": "19.3",
+    "SensitivityHigh": "68.7",
+    "DrawCount": "100",
+    "CatalogCount": "10,190",
     "CatalogLatest": "2026-12-13",
     "MeanMagnitude": "3.21",
     "LargeFive": "393",
     "LargeSeven": "6",
-    "ShallowPercent": "73.4",
+    "ShallowPercent": "73.3",
     "RawB": "0.35",
     "RawMc": "2.4",
     "FixedB": "0.73",
@@ -14,16 +45,16 @@
     "DeclusteredB": "1.04",
     "DeclusteredMc": "4.7",
     "DamCount": "254",
-    "HighCount": "160",
-    "HighPercent": "63.0",
+    "HighCount": "80",
+    "HighPercent": "31.5",
     "VsMin": "229",
     "VsMax": "875",
     "VsMean": "450",
     "HazardMin": "0.002",
-    "HazardMax": "0.562",
-    "HazardMean": "0.143",
-    "HazardAboveOne": "172",
-    "HazardAboveTwo": "46",
+    "HazardMax": "0.573",
+    "HazardMean": "0.148",
+    "HazardAboveOne": "176",
+    "HazardAboveTwo": "49",
     "BuildingCount": "34,224",
     "BuildingSevere": "3,395",
     "BuildingVeryStrong": "5,864",
@@ -31,68 +62,76 @@
     "SchoolCount": "1,674",
     "HospitalCount": "583",
     "StationCount": "5",
-    "InRangeStations": "3"
+    "InRangeStations": "3",
+    "TypedCount": "55",
+    "ClassifiedCount": "47",
+    "DeepSources": "246",
+    "SourceCount": "656",
+    "RegionalSample": "401",
+    "LocalSample": "342",
+    "LocalExpected": "91.2",
+    "LocalObserved": "84"
   },
   "critical_dams": [
     {
       "name": "Dam near 21.74N 95.85E",
       "pga_g": 0.2718,
       "dist_to_fault_km": 7.4,
-      "composite_risk": 10.0
+      "composite_risk": 8.5
     },
     {
       "name": "Dam near 22.09N 95.86E",
       "pga_g": 0.2995,
       "dist_to_fault_km": 5.7,
-      "composite_risk": 10.0
+      "composite_risk": 8.5
     },
     {
       "name": "Dam near 21.77N 95.89E",
       "pga_g": 0.3257,
       "dist_to_fault_km": 2.7,
-      "composite_risk": 10.0
+      "composite_risk": 8.5
     },
     {
       "name": "Dam near 21.47N 95.87E",
       "pga_g": 0.2815,
       "dist_to_fault_km": 6.0,
-      "composite_risk": 9.7
+      "composite_risk": 8.2
+    },
+    {
+      "name": "Kun Chaung",
+      "pga_g": 0.4644,
+      "dist_to_fault_km": 0.9,
+      "composite_risk": 7.7
+    },
+    {
+      "name": "Kabaung",
+      "pga_g": 0.3335,
+      "dist_to_fault_km": 9.2,
+      "composite_risk": 7.6
+    },
+    {
+      "name": "Phyu Chaung",
+      "pga_g": 0.4707,
+      "dist_to_fault_km": 1.3,
+      "composite_risk": 7.6
+    },
+    {
+      "name": "Yenwe",
+      "pga_g": 0.2124,
+      "dist_to_fault_km": 3.9,
+      "composite_risk": 7.5
     },
     {
       "name": "Dam near 20.85N 96.03E",
       "pga_g": 0.4813,
       "dist_to_fault_km": 8.3,
-      "composite_risk": 8.8
+      "composite_risk": 7.3
     },
     {
       "name": "Meikhtila",
       "pga_g": 0.2412,
       "dist_to_fault_km": 8.2,
-      "composite_risk": 8.8
-    },
-    {
-      "name": "Dam near 21.34N 95.81E",
-      "pga_g": 0.2263,
-      "dist_to_fault_km": 12.2,
-      "composite_risk": 8.8
-    },
-    {
-      "name": "Natkar",
-      "pga_g": 0.2443,
-      "dist_to_fault_km": 7.9,
-      "composite_risk": 8.7
-    },
-    {
-      "name": "Dam near 21.37N 95.80E",
-      "pga_g": 0.2207,
-      "dist_to_fault_km": 13.4,
-      "composite_risk": 8.7
-    },
-    {
-      "name": "Dam near 20.72N 95.90E",
-      "pga_g": 0.2665,
-      "dist_to_fault_km": 5.6,
-      "composite_risk": 8.7
+      "composite_risk": 7.3
     }
   ]
 }

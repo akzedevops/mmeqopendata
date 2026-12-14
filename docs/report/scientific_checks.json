@@ -1,0 +1,339 @@
+{
+  "method": "Retrospective day-30 fit, nested evaluation windows, final rupture and revised data",
+  "scenario_id": "gfz2025gbpv",
+  "rupture_id": "us7000pn9s",
+  "sequence": [
+    {
+      "radius_km": null,
+      "threshold": 3,
+      "exclude_first_hours": 0,
+      "count": 401,
+      "p": 0.7715892530715333,
+      "c_hours": 16.408251778479663,
+      "K": 34.923729125721806,
+      "observed_7d": 21,
+      "expected_7d": 33.19230116704898,
+      "observed_30d": 120,
+      "expected_30d": 116.41595768702791,
+      "observed_90d": 293,
+      "expected_90d": 253.65105109112264
+    },
+    {
+      "radius_km": 50,
+      "threshold": 3,
+      "exclude_first_hours": 0,
+      "count": 311,
+      "p": 0.796033797818556,
+      "c_hours": 15.776357586376179,
+      "K": 30.378185643841043,
+      "observed_7d": 13,
+      "expected_7d": 24.522366254461165,
+      "observed_30d": 67,
+      "expected_30d": 85.48168015804755,
+      "observed_90d": 152,
+      "expected_90d": 184.55332225785742
+    },
+    {
+      "radius_km": 100,
+      "threshold": 3,
+      "exclude_first_hours": 0,
+      "count": 342,
+      "p": 0.8238327936556684,
+      "c_hours": 18.4530295224326,
+      "K": 39.38124915403734,
+      "observed_7d": 16,
+      "expected_7d": 26.31322343605521,
+      "observed_30d": 84,
+      "expected_30d": 91.1515895463017,
+      "observed_90d": 189,
+      "expected_90d": 194.91214986023715
+    },
+    {
+      "radius_km": 200,
+      "threshold": 3,
+      "exclude_first_hours": 0,
+      "count": 368,
+      "p": 0.8144884733666415,
+      "c_hours": 16.286587064851883,
+      "K": 39.57576291885361,
+      "observed_7d": 19,
+      "expected_7d": 28.214595693461636,
+      "observed_30d": 95,
+      "expected_30d": 97.91835735249977,
+      "observed_90d": 225,
+      "expected_90d": 210.00052632953268
+    },
+    {
+      "radius_km": 100,
+      "threshold": 4,
+      "exclude_first_hours": 0,
+      "count": 65,
+      "p": 0.6244099025435654,
+      "c_hours": 0.10089493839139348,
+      "K": 2.138977275107778,
+      "observed_7d": 4,
+      "expected_7d": 5.5235133661480855,
+      "observed_30d": 16,
+      "expected_30d": 20.042326234763717,
+      "observed_90d": 31,
+      "expected_90d": 46.045449428845615
+    },
+    {
+      "radius_km": 100,
+      "threshold": 4.5,
+      "exclude_first_hours": 0,
+      "count": 27,
+      "p": 0.8365278334752159,
+      "c_hours": 0.14773066083210667,
+      "K": 2.0061588337515666,
+      "observed_7d": 0,
+      "expected_7d": 1.2545825075615187,
+      "observed_30d": 2,
+      "expected_30d": 4.315876536851495,
+      "observed_90d": 7,
+      "expected_90d": 9.149866518494646
+    },
+    {
+      "radius_km": 100,
+      "threshold": 3,
+      "exclude_first_hours": 24,
+      "count": 286,
+      "p": 0.7404115675879956,
+      "c_hours": 0.0010000000000000002,
+      "K": 22.94631637859965,
+      "observed_7d": 16,
+      "expected_7d": 27.287222742126033,
+      "observed_30d": 84,
+      "expected_30d": 96.14489700436104,
+      "observed_90d": 189,
+      "expected_90d": 211.24356631071254
+    }
+  ],
+  "magnitude_types": {
+    "ml": 7486,
+    "mb": 2326,
+    "unknown": 128,
+    "mw": 76,
+    "mwc": 71,
+    "mww": 47,
+    "ms": 22,
+    "mwb": 19,
+    "m": 9,
+    "mwr": 4,
+    "mwp": 1,
+    "mb_lg": 1
+  },
+  "zero_without_type": 128,
+  "declustered_epochs": [
+    {
+      "years": [
+        1970,
+        1999
+      ],
+      "auto_mc": 4.6,
+      "threshold": 4.0,
+      "n": 713,
+      "b": 0.5696424982008841,
+      "bootstrap_percentiles": [
+        0.5409604203967578,
+        0.6003371940090234
+      ]
+    },
+    {
+      "years": [
+        1970,
+        1999
+      ],
+      "auto_mc": 4.6,
+      "threshold": 4.5,
+      "n": 487,
+      "b": 0.9108980261289623,
+      "bootstrap_percentiles": [
+        0.8377894511848144,
+        1.0007294350132478
+      ]
+    },
+    {
+      "years": [
+        1970,
+        1999
+      ],
+      "auto_mc": 4.6,
+      "threshold": 5.0,
+      "n": 163,
+      "b": 0.8805821688049522,
+      "bootstrap_percentiles": [
+        0.756267133730664,
+        1.0490632437590002
+      ]
+    },
+    {
+      "years": [
+        2000,
+        2009
+      ],
+      "auto_mc": 0.2,
+      "threshold": 4.0,
+      "n": 365,
+      "b": 0.775715614850438,
+      "bootstrap_percentiles": [
+        0.7200430883247182,
+        0.8332171879407587
+      ]
+    },
+    {
+      "years": [
+        2000,
+        2009
+      ],
+      "auto_mc": 0.2,
+      "threshold": 4.5,
+      "n": 171,
+      "b": 1.1364094323711724,
+      "bootstrap_percentiles": [
+        0.989498812364878,
+        1.3320960790216312
+      ]
+    },
+    {
+      "years": [
+        2000,
+        2009
+      ],
+      "auto_mc": 0.2,
+      "threshold": 5.0,
+      "n": 44,
+      "b": 1.0499427035023683,
+      "bootstrap_percentiles": [
+        0.8307343102078986,
+        1.3849597275166134
+      ]
+    },
+    {
+      "years": [
+        2010,
+        2019
+      ],
+      "auto_mc": 4.5,
+      "threshold": 4.0,
+      "n": 404,
+      "b": 0.729542497667001,
+      "bootstrap_percentiles": [
+        0.6797945396703368,
+        0.7818848961181523
+      ]
+    },
+    {
+      "years": [
+        2010,
+        2019
+      ],
+      "auto_mc": 4.5,
+      "threshold": 4.5,
+      "n": 215,
+      "b": 1.1708252490181714,
+      "bootstrap_percentiles": [
+        1.0067203623633332,
+        1.3782038909106895
+      ]
+    },
+    {
+      "years": [
+        2010,
+        2019
+      ],
+      "auto_mc": 4.5,
+      "threshold": 5.0,
+      "n": 50,
+      "b": 0.9240308125601124,
+      "bootstrap_percentiles": [
+        0.7050235095832021,
+        1.2848949168735286
+      ]
+    },
+    {
+      "years": [
+        2020,
+        2026
+      ],
+      "auto_mc": 2.5,
+      "threshold": 4.0,
+      "n": 442,
+      "b": 0.8566501294235864,
+      "bootstrap_percentiles": [
+        0.8011609390702724,
+        0.9241375906500862
+      ]
+    },
+    {
+      "years": [
+        2020,
+        2026
+      ],
+      "auto_mc": 2.5,
+      "threshold": 4.5,
+      "n": 189,
+      "b": 1.2402788921081074,
+      "bootstrap_percentiles": [
+        1.0580259999963209,
+        1.460547207482868
+      ]
+    },
+    {
+      "years": [
+        2020,
+        2026
+      ],
+      "auto_mc": 2.5,
+      "threshold": 5.0,
+      "n": 36,
+      "b": 0.9668893845712488,
+      "bootstrap_percentiles": [
+        0.6988781263611413,
+        1.441076965697304
+      ]
+    }
+  ],
+  "declustering": {
+    "raw": {
+      "n": 10190,
+      "b_at_4_5": 1.0803859328910126
+    },
+    "GK_forward": {
+      "n": 5011,
+      "b_at_4_5": 1.0400269235376767
+    },
+    "fixed_100km_30d": {
+      "n": 3566,
+      "b_at_4_5": 1.0353783643782342
+    }
+  },
+  "sources_above_mc": 656,
+  "sources_depth_ge_70km": 246,
+  "sensitivity_pga_475_g": [
+    {
+      "name": "Meikhtila",
+      "baseline": 0.12933546140254096,
+      "omit_depth_ge_70km": 0.11440242923373911,
+      "rock_760": 0.08731241940969695,
+      "sigma_minus_20pct": 0.10695888391263844,
+      "sigma_plus_20pct": 0.15842434973358777
+    },
+    {
+      "name": "Kun Chaung",
+      "baseline": 0.1316327765774356,
+      "omit_depth_ge_70km": 0.13031160648391688,
+      "rock_760": 0.11419554899055769,
+      "sigma_minus_20pct": 0.11033815998939976,
+      "sigma_plus_20pct": 0.1589426459622454
+    },
+    {
+      "name": "Ta Nai Hka",
+      "baseline": 0.18690724479569104,
+      "omit_depth_ge_70km": 0.1750851940130204,
+      "rock_760": 0.12650657663529283,
+      "sigma_minus_20pct": 0.1516697641564177,
+      "sigma_plus_20pct": 0.23875704255036773
+    }
+  ]
+}
