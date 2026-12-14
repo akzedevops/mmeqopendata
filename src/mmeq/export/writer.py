@@ -91,7 +91,9 @@ def _atomic_write(path: str, write_fn) -> None:
         # cannot leave the rename persisted but the contents empty/truncated —
         # which load_combined_json would then silently treat as an empty store
         # and overwrite the accumulated catalog on the next merge (audit).
-        with open(tmp, "rb") as _f:
+        # Windows requires a writable descriptor for fsync; rb+ is also
+        # compatible with POSIX and does not modify the completed temp file.
+        with open(tmp, "rb+") as _f:
             os.fsync(_f.fileno())
         # mkstemp creates 0600 temp files and os.replace preserves the mode;
         # match the 0644 the repo's committed data files use.
@@ -176,7 +178,7 @@ def save_merged_json(df: pd.DataFrame, path: str) -> None:
     """
     if df.empty:
         return
-    existing = load_combined_json(path)
+    existing = load_combined_json(path, strict=True)
     merged = merge_combined_json(existing, df.to_dict(orient="records"))
     save_combined_json(merged, path)
 
@@ -184,23 +186,27 @@ def save_merged_json(df: pd.DataFrame, path: str) -> None:
 def save_combined_json(records: List[dict], path: str) -> None:
     """Atomically write the combined-JSON store ({"earthquakes": records}).
 
-    Must go through _atomic_write: a truncated combined JSON is silently treated
-    as empty by load_combined_json, which would erase the accumulated history on
-    the next merge.
+    A partial file would block the next merge until history was restored.
     """
     payload = {"earthquakes": records}
     _atomic_write(path, lambda p: _dump_json(payload, p))
 
 
-def load_combined_json(path: Optional[str] = None) -> List[dict]:
+def load_combined_json(path: Optional[str] = None, *, strict: bool = False) -> List[dict]:
+    """Use strict mode before merging so unreadable history cannot be overwritten."""
     if path is None:
         path = COMBINED_JSON
     if not os.path.exists(path):
         return []
     try:
         with open(path, encoding="utf-8") as f:
-            return json.load(f).get("earthquakes", [])
+            records = json.load(f)["earthquakes"]
+        if not isinstance(records, list) or not all(isinstance(r, dict) for r in records):
+            raise TypeError("earthquakes must be a list of records")
+        return records
     except Exception as e:
+        if strict:
+            raise OSError(f"Could not load JSON store {path}: {e}") from e
         logger.warning(f"Could not load existing combined JSON: {e}")
         return []
 

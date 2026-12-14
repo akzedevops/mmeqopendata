@@ -1,22 +1,9 @@
 """
 Dam fragility curves for seismic risk assessment.
 
-Implements log-normal fragility functions for different dam types and damage states,
-following HAZUS (FEMA 2003) and Zhang et al. (2009) methodologies.
-
-Damage states:
-    DS0: None (no damage)
-    DS1: Slight/Slight
-    DS2: Moderate
-    DS3: Extensive
-    DS4: Complete (failure)
-
-References:
-    FEMA (2003). HAZUS-MH Technical Manual, Chapter 8: Earthquake Loss Estimation
-    Zhang, L. M., Xu, Y., & Jia, J. S. (2009). Analysis of the risk of dam failure
-    from earthquakes. Proc. ICOLD 23rd Congress.
-    Tekie, P. B., & Ellingwood, B. R. (2003). Seismic fragility assessment of
-    concrete gravity dams. Earthquake Eng. Struct. Dyn., 32(14), 2221-2240.
+Illustrative lognormal curves with assumed parameters. These curves have no
+site-specific calibration and are unsuitable for dam safety decisions. See
+docs/scientific-integrity.md for classification limits and source conflicts.
 """
 
 import logging
@@ -74,20 +61,33 @@ LOSS_RATIOS = {
 }
 
 
+_DAM_TYPE_WHITELIST = {
+    "cg": "concrete",
+    "rcc": "concrete",
+    "rcc gravity dam": "concrete",
+    "concrete": "concrete",
+    "gravity dam": "concrete",
+    "cfrd": "rockfill",
+    "rockfill": "rockfill",
+    "zone type/rockfill": "rockfill",
+    "earth": "earthfill",
+}
+
+# Independent literature review found conflicting material classifications for
+# these two inventory rows. Preserve their raw labels but withhold fragility.
+_WITHHELD_DAM_NAMES = {"paung laung (lower)", "thauk ye khat 2"}
+
+
 def classify_dam_type(dam_props: dict) -> str:
-    """
-    Classify dam into fragility type category based on properties.
-    """
-    func = str(dam_props.get("function", "")).lower()
-
-    if "concrete" in func or "gravity" in func or "buttress" in func or "arch" in func:
-        return "concrete"
-    if "rockfill" in func or "rock" in func:
-        return "rockfill"
-    if "earth" in func or "embankment" in func or "fill" in func or "earthfill" in func:
-        return "earthfill"
-
-    return "earthfill"
+    """Classify only explicit raw dam_type values; never infer from function."""
+    name = str(dam_props.get("name", "")).strip().casefold()
+    if name in _WITHHELD_DAM_NAMES:
+        return "unknown"
+    raw_type = dam_props.get("dam_type")
+    if raw_type is None or (isinstance(raw_type, float) and math.isnan(raw_type)):
+        return "unknown"
+    normalized = str(raw_type).strip().casefold()
+    return _DAM_TYPE_WHITELIST.get(normalized, "unknown")
 
 
 def fragility_probability(pga_g: float, dam_type: str = "default") -> Dict[str, float]:
@@ -105,10 +105,14 @@ def fragility_probability(pga_g: float, dam_type: str = "default") -> Dict[str, 
     -------
     dict with keys DS1-DS4, values are exceedance probabilities
     """
+    if not math.isfinite(pga_g) or pga_g < 0:
+        raise ValueError("PGA must be finite and nonnegative")
+    if dam_type == "unknown":
+        return {ds: float("nan") for ds in ["DS1", "DS2", "DS3", "DS4"]}
     if pga_g <= 0:
         return {"DS1": 0.0, "DS2": 0.0, "DS3": 0.0, "DS4": 0.0}
 
-    params = FRAGILITY_PARAMS.get(dam_type, FRAGILITY_PARAMS["default"])
+    params = FRAGILITY_PARAMS[dam_type]
 
     probs = {}
     for ds in ["DS1", "DS2", "DS3", "DS4"]:
@@ -131,6 +135,8 @@ def damage_state_probabilities(pga_g: float, dam_type: str = "default") -> Dict[
     """
     exceed = fragility_probability(pga_g, dam_type)
 
+    if dam_type == "unknown":
+        return {ds: float("nan") for ds in DAMAGE_STATE_LABELS}
     p = {"DS0": 1.0 - exceed["DS1"]}
     p["DS1"] = exceed["DS1"] - exceed["DS2"]
     p["DS2"] = exceed["DS2"] - exceed["DS3"]
@@ -153,8 +159,10 @@ def expected_loss_ratio(pga_g: float, dam_type: str = "default") -> float:
     return elr
 
 
-def most_likely_damage_state(pga_g: float, dam_type: str = "default") -> str:
-    """Return the most likely damage state given PGA."""
+def most_likely_damage_state(pga_g: float, dam_type: str = "default") -> Optional[str]:
+    """Return the most likely damage state, or None when material is unknown."""
+    if dam_type == "unknown":
+        return None
     probs = damage_state_probabilities(pga_g, dam_type)
     return max(probs, key=probs.get)
 
@@ -173,7 +181,6 @@ def compute_dam_fragilities(
     -------
     list of dicts with fragility analysis results per dam
     """
-    import json
     import pandas as pd
 
     if dam_risk_df is not None and hasattr(dam_risk_df, "iterrows"):
@@ -188,8 +195,33 @@ def compute_dam_fragilities(
 
     results = []
     for _, row in dam_risk_df.iterrows():
-        pga_g = float(row.get("pga_g", 0))
-        dam_type = classify_dam_type(row.to_dict() if hasattr(row, "to_dict") else {})
+        pga_g = float(row["pga_g"])
+        if not math.isfinite(pga_g) or pga_g < 0:
+            raise ValueError("PGA must be finite and nonnegative")
+        props = row.to_dict() if hasattr(row, "to_dict") else {}
+        raw_dam_type = props.get("dam_type")
+        if pd.isna(raw_dam_type) or not str(raw_dam_type).strip():
+            raw_dam_type = None
+        dam_type = classify_dam_type(props)
+
+        if dam_type == "unknown":
+            result = {
+                "name": row.get("name", "Unknown"),
+                "latitude": row.get("latitude", 0),
+                "longitude": row.get("longitude", 0),
+                "dam_type": raw_dam_type,
+                "fragility_class": dam_type,
+                "pga_g": round(pga_g, 4),
+                "curve_basis": "not assigned: unclassified or conflicting dam type",
+            }
+            result.update({
+                key: None for key in (
+                    "p_none", "p_slight", "p_moderate", "p_extensive", "p_complete",
+                    "expected_loss_ratio", "most_likely_damage",
+                )
+            })
+            results.append(result)
+            continue
 
         probs = damage_state_probabilities(pga_g, dam_type)
         elr = expected_loss_ratio(pga_g, dam_type)
@@ -199,8 +231,10 @@ def compute_dam_fragilities(
             "name": row.get("name", "Unknown"),
             "latitude": row.get("latitude", 0),
             "longitude": row.get("longitude", 0),
-            "dam_type": dam_type,
+            "dam_type": raw_dam_type,
+            "fragility_class": dam_type,
             "pga_g": round(pga_g, 4),
+            "curve_basis": "illustrative generic curve without site calibration",
             "p_none": round(probs["DS0"], 4),
             "p_slight": round(probs["DS1"], 4),
             "p_moderate": round(probs["DS2"], 4),
@@ -215,10 +249,11 @@ def compute_dam_fragilities(
     n_moderate = sum(1 for r in results if r["most_likely_damage"] == "Moderate")
     n_slight = sum(1 for r in results if r["most_likely_damage"] == "Slight")
     n_none = sum(1 for r in results if r["most_likely_damage"] == "None")
+    n_unknown = sum(1 for r in results if r["fragility_class"] == "unknown")
 
     logger.info(
         f"Fragility: {n_none} None, {n_slight} Slight, {n_moderate} Moderate, "
-        f"{n_extensive} Extensive, {n_complete} Complete"
+        f"{n_extensive} Extensive, {n_complete} Complete, {n_unknown} unclassified"
     )
 
     return results
@@ -229,18 +264,22 @@ def generate_fragility_curves(
     pga_range: np.ndarray = None,
 ) -> pd.DataFrame:
     """
-    Generate fragility curve data for plotting.
+    Generate illustrative generic fragility curve data for plotting.
 
-    Returns DataFrame with pga_g and exceedance probabilities for each damage state.
+    These are generic illustrative curves, not Myanmar-specific or
+    dam-specific fragility assessments. Returns PGA and exceedance probabilities.
     """
     import pandas as pd
 
     if pga_range is None:
         pga_range = np.linspace(0.01, 2.0, 200)
 
-    params = FRAGILITY_PARAMS.get(dam_type, FRAGILITY_PARAMS["default"])
+    params = FRAGILITY_PARAMS[dam_type]
 
-    data = {"pga_g": pga_range}
+    data = {
+        "pga_g": pga_range,
+        "curve_basis": "illustrative generic curve; not a dam-specific assessment",
+    }
     for ds in ["DS1", "DS2", "DS3", "DS4"]:
         median = params[ds]["median"]
         beta = params[ds]["beta"]

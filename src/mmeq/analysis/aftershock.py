@@ -10,14 +10,26 @@ from mmeq.analysis.seismology import select_scenario_event
 logger = logging.getLogger(__name__)
 
 
+def expected_count(K: float, c: float, p: float, start: float, end: float) -> float:
+    """Exact integral of K/(t+c)^p over hours (start, end], stable near p=1."""
+    if not (0 <= start <= end and c > 0 and K >= 0 and p > 0):
+        raise ValueError("Invalid Omori interval or parameters")
+    log_ratio = math.log1p((end - start) / (start + c))
+    q = 1.0 - p
+    return K * (log_ratio if q == 0 else (start + c) ** q * math.expm1(q * log_ratio) / q)
+
+
 def omori_params(
     mainshock_time: pd.Timestamp,
     catalog: pd.DataFrame,
     window_days: float = 30,
     min_mag: float = 3.0,
+    start_hours: float = 0.0,
 ) -> Tuple[float, float, float]:
+    if not 0 <= start_hours < window_days * 24:
+        raise ValueError("Invalid fitting interval")
     aftershocks = catalog[
-        (catalog["time_utc"] > mainshock_time)
+        (catalog["time_utc"] > mainshock_time + pd.Timedelta(hours=start_hours))
         & (catalog["time_utc"] <= mainshock_time + pd.Timedelta(days=window_days))
         & (catalog["mag"] >= min_mag)
     ].copy()
@@ -48,9 +60,7 @@ def omori_params(
     n = len(t_obs)
 
     def _integral(c: float, p: float) -> float:
-        if abs(p - 1.0) < 1e-9:
-            return math.log((T + c) / c)
-        return ((T + c) ** (1.0 - p) - c ** (1.0 - p)) / (1.0 - p)
+        return expected_count(1.0, c, p, start_hours, T)
 
     def _neg_loglik(x) -> float:
         log_c, p = x
@@ -94,10 +104,7 @@ def forecast_aftershocks(
 
     t = np.linspace(t_start_hours, t_end_hours, 100)
     rate = K / (t + c) ** p
-    cumul = np.zeros_like(t)
-    for i in range(1, len(t)):
-        dt = t[i] - t[i - 1]
-        cumul[i] = cumul[i - 1] + rate[i] * dt
+    cumul = [expected_count(K, c, p, t_start_hours, ti) for ti in t]
 
     return pd.DataFrame({
         "hours_since_mainshock": t,
@@ -111,7 +118,16 @@ def modified_omori_forecast(
     mainshock_time: pd.Timestamp = None,
     forecast_days: int = 90,
     min_mag: float = 3.0,
+    *,
+    as_of=None,
 ) -> Tuple[pd.DataFrame, dict]:
+    """Fit only data available by as_of. Default to the last catalog timestamp."""
+    catalog = catalog.copy()
+    catalog["time_utc"] = pd.to_datetime(catalog["time_utc"], utc=True)
+    issue = pd.to_datetime(as_of, utc=True) if as_of is not None else catalog.time_utc.max()
+    catalog = catalog[catalog.time_utc <= issue]
+    if catalog.empty:
+        return pd.DataFrame(), {}
     if mainshock_time is None:
         # Max-magnitude event with ties broken by recency (the catalog holds
         # two M7.7s; a bare idxmax silently fits the 1988 Lancang event
@@ -119,31 +135,31 @@ def modified_omori_forecast(
         mainshock = select_scenario_event(catalog)
         mainshock_time = mainshock["time_utc"]
         if isinstance(mainshock_time, str):
-            mainshock_time = pd.Timestamp(mainshock_time)
+            mainshock_time = pd.to_datetime(mainshock_time, utc=True)
     else:
         # Caller supplied the mainshock time: describe the event nearest that
         # time, not the global-max event, so the reported lat/lon/mag match the
         # window the Omori fit is centred on.
-        mainshock_time = pd.Timestamp(mainshock_time)
+        mainshock_time = pd.to_datetime(mainshock_time, utc=True)
         idx = (pd.to_datetime(catalog["time_utc"]) - mainshock_time).abs().idxmin()
         mainshock = catalog.loc[idx]
 
-    K, c, p = omori_params(mainshock_time, catalog, window_days=30, min_mag=min_mag)
+    elapsed_hours = (issue - mainshock_time).total_seconds() / 3600
+    if elapsed_hours <= 0:
+        return pd.DataFrame(), {}
+    K, c, p = omori_params(mainshock_time, catalog, window_days=min(30, elapsed_hours / 24), min_mag=min_mag)
 
     if K <= 0:
         logger.warning("Could not fit Omori parameters")
         return pd.DataFrame(), {}
 
-    # mainshock_time may be tz-naive or tz-aware depending on how time_utc was
-    # loaded; normalize to UTC before differencing with an aware "now".
-    ms_utc = mainshock_time.tz_localize("UTC") if mainshock_time.tzinfo is None else mainshock_time.tz_convert("UTC")
-    elapsed_hours = (pd.Timestamp.now(tz="UTC") - ms_utc).total_seconds() / 3600
     forecast_hours = forecast_days * 24
     start_h = max(0, elapsed_hours)
 
     forecast_df = forecast_aftershocks(K, c, p, start_h, start_h + forecast_hours)
 
     params = {
+        "as_of_utc": issue.isoformat(),
         "mainshock_mag": float(mainshock["mag"]),
         "mainshock_time": str(mainshock_time),
         "mainshock_lat": float(mainshock["latitude"]),
@@ -161,9 +177,7 @@ def modified_omori_forecast(
 
     for days, key in [(7, "expected_aftershocks_7d"), (30, "expected_aftershocks_30d"), (90, "expected_aftershocks_90d")]:
         end_h = start_h + days * 24
-        sub = forecast_df[forecast_df["hours_since_mainshock"] <= end_h]
-        if not sub.empty:
-            params[key] = round(sub["cumulative_expected"].iloc[-1] - sub["cumulative_expected"].iloc[0], 0)
+        params[key] = expected_count(K, c, p, start_h, end_h)
 
     logger.info(
         f"Aftershock forecast: {params['expected_aftershocks_30d']:.0f} events (M>={min_mag}) "

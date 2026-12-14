@@ -1,0 +1,3 @@
+# Byte-for-byte Python/Go parity fixtures must keep the Linux writer's LF output.
+go/internal/catalog/testdata/*.csv text eol=lf
+go/internal/catalog/testdata/*.json text eol=lf

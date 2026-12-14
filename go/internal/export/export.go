@@ -8,21 +8,15 @@
 //   - lastUpdated: full scan of the time_utc column of the existing combined CSV,
 //     taking the MAX (the file is written in completion order, never sorted); any
 //     failure falls back to config.StartYear Jan 1.
-//   - Date ranges: month windows from (lastUpdated+1day).replace(day=1) while
-//     current <= yesterday-UTC, each window [month first, month last] — the last
-//     window is NOT clamped to yesterday (Python doesn't clamp; the validation
-//     cutoff below excludes future rows). Month stepping clamps the day like
-//     dateutil.relativedelta (Jan 31 + 1 month = Feb 28), NOT Go's AddDate
-//     normalization — otherwise a Feb window could be skipped entirely.
+//   - Date ranges: complete month windows from the earlier of the cursor month
+//     and the month before the now-24h cutoff month, floored at StartYear. This
+//     re-fetches partial months and never skips the final eligible month.
 //   - Validation cutoff: end_date = now(UTC) - 24h, an instant (not yesterday
 //     23:59:59), matching validate_quake_data's default.
-//   - A month whose fetch fails is logged and skipped; the run continues and
-//     Run returns a non-nil error at the end (Python sets has_error and exits 1).
-//   - Monthly files are overwritten with just the new frame; yearly/combined CSVs
-//     merge+dedup keyed on id keep-last; the combined JSON merges keyed on id.
-//   - Yearly JSON quirk: Python calls save_to_json(ydf) where ydf is only THIS
-//     run's fetched frames for the year — the yearly JSON is overwritten, not
-//     merged. Replicated verbatim (WriteJSON, not a merge).
+//   - After a fetch failure, subsequent successful months are saved locally.
+//     Aggregates stop before the failed month and Run returns an error.
+//   - Monthly CSV/JSON and yearly/combined stores merge+dedup by ID to preserve
+//     backfills and previously recovered records.
 //   - "No new data" (no ranges, or every fetched month validated to empty) logs
 //     and returns nil (unless a month errored).
 package export
@@ -37,6 +31,7 @@ import (
 	"net/http"
 	"os"
 	"path/filepath"
+	"strconv"
 	"sync"
 	"time"
 
@@ -172,30 +167,26 @@ func lastUpdatedDate(combinedCSV string) time.Time {
 	return last
 }
 
-// addMonthClamped adds one calendar month keeping the day-of-month, clamping to
-// the target month's last day — dateutil.relativedelta(months=1) semantics
-// (Jan 31 -> Feb 28), NOT time.AddDate's normalization (Jan 31 -> Mar 3).
-func addMonthClamped(t time.Time) time.Time {
-	first := time.Date(t.Year(), t.Month(), 1, 0, 0, 0, 0, time.UTC).AddDate(0, 1, 0)
-	lastDay := first.AddDate(0, 1, -1).Day()
-	d := t.Day()
-	if d > lastDay {
-		d = lastDay
-	}
-	return time.Date(first.Year(), first.Month(), d, 0, 0, 0, 0, time.UTC)
-}
-
-// dateRanges mirrors fetcher.generate_date_ranges: month windows from
-// lastUpdated+1day through endDate (both dates at midnight UTC, inclusive).
+// dateRanges mirrors fetcher.generate_date_ranges. Complete month windows begin
+// at the earlier of the cursor month and the previous cutoff month, floored at
+// StartYear. Month-first stepping never skips the final eligible month.
 func dateRanges(lastUpdated, endDate time.Time) []monthRange {
+	current := time.Date(lastUpdated.Year(), lastUpdated.Month(), 1, 0, 0, 0, 0, time.UTC)
+	previousCutoff := time.Date(endDate.Year(), endDate.Month(), 1, 0, 0, 0, 0, time.UTC).AddDate(0, -1, 0)
+	if previousCutoff.Before(current) {
+		current = previousCutoff
+	}
+	start := time.Date(config.StartYear, time.January, 1, 0, 0, 0, 0, time.UTC)
+	if current.Before(start) {
+		current = start
+	}
 	var out []monthRange
-	for current := lastUpdated.AddDate(0, 0, 1); !current.After(endDate); current = addMonthClamped(current) {
-		from := time.Date(current.Year(), current.Month(), 1, 0, 0, 0, 0, time.UTC)
-		to := from.AddDate(0, 1, -1) // last day of the month; never clamped to endDate
+	for ; !current.After(endDate); current = current.AddDate(0, 1, 0) {
+		to := current.AddDate(0, 1, -1) // last day; validation filters future rows
 		out = append(out, monthRange{
-			Year:  from.Year(),
-			Month: int(from.Month()),
-			From:  from.Format(dateLayout),
+			Year:  current.Year(),
+			Month: int(current.Month()),
+			From:  current.Format(dateLayout),
 			To:    to.Format(dateLayout),
 		})
 	}
@@ -206,6 +197,133 @@ func dateRanges(lastUpdated, endDate time.Time) []monthRange {
 type monthResult struct {
 	quakes []catalog.Quake
 	err    error
+}
+
+// readMonthlyCSV is the legacy fallback when a monthly CSV has no JSON pair.
+// It never validates away old or backfilled records. Parsing is by column name.
+func readMonthlyCSV(path string) ([]catalog.Quake, error) {
+	f, err := os.Open(path)
+	if os.IsNotExist(err) {
+		return nil, nil
+	}
+	if err != nil {
+		return nil, err
+	}
+	defer f.Close()
+	r := csv.NewReader(f)
+	r.FieldsPerRecord = -1
+	r.LazyQuotes = true
+	header, err := r.Read()
+	if err != nil {
+		return nil, err
+	}
+	index := make(map[string]int, len(header))
+	for i, name := range header {
+		index[name] = i
+	}
+	if _, ok := index["id"]; !ok {
+		return nil, fmt.Errorf("export: legacy monthly CSV %s has no id column", path)
+	}
+	var quakes []catalog.Quake
+	for {
+		record, err := r.Read()
+		if err == io.EOF {
+			break
+		}
+		if err != nil {
+			return nil, fmt.Errorf("export: read legacy monthly CSV %s: %w", path, err)
+		}
+		q := catalog.Quake{Extra: make(map[string]any, len(header))}
+		for i, name := range header {
+			if i >= len(record) || record[i] == "" {
+				continue
+			}
+			value := record[i]
+			switch name {
+			case "id":
+				q.ID, q.Extra[name] = value, value
+			case "time_utc":
+				q.TimeUTC = value
+			case "time_mmt":
+				q.TimeMMT = value
+			case "latitude", "longitude", "depth", "mag", "distance_km":
+				n, parseErr := strconv.ParseFloat(value, 64)
+				if parseErr != nil {
+					return nil, fmt.Errorf("export: parse %s in %s: %w", name, path, parseErr)
+				}
+				switch name {
+				case "latitude":
+					q.Latitude = n
+				case "longitude":
+					q.Longitude = n
+				case "depth":
+					q.Depth = n
+				case "mag":
+					q.Mag = n
+				case "distance_km":
+					q.Extra[name] = n
+				}
+			default:
+				q.Extra[name] = value
+			}
+		}
+		quakes = append(quakes, q)
+	}
+	return quakes, nil
+}
+
+// readStoredMonthly prefers JSON, which retains field names and JSON types.
+// CSV supplies any unmatched backfills.
+func readStoredMonthly(csvPath, jsonPath string) ([]catalog.Quake, error) {
+	stored, err := catalog.ReadMonthlyJSON(jsonPath)
+	if err != nil {
+		return nil, err
+	}
+	csvRecords, err := readMonthlyCSV(csvPath)
+	if err != nil {
+		return nil, err
+	}
+	// JSON supplies string types for empty CSV cells, which otherwise have no
+	// type information. This preserves fields such as state="".
+	stringFields := make(map[string]bool)
+	for _, jsonRecord := range stored {
+		for name, value := range jsonRecord.Extra {
+			if _, isString := value.(string); isString {
+				stringFields[name] = true
+			}
+		}
+	}
+	for i := range csvRecords {
+		for name := range stringFields {
+			if _, present := csvRecords[i].Extra[name]; !present {
+				csvRecords[i].Extra[name] = ""
+			}
+		}
+	}
+	// JSON is authoritative for an ID present in both stores. CSV-only rows
+	// remain eligible backfills; they are not silently discarded.
+	return appendStoredMonthly(stored, csvRecords), nil
+}
+
+// appendStoredMonthly keeps every fresh typed row unchanged. Stored records
+// are only appended when their ID is absent from the fresh batch; a stored
+// revision must never replace a newly fetched one.
+func appendStoredMonthly(fresh, stored []catalog.Quake) []catalog.Quake {
+	freshIDs := make(map[string]bool, len(fresh))
+	for _, q := range fresh {
+		if q.ID != "" {
+			freshIDs[q.ID] = true
+		}
+	}
+	out := make([]catalog.Quake, 0, len(fresh)+len(stored))
+	out = append(out, fresh...)
+	for _, q := range stored {
+		if q.ID != "" && freshIDs[q.ID] {
+			continue
+		}
+		out = append(out, q)
+	}
+	return out
 }
 
 // Run executes one export cycle. It returns nil on success (including the
@@ -301,28 +419,39 @@ func Run(opts Options) error {
 	for i, r := range ranges {
 		res := results[i]
 		if res.err != nil {
+			// Preserve later successful months locally, but only advance
+			// the aggregate cursor through the contiguous successful prefix.
 			hasError = true
 			log.Printf("Failed to process %d-%02d: %v", r.Year, r.Month, res.err)
-			continue
-		}
-		if len(res.quakes) == 0 {
 			continue
 		}
 		name := fmt.Sprintf("earthquakes_%d_%02d", r.Year, r.Month)
 		monthlyCSV := filepath.Join(opts.ExportDir, "csv", "monthly", name+".csv")
 		monthlyJSON := filepath.Join(opts.ExportDir, "json", "monthly", name+".json")
-		if err := catalog.WriteMonthlyCSV(res.quakes, monthlyCSV, catalog.DefaultColumns); err != nil {
-			return fmt.Errorf("export: write %s: %w", monthlyCSV, err)
+		stored, readErr := readStoredMonthly(monthlyCSV, monthlyJSON)
+		if readErr != nil {
+			return fmt.Errorf("export: read stored monthly %d-%02d: %w", r.Year, r.Month, readErr)
 		}
-		if err := catalog.WriteJSON(res.quakes, monthlyJSON); err != nil {
-			return fmt.Errorf("export: write %s: %w", monthlyJSON, err)
+		// Keep fresh typed rows exactly as fetched and validated. Only stored
+		// rows absent from this batch are appended, preserving backfills while
+		// preventing an older stored revision from replacing a fresh response.
+		res.quakes = appendStoredMonthly(res.quakes, stored)
+		if len(results[i].quakes) > 0 {
+			if err := catalog.WriteMergedCSV(res.quakes, monthlyCSV, catalog.DefaultColumns); err != nil {
+				return fmt.Errorf("export: write %s: %w", monthlyCSV, err)
+			}
+			if err := catalog.MergeCombinedJSON(monthlyJSON, res.quakes, monthlyJSON); err != nil {
+				return fmt.Errorf("export: write %s: %w", monthlyJSON, err)
+			}
+			log.Printf("Updated %d-%02d: %d records", r.Year, r.Month, len(results[i].quakes))
 		}
-		if _, ok := yearly[r.Year]; !ok {
-			years = append(years, r.Year)
+		if !hasError && len(res.quakes) > 0 {
+			if _, ok := yearly[r.Year]; !ok {
+				years = append(years, r.Year)
+			}
+			yearly[r.Year] = append(yearly[r.Year], res.quakes...)
+			all = append(all, res.quakes...)
 		}
-		yearly[r.Year] = append(yearly[r.Year], res.quakes...)
-		all = append(all, res.quakes...)
-		log.Printf("Updated %d-%02d: %d records", r.Year, r.Month, len(res.quakes))
 	}
 
 	if len(all) == 0 {
@@ -359,9 +488,9 @@ func Run(opts Options) error {
 		return fmt.Errorf("export: write %s: %w", combinedJSON, err)
 	}
 
-	log.Printf("All done! Earthquake data is up to date!")
 	if hasError {
 		return errors.New("export: one or more months failed")
 	}
+	log.Printf("All done! Earthquake data is up to date!")
 	return nil
 }

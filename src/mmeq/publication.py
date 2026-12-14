@@ -1,5 +1,6 @@
 """Generate publication values from report artifacts and validate site downloads."""
-import hashlib
+from mmeq import config
+from mmeq.analysis.integrity import CATALOG_FIELDS, check_catalog_stores, digest, pga_at_475, write_diagnostics
 import json
 import re
 from html.parser import HTMLParser
@@ -50,9 +51,22 @@ def _replace_block(text: str, name: str, replacement: str) -> str:
 
 
 def publish(catalog_path: Path, site: Path, paper: Path, readme: Path, report_input: Path) -> dict:
-    catalog = pd.read_csv(catalog_path)
-    catalog["time_utc"] = pd.to_datetime(catalog["time_utc"], errors="raise")
+    catalog = pd.read_csv(catalog_path, low_memory=False)
     report = site / "report"
+    # Keep original per-column text and nulls in a standards-compliant alternate download.
+    raw = pd.read_csv(catalog_path, dtype=str, keep_default_na=False).replace("", None)
+    if set(raw.columns) != CATALOG_FIELDS or catalog.id.isna().any() or not catalog.id.is_unique:
+        raise ValueError("Expected a complete, uniquely keyed 32-column catalog")
+    if catalog_path.parent.name == "combined" and catalog_path.parent.parent.name == "csv":
+        check_catalog_stores(catalog_path)
+    for key in ("latitude", "longitude", "depth", "mag", "distance_km"):
+        if key in raw:
+            raw[key] = pd.to_numeric(raw[key], errors="raise")
+    records = raw.to_json(orient="records", double_precision=15, force_ascii=False)
+    (report / "catalog.json").write_text('{"earthquakes":' + records + '}\n', encoding="utf8")
+    catalog["time_utc"] = pd.to_datetime(catalog["time_utc"], errors="raise")
+    if catalog.time_utc.isna().any() or not np.isfinite(raw[["latitude","longitude","depth","mag"]].to_numpy(float)).all():
+        raise ValueError("Missing event time or nonfinite earthquake measurement")
     risk = pd.read_csv(report / "dam_risk_scores.csv")
     buildings = pd.read_csv(report / "building_exposure.csv")
     stations = pd.read_csv(report / "shakemap_validation.csv")
@@ -69,14 +83,34 @@ def publish(catalog_path: Path, site: Path, paper: Path, readme: Path, report_in
     hazard = []
     for path in sorted((report / "hazard_curves").glob("*.csv")):
         curve = pd.read_csv(path)
-        rates = curve["annual_rate"].to_numpy()
-        if rates.max() <= 1 / 475 or rates.min() >= 1 / 475:
-            raise ValueError(f"475-year PGA outside sampled curve: {path}")
-        hazard.append(float(np.interp(1 / 475, rates[::-1], curve["pga_g"].to_numpy()[::-1])))
+        hazard.append(pga_at_475(curve))
     if len(hazard) != len(risk):
         raise ValueError("Hazard curve count must match dam inventory")
     high_count = int(grades.get("Critical", 0) + grades.get("High", 0))
+    upper = risk.risk_grade_upper.value_counts()
+    upper_count = int(upper.get("Critical", 0) + upper.get("High", 0))
+    complete = risk[risk.status == "Complete"]
+    high = ["Critical", "High"]
+    if not risk.risk_grade.isin(high + ["Moderate", "Low"]).all() or not risk.risk_grade_upper.isin(
+            high + ["Moderate", "Low"]).all():
+        raise ValueError("Missing or invalid grade")
+    if (risk.risk_grade.isin(high) & ~risk.risk_grade_upper.isin(high)).any():
+        raise ValueError("Reversed grade bounds")
+    fractions = (sensitivity.critical + sensitivity.high) / len(risk)
+    upper_fractions = (sensitivity.critical_upper + sensitivity.high_upper) / len(risk)
+    if sensitivity.empty or (fractions > upper_fractions).any():
+        raise ValueError("Invalid weight sensitivity")
     values = {
+        "HighUpper": str(upper_count),
+        "HighRange": f"{high_count}–{upper_count}",
+        "HighUpperPercent": f"{100 * upper_count / len(risk):.1f}",
+        "CompleteCount": str(len(complete)),
+        "CompleteLow": str(int(complete.risk_grade.isin(high).sum())),
+        "CompleteHigh": str(int(complete.risk_grade_upper.isin(high).sum())),
+        "MissingSize": str(int(risk.missing_size_fields.notna().sum())),
+        "SensitivityLow": f"{100 * fractions.median():.1f}",
+        "SensitivityHigh": f"{100 * upper_fractions.median():.1f}",
+        "DrawCount": str(len(fractions)),
         "CatalogCount": f"{len(catalog):,}",
         "CatalogLatest": catalog["time_utc"].max().strftime("%Y-%m-%d"),
         "MeanMagnitude": f"{catalog['mag'].mean():.2f}",
@@ -102,15 +136,36 @@ def publish(catalog_path: Path, site: Path, paper: Path, readme: Path, report_in
         "StationCount": str(len(stations)),
         "InRangeStations": str(int(stations["within_distance_range"].sum())),
     }
+    checks = write_diagnostics(catalog, risk, report / "scientific_checks.json")
+    inventory = Path(config.DAMS_PATH or config._REPO_ROOT + "/myanmar_dams.geojson")
+    rupture = Path(config.DATA_DIR) / "shakemap/rupture.json"
+    frag = json.loads((report / "dam_fragility.json").read_text(encoding="utf8"))
+    if len(frag) != len(risk):
+        raise ValueError("Missing fragility rows")
+    values["TypedCount"] = str(int(risk.dam_type.notna().sum()))
+    values["ClassifiedCount"] = str(sum(row["fragility_class"] != "unknown" for row in frag))
+    values["DeepSources"] = str(checks["sources_depth_ge_70km"])
+    values["SourceCount"] = str(checks["sources_above_mc"])
+    regional, _, local = checks["sequence"][:3]
+    values["RegionalSample"] = str(regional["count"])
+    values["LocalSample"] = str(local["count"])
+    values["LocalExpected"] = f"{local['expected_30d']:.1f}"
+    values["LocalObserved"] = str(local["observed_30d"])
+    provenance = {"inventory_sha256": digest(inventory), "rupture_sha256": digest(rupture),
+                  "scenario_id": checks["scenario_id"], "rupture_id": checks["rupture_id"],
+                  "risk_weights": config.RISK_WEIGHTS, "thresholds": config.RISK_GRADE_THRESHOLDS,
+                  "sigma_ln": config.GMPE_SIGMA_LN, "grade_basis": "lower exposure endpoint",
+                  "hash_basis": "UTF-8 file bytes with LF line endings",
+                  "risk_sha256": digest(report / "dam_risk_scores.csv")}
     generated = paper / "generated"
     generated.mkdir(parents=True, exist_ok=True)
     (generated / "stats.tex").write_text(
         "".join(f"\\newcommand{{\\{name}}}{{{value}}}\n" for name, value in values.items()), encoding="utf-8",
     )
-    risk_rows = [f"{grade} & {grades.get(grade, 0)} & {100 * grades.get(grade, 0) / len(risk):.1f}\\% \\\\"
+    risk_rows = [f"{grade} & {grades.get(grade, 0)} & {upper.get(grade, 0)} \\\\"
                  for grade in ("Critical", "High", "Moderate", "Low")]
     risk_table = ("\\begin{tabular}{@{}lrr@{}}\n\\toprule\n"
-                  "Grade & Count & \\% \\\\\n\\midrule\n" + "\n".join(risk_rows)
+                  "Grade & Lower exposure & Upper exposure \\\\\n\\midrule\n" + "\n".join(risk_rows)
                   + "\n\\bottomrule\n\\end{tabular}\n")
     (generated / "risk_table.tex").write_text(risk_table, encoding="utf-8")
     station_rows = []
@@ -127,9 +182,9 @@ def publish(catalog_path: Path, site: Path, paper: Path, readme: Path, report_in
     (generated / "station_table.tex").write_text(station_table, encoding="utf-8")
     critical = risk[risk["risk_grade"] == "Critical"].sort_values("composite_risk", ascending=False).head(10)
     fields = ["name", "pga_g", "dist_to_fault_km", "composite_risk"]
-    metadata = {"catalog_sha256": hashlib.sha256(catalog_path.read_bytes()).hexdigest(), "values": values,
+    metadata = {"catalog_sha256": digest(catalog_path), "provenance": provenance, "values": values,
                 "critical_dams": critical[fields].to_dict(orient="records")}
-    (report / "publication.json").write_text(json.dumps(metadata, indent=2) + "\n", encoding="utf-8")
+    (report / "publication.json").write_text(json.dumps(metadata, indent=2, allow_nan=False) + "\n", encoding="utf-8")
     homepage = site / "index.html"
     html = homepage.read_text(encoding="utf-8")
     html = re.sub(r'(data-stat="([A-Za-z]+)">)[^<]*',
@@ -142,9 +197,10 @@ def publish(catalog_path: Path, site: Path, paper: Path, readme: Path, report_in
     summary = (
         f"Catalog through **{values['CatalogLatest']}**: **{values['CatalogCount']} events**, "
         f"mean M {values['MeanMagnitude']}; {values['LargeFive']} M≥5 and {values['LargeSeven']} M≥7.\n\n"
-        f"Dam screening: **{high_count}/{len(risk)} Critical or High ({values['HighPercent']}%)**. "
-        + ", ".join(f"{grade}: {grades.get(grade, 0)}" for grade in ("Critical", "High", "Moderate", "Low"))
-        + f". These are heuristic screening grades, not failure probabilities.\n\n"
+        f"**Inventory screening** places **{high_count}–{upper_count} of {len(risk)} records** in High or Critical "
+        f"under the two missing-exposure assumptions. Of {len(complete)} entries marked Complete in the source, "
+        f"{values['CompleteLow']}–{values['CompleteHigh']} meet that threshold. "
+        "These are sensitivity bounds for a heuristic score. They do not measure failure probability.\n\n"
         f"Catalog-only 475-year PGA: **{values['HazardMin']}–{values['HazardMax']}g**, "
         f"mean {values['HazardMean']}g; {values['HazardAboveOne']} dams above 0.1g.\n\n"
         f"Scenario building exposure: {values['BuildingSevere']} Severe (VIII), "

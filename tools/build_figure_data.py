@@ -27,6 +27,8 @@ import pandas as pd
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
 
 from mmeq.analysis.dam_risk import _load_dams_df, dam_risk_scores, sensitivity_analysis
+from mmeq.analysis.integrity import check_scenario
+from mmeq import config
 from mmeq.analysis.osm_exposure import _get_vs30
 from mmeq.analysis.seismology import b_value, decluster_catalog
 
@@ -66,9 +68,9 @@ def main() -> int:
              int(vs30_df["vs30"].min()), int(vs30_df["vs30"].max()))
 
     # 2) Catalog + declustered Gutenberg-Richter rates for the PSHA / return periods.
-    df = pd.read_csv(args.catalog, on_bad_lines="skip")
-    df["time_utc"] = pd.to_datetime(df["time_utc"], errors="coerce")
-    df = df.dropna(subset=["time_utc"])
+    df = pd.read_csv(args.catalog)
+    df["time_utc"] = pd.to_datetime(df["time_utc"], errors="raise")
+    check_scenario(df, os.path.join(config.DATA_DIR, "shakemap", "rupture.json"))
     df_dec = decluster_catalog(df)
     b, a, mc = b_value(df_dec["mag"])
     log.info("Declustered G-R: b=%.3f a=%.3f Mc=%.1f (N=%d of %d)",

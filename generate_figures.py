@@ -232,8 +232,8 @@ ax.set_xlim(92, 102)
 ax.set_ylim(9, 29)
 ax.set_xlabel("Longitude (\u00b0E)")
 ax.set_ylabel("Latitude (\u00b0N)")
-ax.set_title("Dam Seismic Risk Assessment \u2014 Myanmar")
-ax.legend(loc="lower left", framealpha=0.95, title="Risk Grade", edgecolor="k")
+ax.set_title("Myanmar inventory screening at lower exposure")
+ax.legend(loc="lower left", framealpha=0.95, title="Lower grade", edgecolor="k")
 ax.set_aspect(1.0)
 fig.savefig(f"{OUT}/fig4_dam_risk_map.pdf")
 fig.savefig(f"{OUT}/fig4_dam_risk_map.png")
@@ -300,7 +300,7 @@ ax2.tick_params(axis="y", labelcolor="red")
 
 ax.set_xlabel("Year")
 ax.set_ylabel("Number of Events")
-ax.set_title("Temporal Evolution of Myanmar Seismicity (1970\u20132026)")
+ax.set_title(f"Temporal Evolution of Myanmar Seismicity ({df.time_utc.dt.year.min()}\u2013{df.time_utc.dt.year.max()})")
 lines1, labels1 = ax.get_legend_handles_labels()
 lines2, labels2 = ax2.get_legend_handles_labels()
 ax.legend(lines1 + lines2, labels1 + labels2, loc="upper left")
@@ -312,29 +312,26 @@ print("Figure 6: Temporal evolution")
 # ========== Figure 7: Risk score distribution + sensitivity ==========
 fig, axes = plt.subplots(1, 3, figsize=(16, 5))
 
-axes[0].hist(risk["composite_risk"], bins=20, color="steelblue", edgecolor="white")
-axes[0].set_xlabel("Composite Risk Score")
-axes[0].set_ylabel("Number of Dams")
-axes[0].set_title("(a) Risk Score Distribution")
-
-grade_counts = risk["risk_grade"].value_counts()
-colors = [grade_colors.get(g, "#888") for g in grade_counts.index]
-axes[1].bar(grade_counts.index, grade_counts.values, color=colors, edgecolor="k")
-axes[1].set_ylabel("Number of Dams")
-axes[1].set_title("(b) Dams by Risk Grade")
-for i, (g, v) in enumerate(zip(grade_counts.index, grade_counts.values)):
-    axes[1].text(i, v + 3, str(v), ha="center", fontweight="bold")
-
-# Sensitivity analysis boxplot
 sens = pd.read_csv("report/sensitivity_analysis.csv")
-grade_data = [sens["critical"], sens["high"], sens["moderate"], sens["low"]]
-bp = axes[2].boxplot(grade_data, tick_labels=["Critical", "High", "Moderate", "Low"],
-                      patch_artist=True)
-for patch, color in zip(bp["boxes"], ["#d62728", "#ff7f0e", "#ffdd57", "#2ca02c"]):
-    patch.set_facecolor(color)
-    patch.set_alpha(0.6)
-axes[2].set_ylabel("Number of Dams")
-axes[2].set_title("(c) Sensitivity Analysis\n(100 Monte Carlo weight samples)")
+grade_names = list(grade_colors)
+x = np.arange(len(grade_names))
+for i, (suffix, label, color) in enumerate([("", "Lower", "#166080"), ("_upper", "Upper", "#c66c20")]):
+    axes[0].hist(risk["composite_risk" + suffix], bins=np.linspace(0, 10, 21), histtype="step",
+                 color=color, lw=2, label=label)
+    counts = risk["risk_grade" + suffix].value_counts().reindex(grade_names, fill_value=0)
+    bars = axes[1].bar(x + (i - 0.5) * 0.38, counts, width=0.38, color=color, label=label)
+    axes[1].bar_label(bars, padding=3)
+    axes[2].plot(np.arange(len(sens)) + 1, sens["critical" + suffix] + sens["high" + suffix],
+                 marker=".", ls="none", color=color, label=label, alpha=0.7)
+axes[0].set_xlabel("Screening score")
+axes[1].set_xticks(x, grade_names)
+axes[1].margins(y=0.18)
+axes[2].set_xlabel("Weight draw")
+for ax, title in zip(axes, ["(a) Score distribution", "(b) Grade counts", "(c) Critical or High by weight draw"]):
+    ax.set_ylabel("Inventory entries")
+    ax.set_title(title)
+    ax.legend(title="Exposure")
+fig.tight_layout()
 
 fig.savefig(f"{OUT}/fig7_risk_distribution.pdf")
 fig.savefig(f"{OUT}/fig7_risk_distribution.png")
@@ -417,14 +414,11 @@ fig, ax = plt.subplots(figsize=(9, 7))
 # (site_lat, site_lon, vs30) — spec 006: hazard is now computed at the dam
 # coordinates with the smoothed-seismicity source model, not at a single
 # collapsed nearest-fault distance.
-representative_dams = [
-    ("Kun Chaung", 18.420, 96.364, 538),
-    ("Taungnyo", 20.452, 95.969, 293),
-    ("Dam near 21.77N 95.89E", 21.774, 95.892, 252),
-    ("Ta Nai Hka", 26.294, 96.950, 279),
-    ("Meikhtila", 20.876, 95.865, 290),
-    ("Dam near 20.85N 96.03E", 20.854, 96.027, 244),
-]
+representative_dams = []
+for name in ("Kun Chaung", "Taungnyo", "Dam near 21.77N 95.89E", "Ta Nai Hka",
+             "Meikhtila", "Dam near 20.85N 96.03E"):
+    row = risk.loc[risk.name == name].iloc[0]
+    representative_dams.append((name, row.latitude, row.longitude, row.vs30))
 
 line_styles = ["-", "--", "-.", ":", "-", "--"]
 colors_hc = ["#d62728", "#ff7f0e", "#2ca02c", "#1f77b4", "#9467bd", "#8c564b"]
@@ -581,7 +575,7 @@ ax1.errorbar(
         mc_sorted["pga_p95_g"].values[:50] - mc_sorted["pga_p50_g"].values[:50],
     ],
     fmt="o", markersize=3, linewidth=0.8, color="#1f77b4", ecolor="#aec7e8",
-    label="Median ± 90% CI", zorder=2
+    label="Median and 5th–95th percentiles", zorder=2
 )
 ax1.axhline(0.1, color="green", linestyle="--", alpha=0.5, label="0.1g threshold")
 ax1.axhline(0.2, color="orange", linestyle="--", alpha=0.5, label="0.2g threshold")

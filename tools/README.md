@@ -31,6 +31,10 @@ cp paper/main.pdf docs/report/paper.pdf
 mmeq publish --check-links
 ```
 
+`mmeq publish` includes the retrospective scientific checks. To rerun those
+alone after a full build, use `mmeq audit`. See the [correction record](../docs/scientific-integrity.md).
+The audit saves no changes to the source catalog.
+
 CI runs these stages with LaTeX in its existing build action. `mmeq publish`
 requires the complete report, emits generated paper inputs under `paper/generated`,
 and updates the README and homepage. Check links after copying figures and PDF.
@@ -96,8 +100,8 @@ nothing new. ComCat is mutable; the exact frozen id sets are in
 
 Re-fetches and merges specific months from the mmeq API into the monthly CSV/JSON
 files (id-dedup), for recovering late-arriving events the daily cron missed
-(the daily window starts at `last_updated + 1 day`, so a month can freeze before
-stragglers land). After running it, reconcile the combined + yearly stores with
+(the daily window revisits the preceding cutoff month, but older
+revisions can still arrive outside that window). After running it, reconcile the combined + yearly stores with
 `mmeq export --rebuild`.
 
 ## `build_figure_data.py`

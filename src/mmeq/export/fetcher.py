@@ -78,17 +78,29 @@ def get_last_updated_date() -> datetime.date:
 def generate_date_ranges(
     end_date: Optional[datetime.date] = None,
 ) -> List[Tuple[int, int, str, str]]:
+    """Return complete calendar-month fetch windows ending before the cutoff month.
+
+    Re-fetch the cursor month so events later on its last observed day are not
+    lost. Always include the month before the sliding now-minus-24-hour cutoff,
+    even when the cursor has moved into the cutoff month. Month-first stepping
+    avoids skipping a month when the cursor is not on the first day.
+    """
     if end_date is None:
         end_date = (datetime.now(timezone.utc) - timedelta(days=1)).date()
-    last_updated = get_last_updated_date()
+    cursor_month = get_last_updated_date().replace(day=1)
+    previous_cutoff_month = (end_date.replace(day=1) - relativedelta(months=1))
+    current = min(cursor_month, previous_cutoff_month)
+    current = max(current, datetime(START_YEAR, 1, 1).date())
+
     date_ranges = []
-    current = last_updated + timedelta(days=1)
     while current <= end_date:
-        dt_from = current.replace(day=1)
-        dt_to = (dt_from + relativedelta(months=1)) - timedelta(days=1)
-        from_date = dt_from.strftime("%Y-%m-%d")
-        to_date = dt_to.strftime("%Y-%m-%d")
-        date_ranges.append((dt_from.year, dt_from.month, from_date, to_date))
+        dt_to = (current + relativedelta(months=1)) - timedelta(days=1)
+        date_ranges.append((
+            current.year,
+            current.month,
+            current.strftime("%Y-%m-%d"),
+            dt_to.strftime("%Y-%m-%d"),
+        ))
         current += relativedelta(months=1)
     return date_ranges
 

@@ -193,6 +193,9 @@ func renderCSVCell(v any, present bool) string {
 	}
 	switch x := v.(type) {
 	case string:
+		if x == pyNaNSentinel || x == pyInfSentinel || x == pyNegInfSentinel {
+			return ""
+		}
 		return x
 	case float64:
 		if math.IsNaN(x) {
@@ -845,23 +848,29 @@ func WriteJSON(quakes []Quake, path string) error {
 	return atomicWrite(path, encodePayload(records))
 }
 
-// loadCombinedRecords mirrors load_combined_json: missing or unreadable files
-// yield an empty list (the Python version logs a warning and returns []).
-func loadCombinedRecords(path string) []any {
+// loadCombinedRecords loads the JSON envelope without treating a corrupt store
+// as empty history, which the next merge would irreversibly overwrite.
+func loadCombinedRecords(path string) ([]any, error) {
 	data, err := os.ReadFile(path)
+	if os.IsNotExist(err) {
+		return nil, nil
+	}
 	if err != nil {
-		return nil
+		return nil, err
 	}
 	v, err := decodeOrdered(data)
 	if err != nil {
-		return nil
+		return nil, err
 	}
 	om, ok := v.(*omap)
 	if !ok {
-		return nil
+		return nil, fmt.Errorf("catalog: %s is not a JSON object", path)
 	}
-	recs, _ := om.vals["earthquakes"].([]any)
-	return recs
+	recs, ok := om.vals["earthquakes"].([]any)
+	if !ok {
+		return nil, fmt.Errorf("catalog: %s has no earthquakes record list", path)
+	}
+	return recs, nil
 }
 
 // tupleKey is the merge fallback key (time_utc, latitude, longitude) for
@@ -964,6 +973,60 @@ func recordKey(rec *omap, unique int) any {
 	return tupleKey{timeUTC: t, lat: lat, lon: lon}
 }
 
+// ReadMonthlyJSON loads stored records for aggregation. Numbers retain their
+// original JSON representation; empty strings and unknown fields are kept.
+func ReadMonthlyJSON(path string) ([]Quake, error) {
+	records, err := loadCombinedRecords(path)
+	if err != nil {
+		return nil, err
+	}
+	out := make([]Quake, 0, len(records))
+	for i, record := range records {
+		rec, ok := record.(*omap)
+		if !ok {
+			return nil, fmt.Errorf("catalog: monthly JSON %s record %d is not an object", path, i)
+		}
+		q := Quake{Extra: make(map[string]any, len(rec.keys))}
+		for _, name := range rec.keys {
+			v := rec.vals[name]
+			switch name {
+			case "id":
+				if s, ok := v.(string); ok {
+					q.ID = s
+					q.Extra[name] = s
+				}
+			case "time_utc":
+				if s, ok := v.(string); ok {
+					q.TimeUTC = s
+				}
+			case "time_mmt":
+				if s, ok := v.(string); ok {
+					q.TimeMMT = s
+				}
+			case "latitude", "longitude", "depth", "mag":
+				n, ok := numVal(v)
+				if !ok {
+					return nil, fmt.Errorf("catalog: monthly JSON %s record %d has invalid %s", path, i, name)
+				}
+				switch name {
+				case "latitude":
+					q.Latitude = n
+				case "longitude":
+					q.Longitude = n
+				case "depth":
+					q.Depth = n
+				case "mag":
+					q.Mag = n
+				}
+			default:
+				q.Extra[name] = v
+			}
+		}
+		out = append(out, q)
+	}
+	return out, nil
+}
+
 // MergeCombinedJSON merges quakes into the combined JSON at existingPath and
 // writes the result to outPath, exactly like the cli.py combined-JSON step:
 // load existing records, merge keyed on id (fallback (time_utc, latitude,
@@ -972,7 +1035,10 @@ func recordKey(rec *omap, unique int) any {
 // original key order and number formatting; NaN literals survive the round
 // trip. A missing existing file merges against an empty list.
 func MergeCombinedJSON(existingPath string, quakes []Quake, outPath string) error {
-	all := loadCombinedRecords(existingPath)
+	all, err := loadCombinedRecords(existingPath)
+	if err != nil {
+		return fmt.Errorf("catalog: load existing JSON %s: %w", existingPath, err)
+	}
 	for _, r := range renderJSONRecords(quakes) {
 		all = append(all, r)
 	}

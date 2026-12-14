@@ -137,12 +137,147 @@ class TestFragility:
             p = damage_state_probabilities(pga, "earthfill")
             assert sum(p.values()) == pytest.approx(1.0, abs=1e-9)
 
+    @pytest.mark.parametrize(
+        "raw,expected",
+        [
+            ("CG", "concrete"), ("rcc", "concrete"), ("RCC Gravity Dam", "concrete"),
+            ("Concrete", "concrete"), ("Gravity Dam", "concrete"),
+            ("CFRD", "rockfill"), ("Rockfill", "rockfill"),
+            ("Zone type/Rockfill", "rockfill"), ("Earth", "earthfill"),
+            ("Earth/Rock", "unknown"), ("Embankment", "unknown"),
+            ("Intake", "unknown"), ("Weir", "unknown"), ("", "unknown"),
+            (None, "unknown"), (np.nan, "unknown"), ("RCC/Arch dam", "unknown"),
+        ],
+    )
+    def test_explicit_material_whitelist(self, raw, expected):
+        from mmeq.analysis.fragility import classify_dam_type
+
+        assert classify_dam_type({"dam_type": raw, "function": "concrete gravity"}) == expected
+
+    def test_unknown_results_are_null_and_conflicts_withheld(self):
+        from mmeq.analysis.fragility import compute_dam_fragilities
+
+        dams = pd.DataFrame([
+            {"name": "Paung Laung (lower)", "dam_type": "RCC", "pga_g": 0.3},
+            {"name": "Thauk Ye Khat 2", "dam_type": "Earth", "pga_g": 0.3},
+            {"name": "Known", "dam_type": "earth", "pga_g": 0.3},
+        ])
+        results = compute_dam_fragilities(dams)
+        assert results[0]["dam_type"] == "RCC"
+        assert results[1]["dam_type"] == "Earth"
+        for result in results[:2]:
+            assert result["fragility_class"] == "unknown"
+            for key in ("p_none", "p_slight", "p_moderate", "p_extensive", "p_complete",
+                        "expected_loss_ratio", "most_likely_damage"):
+                assert result[key] is None
+        assert results[2]["fragility_class"] == "earthfill"
+        assert "illustrative" in results[2]["curve_basis"]
+
     def test_zero_pga_no_damage(self):
         from mmeq.analysis.fragility import fragility_probability
 
         assert fragility_probability(0.0) == {
             "DS1": 0.0, "DS2": 0.0, "DS3": 0.0, "DS4": 0.0
         }
+
+
+class TestExposureBounds:
+    @pytest.mark.parametrize("missing", [None, "", "unknown", np.nan, np.inf, -np.inf, -1])
+    def test_missing_values_never_saturate_lower_score(self, missing):
+        from mmeq.analysis.dam_risk import _dam_size, _exposure_score_bounds
+
+        dam = {"height_m": missing, "capacity_mw": missing, "total_storage_mcm": missing}
+        assert all(math.isnan(v) for v in _dam_size(dam))
+        lower, upper, fields = _exposure_score_bounds(dam)
+        assert lower == 0
+        assert upper == 10
+        assert fields == ["height_m", "capacity_mw", "total_storage_mcm"]
+
+    def test_known_zero_is_not_missing(self):
+        from mmeq.analysis.dam_risk import _exposure_score_bounds
+
+        dam = {"height_m": 0, "capacity_mw": "0", "total_storage_mcm": 0.0}
+        assert _exposure_score_bounds(dam) == (0, 0, [])
+
+    def test_known_contributions_and_caps(self):
+        from mmeq.analysis.dam_risk import _exposure_score_bounds
+
+        dam = {"height_m": 100, "capacity_mw": np.nan, "total_storage_mcm": 0}
+        lower, upper, missing = _exposure_score_bounds(dam)
+        assert lower == pytest.approx(6.0)
+        assert upper == 10
+        assert missing == ["capacity_mw"]
+        known_huge = {"height_m": 10000, "capacity_mw": 10000, "total_storage_mcm": 10000}
+        assert _exposure_score_bounds(known_huge) == (10, 10, [])
+
+
+def _risk_test_inputs(monkeypatch, dam):
+    import mmeq.analysis.dam_risk as dam_risk
+
+    monkeypatch.setattr(dam_risk, "_load_dams_df", lambda: pd.DataFrame([dam]))
+    monkeypatch.setattr(dam_risk, "_load_fault_segments", lambda: [])
+    monkeypatch.setattr(dam_risk, "_load_rupture_trace", lambda: [])
+    monkeypatch.setattr(dam_risk, "_load_vs30", lambda: {})
+    monkeypatch.setattr(dam_risk, "estimate_pga", lambda *_args, **_kwargs: 0.05)
+    return dam_risk
+
+
+def _test_dam(**sizes):
+    return {
+        "name": "Exposure Test", "latitude": 22.0, "longitude": 96.0,
+        "status": "Operating", "function": "Irrigation", "dam_type": "CG",
+        "river": "Test", "state": "Test", **sizes,
+    }
+
+
+def test_risk_columns_have_matching_known_endpoints_and_raw_type(monkeypatch, tmp_path):
+    dam_risk = _risk_test_inputs(
+        monkeypatch,
+        _test_dam(height_m=0, capacity_mw=0, total_storage_mcm=0),
+    )
+    risk = dam_risk.dam_risk_scores(_synthetic_catalog(), 1.0, 5.0, 4.0)
+    row = risk.iloc[0]
+    assert {
+        "exposure_score_upper", "composite_risk_upper", "risk_grade_upper",
+        "missing_size_fields", "dam_type",
+    } <= set(risk.columns)
+    assert row["dam_type"] == "CG"
+    assert row["exposure_score"] == row["exposure_score_upper"] == 0
+    assert row["composite_risk"] == row["composite_risk_upper"]
+    assert row["risk_grade"] == row["risk_grade_upper"]
+    assert pd.isna(row["missing_size_fields"]) or row["missing_size_fields"] == ""
+
+
+def test_missing_risk_inputs_export_blank_and_upper_is_capped(monkeypatch, tmp_path):
+    dam_risk = _risk_test_inputs(
+        monkeypatch,
+        _test_dam(height_m=np.nan, capacity_mw=np.inf, total_storage_mcm=-1),
+    )
+    risk = dam_risk.dam_risk_scores(_synthetic_catalog(), 1.0, 5.0, 4.0)
+    row = risk.iloc[0]
+    assert row["exposure_score"] == 0
+    assert row["exposure_score_upper"] == 10
+    assert row["composite_risk_upper"] == pytest.approx(row["composite_risk"] + 1.5)
+    assert row["missing_size_fields"] == "height_m|capacity_mw|total_storage_mcm"
+    csv = tmp_path / "risk.csv"
+    risk.to_csv(csv, index=False)
+    assert pd.read_csv(csv)[["height_m", "capacity_mw", "storage_mcm"]].isna().all().all()
+
+
+def test_sensitivity_reports_matching_bounds(monkeypatch):
+    dam_risk = _risk_test_inputs(
+        monkeypatch,
+        _test_dam(height_m=0, capacity_mw=np.nan, total_storage_mcm=0),
+    )
+    result = dam_risk.sensitivity_analysis(_synthetic_catalog(), 1.0, 5.0, 4.0, n_samples=3)
+    for grade in ("critical", "high", "moderate", "low"):
+        assert f"{grade}_upper" in result
+    upper_order = ["critical", "high", "moderate", "low"]
+    lower_counts = result[[*upper_order]].to_numpy()
+    upper_counts = result[[f"{grade}_upper" for grade in upper_order]].to_numpy()
+    assert (upper_counts.cumsum(axis=1) >= lower_counts.cumsum(axis=1)).all()
+    assert (result["critical"] == 0).all()
+    assert (result["critical_upper"] == 1).all()
 
 
 class TestConfigSourcedScoring:

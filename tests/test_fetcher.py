@@ -20,6 +20,39 @@ def test_last_updated_uses_global_max_not_tail(tmp_path, monkeypatch):
     assert str(last) == "2026-06-15", "must return the global max date, not the tail's"
 
 
+@pytest.mark.parametrize(
+    "last_updated,end_date,expected",
+    [
+        ("2026-04-20", "2026-07-02", ["2026-04", "2026-05", "2026-06", "2026-07"]),
+        ("2026-07-01", "2026-07-02", ["2026-06", "2026-07"]),
+        ("2026-12-31", "2026-07-02", ["2026-06", "2026-07"]),
+        ("2024-02-29", "2024-03-01", ["2024-02", "2024-03"]),
+        ("2025-12-31", "2026-01-02", ["2025-12", "2026-01"]),
+    ],
+)
+def test_date_ranges_include_partial_and_final_months(monkeypatch, last_updated, end_date, expected):
+    monkeypatch.setattr(
+        fetcher, "get_last_updated_date", lambda: date.fromisoformat(last_updated)
+    )
+    ranges = fetcher.generate_date_ranges(date.fromisoformat(end_date))
+    assert [f"{year:04d}-{month:02d}" for year, month, _from, _to in ranges] == expected
+    assert [r[2] for r in ranges] == [f"{month}-01" for month in expected]
+    assert ranges[0][3] == {
+        "2024-02": "2024-02-29",
+        "2025-12": "2025-12-31",
+    }.get(expected[0], ranges[0][3])
+
+
+def test_date_ranges_floor_at_start_year(monkeypatch):
+    monkeypatch.setattr(
+        fetcher, "get_last_updated_date", lambda: date(fetcher.START_YEAR - 1, 12, 31)
+    )
+    monkeypatch.setattr(fetcher, "START_YEAR", 2024)
+    ranges = fetcher.generate_date_ranges(date(2024, 2, 2))
+    assert [r[2] for r in ranges] == ["2024-01-01", "2024-02-01"]
+    assert [r[3] for r in ranges] == ["2024-01-31", "2024-02-29"]
+
+
 def test_last_updated_falls_back_when_missing(tmp_path, monkeypatch):
     monkeypatch.setattr(fetcher, "COMBINED_CSV", str(tmp_path / "nope.csv"))
     last = fetcher.get_last_updated_date()

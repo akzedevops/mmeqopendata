@@ -8,6 +8,8 @@ on:
       - 'quake_exports/**'
       - 'src/mmeq/**'
       - 'data/**'
+      - 'myanmar_dams.geojson'
+      - 'fault_lines.json'
       - 'generate_figures.py'
       - 'tools/**'
       - 'paper/**'
