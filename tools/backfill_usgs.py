@@ -146,11 +146,15 @@ def _drop_crossnetwork_dups(kept, window_s, dup_km):
         return kept
     cat = pd.read_csv(COMBINED_CSV)
     cat_ids = set(cat["id"].astype(str))
-    ct = pd.to_datetime(cat["time_utc"], utc=True).values.astype("datetime64[s]").astype(np.int64)
+    ct = (
+        pd.to_datetime(cat["time_utc"], utc=True) - pd.Timestamp("1970-01-01", tz="UTC")
+    ).dt.total_seconds().to_numpy(dtype=np.float64)
     clat = cat["latitude"].to_numpy()
     clon = cat["longitude"].to_numpy()
 
-    kt = pd.to_datetime(kept["time_utc"], utc=True).values.astype("datetime64[s]").astype(np.int64)
+    kt = (
+        pd.to_datetime(kept["time_utc"], utc=True) - pd.Timestamp("1970-01-01", tz="UTC")
+    ).dt.total_seconds().to_numpy(dtype=np.float64)
     klat = kept["latitude"].to_numpy()
     klon = kept["longitude"].to_numpy()
     kid = kept["id"].astype(str).to_numpy()
@@ -178,8 +182,26 @@ def _drop_crossnetwork_dups(kept, window_s, dup_km):
     return kept[keep_mask].copy()
 
 
+def _write_manifest(kept, manifest_path):
+    """Write a deterministic CSV manifest of backfilled events."""
+    cols = ["id", "time_utc", "latitude", "longitude", "depth", "mag", "magType", "state_region", "place"]
+    out_dir = os.path.dirname(os.path.abspath(manifest_path))
+    if out_dir:
+        os.makedirs(out_dir, exist_ok=True)
+    if kept.empty:
+        manifest = pd.DataFrame(columns=cols)
+    else:
+        manifest = kept.copy()
+        for c in cols:
+            if c not in manifest.columns:
+                manifest[c] = ""
+        manifest = manifest[cols].sort_values(["time_utc", "id"], kind="mergesort")
+    manifest.to_csv(manifest_path, index=False)
+    logger.info("Wrote backfill manifest (%d rows) -> %s", len(manifest), manifest_path)
+
+
 def backfill(start, end, minmag, box, dedup=True, window_s=35, dup_km=250,
-             dry_run=False):
+             dry_run=False, manifest_path=None):
     features = fetch_usgs(start, end, minmag, box)
     logger.info("USGS returned %d events in the box", len(features))
     raw = features_to_raw(features)
@@ -213,9 +235,13 @@ def backfill(start, end, minmag, box, dedup=True, window_s=35, dup_km=250,
 
     if kept.empty:
         logger.warning("Nothing to backfill")
+        if manifest_path:
+            _write_manifest(kept, manifest_path)
         return kept
 
     kept = _reorder(kept)
+    if manifest_path and not dry_run:
+        _write_manifest(kept, manifest_path)
     kept["_t"] = pd.to_datetime(kept["time_utc"])
     by_month = kept.groupby([kept["_t"].dt.year, kept["_t"].dt.month])
 
@@ -259,11 +285,14 @@ def main():
     ap.add_argument("--dup-km", type=float, default=250,
                     help="dedup location bound (km); generous to absorb "
                          "inter-network epicenter disagreement")
+    ap.add_argument("--manifest", default=None,
+                    help="optional path to write deterministic CSV manifest of backfilled events")
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
     box = tuple(float(x) for x in args.box.split(","))
     backfill(args.start, args.end, args.minmag, box, dedup=not args.no_dedup,
-             window_s=args.window_s, dup_km=args.dup_km, dry_run=args.dry_run)
+             window_s=args.window_s, dup_km=args.dup_km, dry_run=args.dry_run,
+             manifest_path=args.manifest)
 
 
 if __name__ == "__main__":

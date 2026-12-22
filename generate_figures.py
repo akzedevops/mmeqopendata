@@ -451,7 +451,8 @@ plt.close()
 print("Figure 10: Hazard curves")
 
 # ========== Figure 11: Coulomb stress transfer map ==========
-from mmeq.analysis.coulomb import compute_coulomb_grid, compute_coulomb_at_dams, build_rupture_segments
+from mmeq.analysis.coulomb import compute_coulomb_grid, compute_coulomb_at_dams
+from mmeq.analysis.finite_fault import load_fsp_subfaults
 
 logging.basicConfig(level=logging.INFO)
 
@@ -477,18 +478,18 @@ for stress_result in coulomb_dams:
     ax.scatter(stress_result["longitude"], stress_result["latitude"], s=marker_size, c=dam_color, marker="^",
                edgecolors="k", linewidths=0.3, zorder=3)
 
-segments = build_rupture_segments()
-for seg in segments:
-    ax.plot(
-        [seg["start_lon"], seg["end_lon"]],
-        [seg["start_lat"], seg["end_lat"]],
-        "k-", linewidth=3, zorder=4
-    )
-    ax.plot(
-        [seg["start_lon"], seg["end_lon"]],
-        [seg["start_lat"], seg["end_lat"]],
-        "yellow", linewidth=1.5, zorder=5
-    )
+fsp_patches = load_fsp_subfaults()
+segs_by_id = {}
+for p in fsp_patches:
+    segs_by_id.setdefault(p["segment"], []).append(p)
+for seg_patches in segs_by_id.values():
+    top_z = min(p["z_top_km"] for p in seg_patches)
+    top_row = sorted((p for p in seg_patches if abs(p["z_top_km"] - top_z) < 0.1),
+                     key=lambda p: p["center_lat"])
+    lons = [p["center_lon"] for p in top_row]
+    lats = [p["center_lat"] for p in top_row]
+    ax.plot(lons, lats, "k-", linewidth=3, zorder=4)
+    ax.plot(lons, lats, "yellow", linewidth=1.5, zorder=5)
 
 ax.plot(95.925, 22.001, "*", color="red", markersize=20, markeredgecolor="k",
         markeredgewidth=1, zorder=6)
@@ -506,7 +507,7 @@ legend_elements = [
     Line2D([0], [0], marker="^", color="w", markerfacecolor="#d62728", markersize=8, label=f"Triggered ({triggered})"),
     Line2D([0], [0], marker="^", color="w", markerfacecolor="#1f77b4", markersize=8, label=f"Shadow ({shadow})"),
     Line2D([0], [0], marker="^", color="w", markerfacecolor="#888888", markersize=8, label=f"Neutral ({neutral})"),
-    Line2D([0], [0], color="yellow", linewidth=2, label="Idealized rupture"),
+    Line2D([0], [0], color="yellow", linewidth=2, label="USGS FFM rupture (530 patches)"),
     Line2D([0], [0], marker="*", color="w", markerfacecolor="red", markersize=14, label="Epicenter"),
 ]
 ax.legend(handles=legend_elements, loc="lower left", fontsize=9)
@@ -515,7 +516,7 @@ ax.set_xlim(93.5, 100)
 ax.set_ylim(17, 27)
 ax.set_xlabel("Longitude (°E)")
 ax.set_ylabel("Latitude (°N)")
-ax.set_title("Coulomb Stress Transfer from 2025 Mw 7.7 Rupture")
+ax.set_title("3D Okada Coulomb Stress (z = 7.5 km, 2025 Mw 7.7 FFM)")
 ax.set_aspect(1.0 / math.cos(math.radians(22)))
 ax.grid(True, alpha=0.2)
 fig.savefig(f"{OUT}/fig11_coulomb_stress.pdf")

@@ -153,7 +153,7 @@
     },
     "timedimension/iso8601.min.js": {
       "source": "https://cdn.jsdelivr.net/npm/iso8601-js-period@0.2.1/iso8601.min.js",
-      "sha256": "0755a144db00f9dccbccd809d68abf59438c2c270aa4a5ca42caaeb6941b4ba3",
+      "sha256": "6ac0b5bcdf52166b3c4b625370f343b6237a4c22e9c53a465bf7e943149422a5",
       "bytes": 1718
     },
     "timedimension/jquery-ui.min.js": {

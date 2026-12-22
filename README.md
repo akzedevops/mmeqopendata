@@ -4,7 +4,7 @@
 [![Daily Fetch](https://github.com/akzedevops/mmeqopendata/actions/workflows/daily_data_fetch.yml/badge.svg)](https://github.com/akzedevops/mmeqopendata/actions/workflows/daily_data_fetch.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Python 3.9+](https://img.shields.io/badge/Python-3.9+-green.svg)](https://python.org)
-[![Events](https://img.shields.io/badge/Earthquakes-10%2C218-orange.svg)](https://akzedevops.github.io/mmeqopendata/)
+[![Events](https://img.shields.io/badge/Earthquakes-10%2C277-orange.svg)](https://akzedevops.github.io/mmeqopendata/)
 
 A hobby project for collecting, analyzing, and visualizing historical and recent earthquake data in Myanmar. Built on the [Myanmar Earthquake API](https://mmeq.akze.net); coverage depends on the available catalog and network history.
 
@@ -23,11 +23,11 @@ Missing capacity previously forced the maximum exposure score. The published 63%
 - Fetches earthquake data from the API, validates, deduplicates, exports as CSV + JSON
 - Screens 254 inventory entries under two assumptions about missing size information
 - Computes site-specific Vs30 from the USGS ShakeMap grid (Wald & Allen 2007 slope proxy)
-- Builds probabilistic hazard curves (Cornell-McGuire PSHA) at each dam
+- Builds depth-stratified probabilistic hazard curves (Cornell-McGuire PSHA: AS08 crustal `< 50 km` + AB03 global in-slab `>= 50 km` with 3D slant distance)
 - Uses Abrahamson & Silva (2008) GMPE with rupture distance to fault trace
 - Runs b-value / completeness analysis, retrospective aftershock fits (Omori law)
 - DBSCAN clustering in UTM coordinates, Monte Carlo sensitivity on risk weights
-- Approximate Coulomb stress transfer using an idealized seven-segment, uniform-slip rupture
+- 3D Okada (1992) elastic half-space Coulomb stress transfer using the 530-patch variable-slip USGS finite-fault inversion at 7.5 km receiver depth
 - Generates interactive maps (Folium), dashboards (Plotly), 3D views, animated timelines
 - Auto-deploys to GitHub Pages via CI/CD
 
@@ -175,11 +175,11 @@ The station diagnostic uses USGS event-specific rupture distances, station Vs30,
 **Generated results** — synchronized by `mmeq publish` on every report build:
 
 <!-- BEGIN PUBLICATION -->
-Catalog through **2026-12-20**: **10,218 events**, mean M 3.21; 393 M≥5 and 6 M≥7.
+Catalog through **2026-12-20**: **10,277 events**, mean M 3.22; 393 M≥5 and 6 M≥7.
 
 **Inventory screening** places **80–167 of 254 records** in High or Critical under the two missing-exposure assumptions. Of 160 entries marked Complete in the source, 71–142 meet that threshold. These are sensitivity bounds for a heuristic score. They do not measure failure probability.
 
-Catalog-only 475-year PGA: **0.002–0.573g**, mean 0.148g; 176 dams above 0.1g.
+Depth-stratified catalog-only 475-year PGA (AS08 crustal < 50 km, AB03 global in-slab ≥ 50 km): **0.002–0.472g**, mean 0.189g; 197 dams above 0.1g.
 
 Scenario building exposure: 3,395 Severe (VIII), 5,864 Very Strong (VII), 7,058 Strong (VI); 1,674 schools and 583 hospitals above 0.1g. These are modeled values, not measured damage.
 
@@ -190,21 +190,21 @@ Station comparison: 5 unflagged horizontal pairs; 3 within 200 km. See the gener
 
 Current catalog counts are generated above, rather than frozen in prose.
 
-**USGS completeness backfill:** the upstream API is a multi-network union (62% Thai-network ids, 22% USGS, …) with gaps — most notably an ~18-month hole (2013-09…2015-02, all of 2014 empty). Missing events were backfilled from USGS FDSN (M≥4.0, epicenter inside a Myanmar ADM1 polygon), **spatio-temporally deduplicated** against the existing catalog so no cross-network duplicate is re-injected: 98 events for the 2014 window (spec 007) + 160 more across 1970–2019 (spec 008), pulled 2026-07-07, reproducible via `tools/backfill_usgs.py`. ~10 pre-existing cross-network near-duplicate pairs remain in the union. **Completeness caveat:** because the backfill stops at 2019, the catalog is more uniformly complete at M≥4 for 1970–2019 than for 2020–2025 (still the raw API), so time-resolved rate / temporal-b analysis should treat the 2019/2020 boundary as a coverage change, not a seismicity change. The exact backfilled event ids are frozen in `specs/008-backfill-manifest.csv` (ComCat is mutable).
+**USGS completeness backfill:** the upstream API is a multi-network union (Thai-network, USGS, India, EMSC) with gaps — most notably an ~18-month hole (2013-09…2015-02, all of 2014 empty). Missing events were backfilled from USGS FDSN (M≥4.0, epicenter inside a Myanmar ADM1 polygon), **spatio-temporally deduplicated** against the existing catalog so no cross-network duplicate is re-injected: 98 events for the 2014 window (spec 007) + 160 across 1970–2019 (spec 008, frozen in `specs/008-backfill-manifest.csv`) + 59 across 2020–2026-11 (spec 019, frozen in `specs/019-backfill-manifest.csv`), reproducible via `tools/backfill_usgs.py`. Residual cross-network near-duplicate pairs are tracked non-destructively in `docs/report/scientific_checks.json`.
 
 **b-value and completeness:** The paper generates the full-catalog, fixed-Mc, and Gardner-Knopoff-declustered b-values from the current data. Mixed magnitude scales, changing network coverage, and the 2025 aftershock sequence complicate interpretation; a plausible b-value does not demonstrate completeness or stationarity. PSHA uses the declustered rates.
 
 **Clustering:** DBSCAN in UTM Zone 47N coordinates (so distances are in meters, not degrees) identifies ~6 seismic zones (the exact count is sensitive to the DBSCAN radius; the dominant central cluster is the robust feature). The central Myanmar cluster contains ~96% of all events.
 
-**Sequence diagnostics** compare retrospective day-30 Omori fits across magnitude thresholds and rupture corridors. Run `mmeq audit` after building the report. The [diagnostics](docs/report/scientific_checks.json) include held-out counts, completeness checks and three-site hazard sensitivities. Use [strict JSON](docs/report/catalog.json) for parsers that reject legacy NaN tokens. All 32 research fields are retained.
+**Sequence diagnostics** compare retrospective day-30 Omori fits across magnitude thresholds and rupture corridors. Run `mmeq audit` after building the report. The [diagnostics](docs/report/scientific_checks.json) include held-out counts, completeness checks, cross-network duplicate tracking, Coulomb model comparisons, and three-site hazard sensitivities. Use [strict JSON](docs/report/catalog.json) for parsers that reject legacy NaN tokens. All 32 research fields are retained.
 
-**Coulomb stress proxy:** The default model uses an idealized seven-segment Sagaing trace with uniform moment-derived slip, **not** the archived USGS 530-patch slip solution. It classifies 16 dam locations positive and 72 negative at ±0.01 MPa. These are approximate crustal-receiver stress indicators, not dam structural loads or failure probabilities; the paper describes the limitations.
+**Coulomb stress transfer:** The default model uses the **3D Okada (1992) elastic half-space `dc3d` solution** driven by the 530 variable-slip subfaults of the USGS finite-fault inversion (`data/finite_fault/complete_inversion.fsp`), evaluated at `7.5 km` receiver depth on right-lateral Sagaing-parallel planes (strike `355°`, dip `82°`, rake `180°`, friction `0.4`). The legacy idealized point-source proxy is retained via `method="point_source"` for comparison in `scientific_checks.json`. These remain crustal-receiver stress indicators in a homogeneous half-space, not dam structural loads or failure probabilities.
 
 ## Probabilistic Hazard
 
-Beyond single-event PGA, each dam gets a Cornell-McGuire-style hazard curve integrating the Gutenberg-Richter distribution and GMPE over a sampled M5–8 range.
+Beyond single-event PGA, each dam gets a depth-stratified Cornell-McGuire smoothed-seismicity hazard curve integrating the Gutenberg-Richter distribution over M5–8: shallow crustal events (`depth < 50 km`) use Abrahamson & Silva (2008) (`AS08`), while deep events (`depth >= 50 km`, Indo-Burman intraslab region) use Atkinson & Boore (2003, global in-slab) with 3D slant distance and rate-weighted bin depth.
 
-Current 475-year PGA results appear in the generated summary. These are **catalog-only estimates**, with no fault-source recurrence term and a simplified treatment of completeness, source depth, and magnitude scales. Regional comparisons with Yang et al. (2023, *Geoscience Letters* 10:48) and GEM are context, not independent validation: source models, site conditions, and locations differ. Annual exceedance rate and probability are exported separately (`annual_prob = 1 - exp(-annual_rate)`).
+Current 475-year PGA results appear in the generated summary. Because AB03 global in-slab predicts higher high-frequency stress drops and classifies `Vs30 <= 760 m/s` as NEHRP C, depth stratification raises catalog-only estimates relative to the legacy single-crustal-GMPE baseline (tracked in `scientific_checks.json`). These remain **catalog-only estimates**, with no active-fault slip-rate recurrence term and a simplified treatment of completeness and magnitude scales. Regional comparisons with Yang et al. (2023, *Geoscience Letters* 10:48) and GEM are context, not independent validation: source models, site conditions, and locations differ. Annual exceedance rate and probability are exported separately (`annual_prob = 1 - exp(-annual_rate)`).
 
 ## Building Exposure from OpenStreetMap
 

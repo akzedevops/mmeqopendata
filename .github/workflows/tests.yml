@@ -39,6 +39,12 @@ jobs:
       - name: Run tests
         run: pytest tests/ -v
 
+      - name: Verify vendored assets
+        run: python tools/fetch_vendor.py --verify
+
+      - name: Validate published local links
+        run: mmeq publish --check-links
+
   go-test:
     runs-on: ubuntu-latest
     permissions:

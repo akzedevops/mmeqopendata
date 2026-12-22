@@ -33,13 +33,17 @@
         .explorer { background: white; border-radius: 12px; padding: 20px; box-shadow: 0 2px 12px rgba(0,0,0,0.07); margin-bottom: 32px; }
         .explorer h3 { font-size: 1.1em; margin-bottom: 12px; }
         .explorer-controls { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 12px; }
-        .explorer select { padding: 8px 12px; border-radius: 6px; border: 1px solid #ccc; font-size: 0.9em; min-width: 120px; }
+        .explorer select, .explorer input[type="search"] { padding: 8px 12px; border-radius: 6px; border: 1px solid #ccc; font-size: 0.9em; min-width: 120px; }
+        .explorer input[type="search"] { min-width: 200px; flex: 1; max-width: 280px; }
         .explorer .info { font-size: 0.85em; color: #666; margin-top: 8px; }
+        .table-scroll { overflow-x: auto; }
         .risk-table { width: 100%; border-collapse: collapse; font-size: 0.85em; }
         .risk-table th { background: #f0f0f0; padding: 8px; text-align: left; border-bottom: 2px solid #ddd; }
         .risk-table td { padding: 6px 8px; border-bottom: 1px solid #eee; }
         .badge { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 0.85em; font-weight: 600; color: white; }
         .badge-critical { background: #d62728; } .badge-high { background: #ff7f0e; }
+        .badge-moderate { background: #2b8cbe; } .badge-low { background: #2d6a4f; }
+        .badge-unknown { background: #78909c; }
         .footer { text-align: center; padding: 24px; color: #999; font-size: 0.82em; }
         .footer a { color: #0f3460; text-decoration: none; }
         .fig-thumb { display:block; background:#f8f9fa; border-radius:8px; overflow:hidden; text-decoration:none; transition:transform 0.2s,box-shadow 0.2s; }
@@ -56,7 +60,7 @@
 
     <div class="container">
         <div class="stats">
-            <div class="stat-card"><div class="number" data-stat="CatalogCount">10,218</div><div class="label">Earthquake Events</div></div>
+            <div class="stat-card"><div class="number" data-stat="CatalogCount">10,277</div><div class="label">Earthquake Events</div></div>
             <div class="stat-card"><div class="number">M7.7</div><div class="label">2025 Mandalay Earthquake</div></div>
             <div class="stat-card"><div class="number" data-stat="HighRange">80–167</div><div class="label">High or Critical entries</div></div>
             <div class="stat-card"><div class="number" data-stat="BuildingCount">34,224</div><div class="label">OSM Elements Assessed</div></div>
@@ -69,7 +73,7 @@
             <div class="card">
                 <div class="card-header bg-map">Earthquake Map</div>
                 <div class="card-body">
-                    <p><span data-stat="CatalogCount">10,218</span> earthquakes with heatmap, fault lines, and 254 inventory entries including the 2025 M7.7 rupture trace.</p>
+                    <p><span data-stat="CatalogCount">10,277</span> earthquakes with heatmap, fault lines, and 254 inventory entries including the 2025 M7.7 rupture trace.</p>
                     <a href="report/enhanced_earthquake_map.html" class="btn bg-map" target="_blank">Open Map</a>
                 </div>
             </div>
@@ -200,11 +204,28 @@
         </div>
 
         <div class="explorer">
-            <h3>&#9888;&#65039; Highest lower screening scores (all statuses)</h3>
-            <table class="risk-table">
-                <thead><tr><th>#</th><th>Dam</th><th>PGA (g)</th><th>Fault Dist</th><th>Score</th><th>Grade</th></tr></thead>
-                <tbody id="risk-tbody"></tbody>
-            </table>
+            <h3>&#9888;&#65039; Dam Screening Explorer</h3>
+            <div class="explorer-controls">
+                <input type="search" id="dam-search" placeholder="Search dam or status..." aria-label="Search dam or status">
+                <select id="dam-status-filter" aria-label="Filter by source status">
+                    <option value="all">All source statuses</option>
+                    <option value="Complete">Complete only</option>
+                    <option value="other">Proposed / other</option>
+                </select>
+                <select id="dam-grade-filter" aria-label="Filter by screening grade">
+                    <option value="high_lower" selected>High or Critical (lower)</option>
+                    <option value="high_upper">High or Critical (upper)</option>
+                    <option value="critical_lower">Critical (lower)</option>
+                    <option value="all">All entries</option>
+                </select>
+            </div>
+            <div class="info" id="dam-count-info" role="status" aria-live="polite" style="margin:0 0 10px;"></div>
+            <div class="table-scroll">
+                <table class="risk-table">
+                    <thead><tr><th>#</th><th>Dam</th><th>Source Status</th><th>PGA (g)</th><th>Fault Dist</th><th>Lower (Grade)</th><th>Upper (Grade)</th><th>PSHA Curve</th></tr></thead>
+                    <tbody id="risk-tbody"></tbody>
+                </table>
+            </div>
             <p style="margin-top:10px;font-size:0.82em;color:#888;">Full table: <a href="report/dam_risk_scores.csv">dam_risk_scores.csv</a></p>
         </div>
     </div>
@@ -217,7 +238,7 @@
 
     <script>
     const REPO = 'https://raw.githubusercontent.com/akzedevops/mmeqopendata/master/quake_exports';
-    const YEARS = {"1970": 3, "1971": 11, "1972": 5, "1973": 12, "1974": 15, "1975": 24, "1976": 46, "1977": 17, "1978": 28, "1979": 27, "1980": 22, "1981": 33, "1982": 21, "1983": 32, "1984": 30, "1985": 25, "1986": 30, "1987": 33, "1988": 87, "1989": 59, "1990": 43, "1991": 50, "1992": 63, "1993": 41, "1994": 35, "1995": 72, "1996": 70, "1997": 45, "1998": 41, "1999": 33, "2000": 40, "2001": 44, "2002": 36, "2003": 104, "2004": 108, "2005": 75, "2006": 61, "2007": 83, "2008": 122, "2009": 37, "2010": 28, "2011": 74, "2012": 71, "2013": 49, "2014": 71, "2015": 51, "2016": 61, "2017": 112, "2018": 114, "2019": 107, "2020": 388, "2021": 467, "2022": 1897, "2023": 722, "2024": 621, "2025": 2469, "2026": 1153};
+    const YEARS = {"1970": 3, "1971": 11, "1972": 5, "1973": 12, "1974": 15, "1975": 24, "1976": 46, "1977": 17, "1978": 28, "1979": 27, "1980": 22, "1981": 33, "1982": 21, "1983": 32, "1984": 30, "1985": 25, "1986": 30, "1987": 33, "1988": 87, "1989": 59, "1990": 43, "1991": 50, "1992": 63, "1993": 41, "1994": 35, "1995": 72, "1996": 70, "1997": 45, "1998": 41, "1999": 33, "2000": 40, "2001": 44, "2002": 36, "2003": 104, "2004": 108, "2005": 75, "2006": 61, "2007": 83, "2008": 122, "2009": 37, "2010": 28, "2011": 74, "2012": 71, "2013": 49, "2014": 71, "2015": 51, "2016": 61, "2017": 112, "2018": 114, "2019": 107, "2020": 404, "2021": 470, "2022": 1907, "2023": 730, "2024": 627, "2025": 2485, "2026": 1153};
 
     const sel = document.getElementById('year-select');
     const fmt = document.getElementById('format-select');
@@ -243,29 +264,127 @@
     sel.onchange = updateLink;
     fmt.onchange = updateLink;
 
+    const damSearch = document.getElementById('dam-search');
+    const damStatusFilter = document.getElementById('dam-status-filter');
+    const damGradeFilter = document.getElementById('dam-grade-filter');
+    const damCountInfo = document.getElementById('dam-count-info');
+    const riskTbody = document.getElementById('risk-tbody');
+
+    function formatFinite(value, digits) {
+        if (value === null || value === undefined || value === '') return '—';
+        const num = Number(value);
+        return Number.isFinite(num) ? num.toFixed(digits) : '—';
+    }
+
+    function gradeBadgeClass(grade) {
+        if (grade === 'Critical') return 'badge badge-critical';
+        if (grade === 'High') return 'badge badge-high';
+        if (grade === 'Moderate') return 'badge badge-moderate';
+        if (grade === 'Low') return 'badge badge-low';
+        return 'badge badge-unknown';
+    }
+
+    function makeGradeCell(score, grade) {
+        const cell = document.createElement('td');
+        const scoreText = formatFinite(score, 1);
+        cell.appendChild(document.createTextNode(`${scoreText} `));
+        const badge = document.createElement('span');
+        badge.className = gradeBadgeClass(grade);
+        badge.textContent = grade || '—';
+        cell.appendChild(badge);
+        return cell;
+    }
+
     fetch('report/publication.json').then(response => {
         if (!response.ok) throw new Error('Publication metadata unavailable');
         return response.json();
     }).then(metadata => {
-        const tbody=document.getElementById('risk-tbody');
-        metadata.critical_dams.forEach((dam, index) => {
-            const tr=document.createElement('tr');
-            const values = [index + 1, dam.name, Number(dam.pga_g).toFixed(3),
-                `${Number(dam.dist_to_fault_km).toFixed(1)} km`, Number(dam.composite_risk).toFixed(1), 'Critical'];
-            values.forEach(value => {
-                const cell = document.createElement('td');
-                cell.textContent = value;
-                tr.appendChild(cell);
+        const hasFullScreening = Array.isArray(metadata.dam_screening);
+        const allDams = metadata.dam_screening || metadata.critical_dams || [];
+
+        function renderDams() {
+            const query = damSearch.value.trim().toLowerCase();
+            const statusChoice = damStatusFilter.value;
+            const gradeChoice = damGradeFilter.value;
+
+            const filtered = allDams.filter(dam => {
+                const name = String(dam.name || '');
+                const status = String(dam.status || '');
+                const loGrade = dam.risk_grade || (hasFullScreening ? '' : 'Critical');
+                const hiGrade = dam.risk_grade_upper || loGrade;
+
+                if (query && !(`${name} ${status}`).toLowerCase().includes(query)) return false;
+                if (statusChoice === 'Complete' && status !== 'Complete') return false;
+                if (statusChoice === 'other' && status === 'Complete') return false;
+                if (gradeChoice === 'high_lower' && loGrade !== 'High' && loGrade !== 'Critical') return false;
+                if (gradeChoice === 'high_upper' && hiGrade !== 'High' && hiGrade !== 'Critical') return false;
+                if (gradeChoice === 'critical_lower' && loGrade !== 'Critical') return false;
+                return true;
             });
-            tbody.appendChild(tr);
-        });
+
+            riskTbody.replaceChildren();
+            if (!filtered.length) {
+                const emptyRow = document.createElement('tr');
+                const emptyCell = document.createElement('td');
+                emptyCell.colSpan = 8;
+                emptyCell.textContent = 'No matching inventory entries.';
+                emptyRow.appendChild(emptyCell);
+                riskTbody.appendChild(emptyRow);
+            } else {
+                filtered.forEach((dam, index) => {
+                    const tr = document.createElement('tr');
+                    const loScore = dam.composite_risk;
+                    const loGrade = dam.risk_grade || (hasFullScreening ? '' : 'Critical');
+                    const hasUpperScore = dam.composite_risk_upper !== undefined && dam.composite_risk_upper !== null && dam.composite_risk_upper !== '';
+                    const hiScore = hasUpperScore ? dam.composite_risk_upper : loScore;
+                    const hiGrade = dam.risk_grade_upper || loGrade;
+                    const distText = formatFinite(dam.dist_to_fault_km, 1);
+
+                    [
+                        index + 1,
+                        dam.name || '—',
+                        dam.status || '—',
+                        formatFinite(dam.pga_g, 3),
+                        distText === '—' ? '—' : `${distText} km`,
+                    ].forEach(value => {
+                        const cell = document.createElement('td');
+                        cell.textContent = value;
+                        tr.appendChild(cell);
+                    });
+
+                    tr.appendChild(makeGradeCell(loScore, loGrade));
+                    tr.appendChild(makeGradeCell(hiScore, hiGrade));
+
+                    const curveCell = document.createElement('td');
+                    if (typeof dam.hazard_curve_csv === 'string' && /^[A-Za-z0-9._-]+\.csv$/.test(dam.hazard_curve_csv)) {
+                        const link = document.createElement('a');
+                        link.href = `report/hazard_curves/${dam.hazard_curve_csv}`;
+                        link.textContent = 'CSV';
+                        curveCell.appendChild(link);
+                    } else {
+                        curveCell.textContent = '—';
+                    }
+                    tr.appendChild(curveCell);
+                    riskTbody.appendChild(tr);
+                });
+            }
+
+            const suffix = hasFullScreening ? '' : ' (legacy summary: top critical entries)';
+            damCountInfo.textContent = `Showing ${filtered.length} of ${allDams.length} entries${suffix}`;
+        }
+
+        damSearch.addEventListener('input', renderDams);
+        damStatusFilter.addEventListener('change', renderDams);
+        damGradeFilter.addEventListener('change', renderDams);
+        renderDams();
     }).catch(error => {
         const row = document.createElement('tr');
         const cell = document.createElement('td');
-        cell.colSpan = 6;
+        cell.colSpan = 8;
         cell.textContent = error.message;
         row.appendChild(cell);
-        document.getElementById('risk-tbody').appendChild(row);
+        riskTbody.replaceChildren(row);
+        damCountInfo.textContent = error.message;
     });
     </script>
 </body>

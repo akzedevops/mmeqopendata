@@ -71,6 +71,10 @@ RISK_GRADE_THRESHOLDS = {
 # Total aleatory standard deviation of ln(PGA) for the ASK08 GMPE, used by both
 # the Cornell-McGuire PSHA integration and the Monte Carlo PGA simulation.
 GMPE_SIGMA_LN = float(os.environ.get("MMEQ_GMPE_SIGMA_LN", "0.65"))
+# Depth boundary separating shallow crustal (AS08) and deep intraslab (AB03) PSHA sources.
+INTRASLAB_DEPTH_KM = float(os.environ.get("MMEQ_INTRASLAB_DEPTH_KM", "50.0"))
+# 0.27 * ln(10), Atkinson & Boore (2003) Table 2 in-slab PGA sigma_log10 = 0.27.
+AB03_SLAB_SIGMA_LN = float(os.environ.get("MMEQ_AB03_SLAB_SIGMA_LN", "0.621698"))
 
 # Pin the scenario ("major") event used by dam-risk scoring and the aftershock
 # forecast to an explicit catalog id. When unset, the maximum-magnitude event
