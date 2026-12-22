@@ -306,3 +306,60 @@ class TestGemFaults:
             lon2, lat2 = p2
             assert -180.0 <= lon1 <= 180.0 and -90.0 <= lat1 <= 90.0
             assert -180.0 <= lon2 <= 180.0 and -90.0 <= lat2 <= 90.0
+
+
+class TestBackfillDryRun:
+    def test_backfill_dry_run_preserves_existing_manifest(self, tmp_path, monkeypatch):
+        import importlib.util
+        from pathlib import Path
+
+        tool_path = Path(__file__).resolve().parents[1] / "tools" / "backfill_usgs.py"
+        spec = importlib.util.spec_from_file_location("backfill_usgs_tool", tool_path)
+        backfill_usgs = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(backfill_usgs)
+
+        manifest = tmp_path / "manifest.csv"
+        original = "id,time_utc,latitude,longitude,depth,mag,magType,state_region,place\nkeep_me,2020-01-01 00:00:00,21.0,96.0,10.0,4.5,mb,Mandalay,test\n"
+        manifest.write_text(original, encoding="utf-8")
+
+        # Case 1: USGS returns no features at all
+        monkeypatch.setattr(backfill_usgs, "fetch_usgs", lambda *args, **kwargs: [])
+        monkeypatch.setattr(
+            backfill_usgs,
+            "validate_quake_data",
+            lambda df, end_date=None: pd.DataFrame(columns=["state_region"]),
+        )
+        res_empty = backfill_usgs.backfill(
+            "2020-01-01", "2020-02-01", 4.0, (9, 29, 92, 102),
+            dry_run=True, manifest_path=str(manifest),
+        )
+        assert res_empty.empty
+        assert manifest.read_text(encoding="utf-8") == original
+
+        # Case 2: USGS returns 1 event that is dropped by dedup leaving kept empty
+        fake_feature = {
+            "id": "existing_id",
+            "geometry": {"coordinates": [96.0, 21.0, 10.0]},
+            "properties": {"time": 1577836800000, "mag": 4.5, "magType": "mb", "net": "us", "place": "test"},
+        }
+        monkeypatch.setattr(backfill_usgs, "fetch_usgs", lambda *args, **kwargs: [fake_feature])
+        monkeypatch.setattr(
+            backfill_usgs,
+            "validate_quake_data",
+            lambda df, end_date=None: pd.DataFrame([{
+                "id": "existing_id", "time_utc": "2020-01-01 00:00:00",
+                "latitude": 21.0, "longitude": 96.0, "depth": 10.0, "mag": 4.5,
+                "magType": "mb", "state_region": "Mandalay", "place": "test",
+            }]),
+        )
+        monkeypatch.setattr(
+            backfill_usgs,
+            "_drop_crossnetwork_dups",
+            lambda kept, window_s, dup_km: kept.iloc[:0].copy(),
+        )
+        res_dedup = backfill_usgs.backfill(
+            "2020-01-01", "2020-02-01", 4.0, (9, 29, 92, 102),
+            dry_run=True, manifest_path=str(manifest),
+        )
+        assert res_dedup.empty
+        assert manifest.read_text(encoding="utf-8") == original

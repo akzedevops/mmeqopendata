@@ -672,9 +672,9 @@
   },
   "coulomb_models": {
     "okada_fsp": {
-      "triggered": 3,
-      "shadow": 150,
-      "neutral": 101
+      "triggered": 2,
+      "shadow": 146,
+      "neutral": 106
     },
     "point_source": {
       "triggered": 16,

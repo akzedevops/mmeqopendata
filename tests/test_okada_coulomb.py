@@ -1,6 +1,8 @@
 """Tests for USGS FSP subfault parsing, Okada (1992) DC3D, and Coulomb dCFS."""
 
+import json
 import math
+import os
 import time
 import warnings
 
@@ -20,6 +22,7 @@ from mmeq.analysis.okada import (
     dc3d,
     okada_dc3d_stress,
 )
+from mmeq.config import DATA_DIR
 
 EXPECTED_FSP_KEYS = {
     "segment",
@@ -41,21 +44,37 @@ EXPECTED_FSP_KEYS = {
 
 def test_load_fsp_subfaults_default_model():
     subfaults = load_fsp_subfaults()
+    with open(os.path.join(DATA_DIR, "finite_fault", "FFM.geojson")) as f:
+        geojson_features = json.load(f)["features"]
     assert len(subfaults) == 530
+    assert len(geojson_features) == 530
 
     segments = sorted({sf["segment"] for sf in subfaults})
     assert segments == [1, 2, 3, 4]
 
-    for sf in subfaults:
+    shallow_count = 0
+    buried_count = 0
+    for sf, feat in zip(subfaults, geojson_features):
         assert set(sf.keys()) == EXPECTED_FSP_KEYS
-        assert sf["z_top_km"] >= 0.54
-        assert sf["center_depth_km"] > sf["z_top_km"]
-        expected_center = sf["z_top_km"] + 0.5 * sf["width_km"] * math.sin(
+        zs = [c[2] for c in feat["geometry"]["coordinates"][0]]
+        expected_mid_km = 0.5 * (min(zs) + max(zs)) / 1000.0
+        assert sf["center_depth_km"] == pytest.approx(expected_mid_km, abs=1e-3)
+        raw_top = sf["center_depth_km"] - 0.5 * sf["width_km"] * math.sin(
             math.radians(sf["dip_deg"])
         )
-        assert sf["center_depth_km"] == pytest.approx(expected_center, rel=1e-12)
+        assert sf["z_top_km"] >= 0.0
+        if raw_top <= 0.0:
+            shallow_count += 1
+            assert sf["center_depth_km"] == pytest.approx(0.5438, abs=1e-4)
+            assert sf["z_top_km"] == 0.0
+        else:
+            buried_count += 1
+            assert sf["z_top_km"] == pytest.approx(raw_top, rel=1e-12)
         assert sf["length_km"] > 0
         assert sf["width_km"] > 0
+
+    assert shallow_count == 106
+    assert buried_count == 424
 
     total_moment = sum(sf["moment_nm"] for sf in subfaults)
     assert 5.0e20 < total_moment < 6.5e20
@@ -79,10 +98,60 @@ def test_load_fsp_subfaults_synthetic(tmp_path):
     rows = load_fsp_subfaults(str(fsp_file))
     assert len(rows) == 2
     assert rows[0]["segment"] == 1
-    assert rows[0]["center_depth_km"] == pytest.approx(1.0 + 3.0 * math.sin(math.radians(60.0)))
+    assert rows[0]["center_depth_km"] == pytest.approx(1.0)
+    assert rows[0]["z_top_km"] == 0.0
     assert rows[1]["segment"] == 2
     assert rows[1]["strike_deg"] == 10.0
-    assert rows[1]["center_depth_km"] == pytest.approx(2.0 + 2.25 * math.sin(math.radians(80.0)))
+    assert rows[1]["center_depth_km"] == pytest.approx(2.0)
+    assert rows[1]["z_top_km"] == 0.0
+
+
+def test_surface_intersecting_patch_matches_explicit_clipped_subfault():
+    strike_deg = 358.0
+    dip_deg = 82.0
+    center_depth_m = 543.8
+    width_m = 4500.0
+    half_w = 0.5 * width_m
+
+    sd = math.sin(math.radians(dip_deg))
+    cd = math.cos(math.radians(dip_deg))
+    ss = math.sin(math.radians(strike_deg))
+    cs = math.cos(math.radians(strike_deg))
+
+    max_updip = center_depth_m / sd
+    w_clip = half_w + max_updip
+    eta_c = -0.5 * (half_w - max_updip)
+    depth_clip = center_depth_m - eta_c * sd
+    d_e_clip = -eta_c * cd * cs
+    d_n_clip = eta_c * cd * ss
+
+    patch_raw = [{
+        "x_e_m": 0.0,
+        "y_n_m": 0.0,
+        "center_depth_m": center_depth_m,
+        "length_m": 5000.0,
+        "width_m": width_m,
+        "strike_deg": strike_deg,
+        "dip_deg": dip_deg,
+        "rake_deg": 175.0,
+        "slip_m": 3.5,
+    }]
+    patch_clipped = [{
+        "x_e_m": d_e_clip,
+        "y_n_m": d_n_clip,
+        "center_depth_m": depth_clip,
+        "length_m": 5000.0,
+        "width_m": w_clip,
+        "strike_deg": strike_deg,
+        "dip_deg": dip_deg,
+        "rake_deg": 175.0,
+        "slip_m": 3.5,
+    }]
+    obs_e = np.array([10000.0, -15000.0, 2500.0, -8000.0])
+    obs_n = np.array([12000.0, -9000.0, -20000.0, 18000.0])
+    sig_raw = okada_dc3d_stress(obs_e, obs_n, 7500.0, patch_raw)
+    sig_clipped = okada_dc3d_stress(obs_e, obs_n, 7500.0, patch_clipped)
+    np.testing.assert_allclose(sig_raw, sig_clipped, rtol=1e-11, atol=1e-6)
 
 
 def test_load_fsp_subfaults_rejects_data_before_header(tmp_path):

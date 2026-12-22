@@ -71,9 +71,9 @@
     "LocalSample": "349",
     "LocalExpected": "92.9",
     "LocalObserved": "85",
-    "CoulombTriggered": "3",
-    "CoulombShadow": "150",
-    "CoulombNeutral": "101"
+    "CoulombTriggered": "2",
+    "CoulombShadow": "146",
+    "CoulombNeutral": "106"
   },
   "critical_dams": [
     {

@@ -483,8 +483,8 @@ segs_by_id = {}
 for p in fsp_patches:
     segs_by_id.setdefault(p["segment"], []).append(p)
 for seg_patches in segs_by_id.values():
-    top_z = min(p["z_top_km"] for p in seg_patches)
-    top_row = sorted((p for p in seg_patches if abs(p["z_top_km"] - top_z) < 0.1),
+    top_c = min(p["center_depth_km"] for p in seg_patches)
+    top_row = sorted((p for p in seg_patches if abs(p["center_depth_km"] - top_c) < 0.1),
                      key=lambda p: p["center_lat"])
     lons = [p["center_lon"] for p in top_row]
     lats = [p["center_lat"] for p in top_row]

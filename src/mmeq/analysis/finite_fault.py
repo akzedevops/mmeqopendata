@@ -71,10 +71,11 @@ def load_rupture_trace() -> list[tuple]:
 def load_fsp_subfaults(path: Optional[str] = None) -> list[dict]:
     """Load multi-segment subfaults from a USGS finite-fault ``.fsp`` file.
 
-    In the USGS ``complete_inversion.fsp`` format, ``(LAT, LON)`` is the
-    horizontal center of each subfault and ``Z`` (column 5) is the **top-edge
-    depth** in km. The patch center depth is computed along dip as
-    ``z_top_km + 0.5 * dz_km * sin(dip)``.
+    In the USGS ``complete_inversion.fsp`` format, ``(LAT, LON, Z)`` are the
+    **center** coordinates of each subfault (matching the polygon centers in
+    ``data/finite_fault/FFM.geojson``). ``center_depth_km`` preserves column 5
+    verbatim, and ``z_top_km`` is the buried top-edge depth clamped at the free
+    surface (``0.0 km``) for surface-intersecting shallow subfaults.
     """
     if path is None:
         path = os.path.join(_DATA_DIR, "finite_fault", "complete_inversion.fsp")
@@ -117,8 +118,9 @@ def load_fsp_subfaults(path: Optional[str] = None) -> list[dict]:
                     f"Expected at least 10 columns on line {line_no} of {path}, got {len(parts)}."
                 )
             vals = [float(v) for v in parts[:10]]
-            lat, lon, _x_ew, _y_ns, z_top_km, slip_m, rake_deg, trup_s, rise_s, moment_nm = vals
-            center_depth_km = z_top_km + 0.5 * dz_km * math.sin(math.radians(dip_deg))
+            lat, lon, _x_ew, _y_ns, z_col_km, slip_m, rake_deg, trup_s, rise_s, moment_nm = vals
+            center_depth_km = z_col_km
+            z_top_km = max(0.0, center_depth_km - 0.5 * dz_km * math.sin(math.radians(dip_deg)))
 
             subfaults.append({
                 "segment": seg_id,

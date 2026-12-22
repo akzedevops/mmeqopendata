@@ -1,8 +1,8 @@
 """Tests for compact map marker serialization, overlays, popup bounds, and XSS."""
 import json
-import re
 import shutil
 import subprocess
+from html.parser import HTMLParser
 
 import numpy as np
 import pandas as pd
@@ -187,13 +187,40 @@ def test_full_scale_map_stays_under_5mb_and_lazy_loads_osm(tmp_path, monkeypatch
     assert "OSM Buildings (34K)" in rendered
 
 
+class _InlineScriptParser(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self._in_inline_script = False
+        self._chunks: list[str] = []
+        self.scripts: list[str] = []
+
+    def handle_starttag(self, tag, attrs):
+        if tag == "script" and "src" not in dict(attrs):
+            self._in_inline_script = True
+            self._chunks = []
+
+    def handle_data(self, data):
+        if self._in_inline_script:
+            self._chunks.append(data)
+
+    def handle_endtag(self, tag):
+        if tag == "script" and self._in_inline_script:
+            body = "".join(self._chunks)
+            if body.strip():
+                self.scripts.append(body)
+            self._in_inline_script = False
+            self._chunks = []
+
+
 @pytest.mark.skipif(shutil.which("node") is None, reason="Node.js validates generated inline JS")
 def test_rendered_map_inline_scripts_parse_cleanly(tmp_path, monkeypatch):
     monkeypatch.setattr("mmeq.analysis.osm_exposure.load_osm_infrastructure", lambda: pd.DataFrame())
     output = tmp_path / "map.html"
     build_earthquake_map(_sample_events(), output_path=str(output), show_dams=False)
     rendered = output.read_text(encoding="utf-8")
-    scripts = [s for s in re.findall(r"<script(?:\s[^>]*)?>([\s\S]*?)</script>", rendered) if s.strip()]
+    parser = _InlineScriptParser()
+    parser.feed(rendered)
+    scripts = parser.scripts
     assert scripts
     js_file = tmp_path / "inline_check.js"
     for script in scripts:

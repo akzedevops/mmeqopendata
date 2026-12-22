@@ -652,6 +652,10 @@ def okada_dc3d_stress(
 
         half_l = 0.5 * p_len[sl, None]
         half_w = 0.5 * p_wid[sl, None]
+        sd_patch = np.sin(np.deg2rad(p_dip[sl, None]))
+        max_updip = np.where(sd_patch > 1e-12, p_depth[sl, None] / sd_patch, np.inf)
+        aw1 = -half_w
+        aw2 = np.minimum(half_w, np.maximum(aw1, max_updip))
 
         (
             _ux, _uy, _uz,
@@ -667,8 +671,8 @@ def okada_dc3d_stress(
             p_dip[sl, None],
             -half_l,
             half_l,
-            -half_w,
-            half_w,
+            aw1,
+            aw2,
             p_disl1[sl, None],
             p_disl2[sl, None],
             p_disl3[sl, None],

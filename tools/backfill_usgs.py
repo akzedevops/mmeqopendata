@@ -235,7 +235,7 @@ def backfill(start, end, minmag, box, dedup=True, window_s=35, dup_km=250,
 
     if kept.empty:
         logger.warning("Nothing to backfill")
-        if manifest_path:
+        if manifest_path and not dry_run:
             _write_manifest(kept, manifest_path)
         return kept
 
