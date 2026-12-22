@@ -28,18 +28,16 @@ def omori_params(
 ) -> Tuple[float, float, float]:
     if not 0 <= start_hours < window_days * 24:
         raise ValueError("Invalid fitting interval")
-    aftershocks = catalog[
-        (catalog["time_utc"] > mainshock_time + pd.Timedelta(hours=start_hours))
-        & (catalog["time_utc"] <= mainshock_time + pd.Timedelta(days=window_days))
-        & (catalog["mag"] >= min_mag)
-    ].copy()
+    t_cat = pd.to_datetime(catalog["time_utc"], utc=True)
+    t_ms = pd.to_datetime(mainshock_time, utc=True)
+    all_dt_hours = (t_cat - t_ms).dt.total_seconds() / 3600.0
+    mask = (all_dt_hours > start_hours) & (all_dt_hours <= window_days * 24.0) & (catalog["mag"] >= min_mag)
+    dt_hours = all_dt_hours.loc[mask].to_numpy(dtype=float)
 
-    if len(aftershocks) < 5:
+    if len(dt_hours) < 5:
         logger.warning("Too few aftershocks for Omori fit")
         return 0.0, 1.0, 0.0
 
-    dt_hours = (aftershocks["time_utc"] - mainshock_time).dt.total_seconds() / 3600
-    dt_hours = dt_hours.values
     dt_hours = dt_hours[dt_hours > 0]
     if len(dt_hours) < 5:
         return 0.0, 1.0, 0.0

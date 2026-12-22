@@ -19,7 +19,8 @@
     "sigma_ln": 0.65,
     "grade_basis": "lower exposure endpoint",
     "hash_basis": "UTF-8 file bytes with LF line endings",
-    "risk_sha256": "012c37e22bc45096c308305ff75679a277ab73fba429d69bbeab4cff6c68c1aa"
+    "risk_sha256": "012c37e22bc45096c308305ff75679a277ab73fba429d69bbeab4cff6c68c1aa",
+    "dam_provenance_sha256": "e6c89ca93a64f09bcd396bb24a53087c663b8e8a1f5084b0f459d9519eb19823"
   },
   "values": {
     "HighUpper": "167",
@@ -148,7 +149,9 @@
       "risk_grade": "Critical",
       "composite_risk_upper": 10.0,
       "risk_grade_upper": "Critical",
-      "hazard_curve_csv": "Dam_near_21_74N_95_85E.csv"
+      "hazard_curve_csv": "Dam_near_21_74N_95_85E.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Dam near 22.09N 95.86E",
@@ -160,7 +163,9 @@
       "risk_grade": "Critical",
       "composite_risk_upper": 10.0,
       "risk_grade_upper": "Critical",
-      "hazard_curve_csv": "Dam_near_22_09N_95_86E.csv"
+      "hazard_curve_csv": "Dam_near_22_09N_95_86E.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Dam near 21.77N 95.89E",
@@ -172,7 +177,9 @@
       "risk_grade": "Critical",
       "composite_risk_upper": 10.0,
       "risk_grade_upper": "Critical",
-      "hazard_curve_csv": "Dam_near_21_77N_95_89E.csv"
+      "hazard_curve_csv": "Dam_near_21_77N_95_89E.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Dam near 21.47N 95.87E",
@@ -184,7 +191,9 @@
       "risk_grade": "Critical",
       "composite_risk_upper": 9.7,
       "risk_grade_upper": "Critical",
-      "hazard_curve_csv": "Dam_near_21_47N_95_87E.csv"
+      "hazard_curve_csv": "Dam_near_21_47N_95_87E.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Kun Chaung",
@@ -196,7 +205,9 @@
       "risk_grade": "Critical",
       "composite_risk_upper": 7.7,
       "risk_grade_upper": "Critical",
-      "hazard_curve_csv": "Kun_Chaung.csv"
+      "hazard_curve_csv": "Kun_Chaung.csv",
+      "fragility_disposition": "withheld_ambiguous_type",
+      "mimu_match_flag": "within_1km_unique"
     },
     {
       "name": "Kabaung",
@@ -208,7 +219,9 @@
       "risk_grade": "Critical",
       "composite_risk_upper": 7.6,
       "risk_grade_upper": "Critical",
-      "hazard_curve_csv": "Kabaung.csv"
+      "hazard_curve_csv": "Kabaung.csv",
+      "fragility_disposition": "withheld_ambiguous_type",
+      "mimu_match_flag": "within_1km_unique"
     },
     {
       "name": "Phyu Chaung",
@@ -220,7 +233,9 @@
       "risk_grade": "Critical",
       "composite_risk_upper": 7.6,
       "risk_grade_upper": "Critical",
-      "hazard_curve_csv": "Phyu_Chaung.csv"
+      "hazard_curve_csv": "Phyu_Chaung.csv",
+      "fragility_disposition": "assigned_illustrative",
+      "mimu_match_flag": "within_1km_unique"
     },
     {
       "name": "Yenwe",
@@ -232,7 +247,9 @@
       "risk_grade": "Critical",
       "composite_risk_upper": 7.5,
       "risk_grade_upper": "Critical",
-      "hazard_curve_csv": "Yenwe.csv"
+      "hazard_curve_csv": "Yenwe.csv",
+      "fragility_disposition": "assigned_illustrative",
+      "mimu_match_flag": "within_1km_unique"
     },
     {
       "name": "Dam near 20.85N 96.03E",
@@ -244,7 +261,9 @@
       "risk_grade": "Critical",
       "composite_risk_upper": 8.8,
       "risk_grade_upper": "Critical",
-      "hazard_curve_csv": "Dam_near_20_85N_96_03E.csv"
+      "hazard_curve_csv": "Dam_near_20_85N_96_03E.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Meikhtila",
@@ -256,7 +275,9 @@
       "risk_grade": "Critical",
       "composite_risk_upper": 8.8,
       "risk_grade_upper": "Critical",
-      "hazard_curve_csv": "Meikhtila.csv"
+      "hazard_curve_csv": "Meikhtila.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Dam near 21.34N 95.81E",
@@ -268,7 +289,9 @@
       "risk_grade": "Critical",
       "composite_risk_upper": 8.8,
       "risk_grade_upper": "Critical",
-      "hazard_curve_csv": "Dam_near_21_34N_95_81E.csv"
+      "hazard_curve_csv": "Dam_near_21_34N_95_81E.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Natkar",
@@ -280,7 +303,9 @@
       "risk_grade": "Critical",
       "composite_risk_upper": 8.7,
       "risk_grade_upper": "Critical",
-      "hazard_curve_csv": "Natkar.csv"
+      "hazard_curve_csv": "Natkar.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Dam near 21.37N 95.80E",
@@ -292,7 +317,9 @@
       "risk_grade": "Critical",
       "composite_risk_upper": 8.7,
       "risk_grade_upper": "Critical",
-      "hazard_curve_csv": "Dam_near_21_37N_95_80E.csv"
+      "hazard_curve_csv": "Dam_near_21_37N_95_80E.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Dam near 20.72N 95.90E",
@@ -304,7 +331,9 @@
       "risk_grade": "Critical",
       "composite_risk_upper": 8.7,
       "risk_grade_upper": "Critical",
-      "hazard_curve_csv": "Dam_near_20_72N_95_90E.csv"
+      "hazard_curve_csv": "Dam_near_20_72N_95_90E.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Dam near 21.04N 95.83E",
@@ -316,7 +345,9 @@
       "risk_grade": "Critical",
       "composite_risk_upper": 8.7,
       "risk_grade_upper": "Critical",
-      "hazard_curve_csv": "Dam_near_21_04N_95_83E.csv"
+      "hazard_curve_csv": "Dam_near_21_04N_95_83E.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Dam near 21.05N 95.83E",
@@ -328,7 +359,9 @@
       "risk_grade": "Critical",
       "composite_risk_upper": 8.7,
       "risk_grade_upper": "Critical",
-      "hazard_curve_csv": "Dam_near_21_05N_95_83E.csv"
+      "hazard_curve_csv": "Dam_near_21_05N_95_83E.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Dam near 20.47N 96.08E",
@@ -340,7 +373,9 @@
       "risk_grade": "Critical",
       "composite_risk_upper": 8.6,
       "risk_grade_upper": "Critical",
-      "hazard_curve_csv": "Dam_near_20_47N_96_08E.csv"
+      "hazard_curve_csv": "Dam_near_20_47N_96_08E.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Dam near 20.60N 95.90E",
@@ -352,7 +387,9 @@
       "risk_grade": "Critical",
       "composite_risk_upper": 8.6,
       "risk_grade_upper": "Critical",
-      "hazard_curve_csv": "Dam_near_20_60N_95_90E.csv"
+      "hazard_curve_csv": "Dam_near_20_60N_95_90E.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Taungnyo",
@@ -364,7 +401,9 @@
       "risk_grade": "Critical",
       "composite_risk_upper": 8.6,
       "risk_grade_upper": "Critical",
-      "hazard_curve_csv": "Taungnyo.csv"
+      "hazard_curve_csv": "Taungnyo.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Myotha",
@@ -376,7 +415,9 @@
       "risk_grade": "Critical",
       "composite_risk_upper": 8.5,
       "risk_grade_upper": "Critical",
-      "hazard_curve_csv": "Myotha.csv"
+      "hazard_curve_csv": "Myotha.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Yeywa",
@@ -388,7 +429,9 @@
       "risk_grade": "Critical",
       "composite_risk_upper": 7.0,
       "risk_grade_upper": "Critical",
-      "hazard_curve_csv": "Yeywa.csv"
+      "hazard_curve_csv": "Yeywa.csv",
+      "fragility_disposition": "assigned_illustrative",
+      "mimu_match_flag": "within_1km_unique"
     },
     {
       "name": "Nat Thar Taw",
@@ -400,7 +443,9 @@
       "risk_grade": "High",
       "composite_risk_upper": 8.5,
       "risk_grade_upper": "Critical",
-      "hazard_curve_csv": "Nat_Thar_Taw.csv"
+      "hazard_curve_csv": "Nat_Thar_Taw.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Zeedaw",
@@ -412,7 +457,9 @@
       "risk_grade": "High",
       "composite_risk_upper": 8.2,
       "risk_grade_upper": "Critical",
-      "hazard_curve_csv": "Zeedaw.csv"
+      "hazard_curve_csv": "Zeedaw.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Dam near 17.55N 96.37E",
@@ -424,7 +471,9 @@
       "risk_grade": "High",
       "composite_risk_upper": 8.2,
       "risk_grade_upper": "Critical",
-      "hazard_curve_csv": "Dam_near_17_55N_96_37E.csv"
+      "hazard_curve_csv": "Dam_near_17_55N_96_37E.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Thaphan Chaung",
@@ -436,7 +485,9 @@
       "risk_grade": "High",
       "composite_risk_upper": 8.2,
       "risk_grade_upper": "Critical",
-      "hazard_curve_csv": "Thaphan_Chaung.csv"
+      "hazard_curve_csv": "Thaphan_Chaung.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Male-Nattaung",
@@ -448,7 +499,9 @@
       "risk_grade": "High",
       "composite_risk_upper": 8.1,
       "risk_grade_upper": "Critical",
-      "hazard_curve_csv": "Male-Nattaung.csv"
+      "hazard_curve_csv": "Male-Nattaung.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Paung Laung (lower)",
@@ -460,7 +513,9 @@
       "risk_grade": "High",
       "composite_risk_upper": 6.6,
       "risk_grade_upper": "High",
-      "hazard_curve_csv": "Paung_Laung_lower.csv"
+      "hazard_curve_csv": "Paung_Laung_lower.csv",
+      "fragility_disposition": "withheld_source_conflict",
+      "mimu_match_flag": "within_1km_unique"
     },
     {
       "name": "Sedawgyi (upper)",
@@ -472,7 +527,9 @@
       "risk_grade": "High",
       "composite_risk_upper": 6.4,
       "risk_grade_upper": "High",
-      "hazard_curve_csv": "Sedawgyi_upper.csv"
+      "hazard_curve_csv": "Sedawgyi_upper.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Dam near 20.73N 95.83E",
@@ -484,7 +541,9 @@
       "risk_grade": "High",
       "composite_risk_upper": 7.9,
       "risk_grade_upper": "Critical",
-      "hazard_curve_csv": "Dam_near_20_73N_95_83E.csv"
+      "hazard_curve_csv": "Dam_near_20_73N_95_83E.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Sedawgyi",
@@ -496,7 +555,9 @@
       "risk_grade": "High",
       "composite_risk_upper": 6.4,
       "risk_grade_upper": "High",
-      "hazard_curve_csv": "Sedawgyi.csv"
+      "hazard_curve_csv": "Sedawgyi.csv",
+      "fragility_disposition": "assigned_illustrative",
+      "mimu_match_flag": "within_1km_ambiguous"
     },
     {
       "name": "Nyaunggone",
@@ -508,7 +569,9 @@
       "risk_grade": "High",
       "composite_risk_upper": 7.9,
       "risk_grade_upper": "Critical",
-      "hazard_curve_csv": "Nyaunggone.csv"
+      "hazard_curve_csv": "Nyaunggone.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Paunggadaw",
@@ -520,7 +583,9 @@
       "risk_grade": "High",
       "composite_risk_upper": 7.9,
       "risk_grade_upper": "Critical",
-      "hazard_curve_csv": "Paunggadaw.csv"
+      "hazard_curve_csv": "Paunggadaw.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Yeywa (middle)",
@@ -532,7 +597,9 @@
       "risk_grade": "High",
       "composite_risk_upper": 6.3,
       "risk_grade_upper": "High",
-      "hazard_curve_csv": "Yeywa_middle.csv"
+      "hazard_curve_csv": "Yeywa_middle.csv",
+      "fragility_disposition": "withheld_ambiguous_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Kintat",
@@ -544,7 +611,9 @@
       "risk_grade": "High",
       "composite_risk_upper": 7.7,
       "risk_grade_upper": "Critical",
-      "hazard_curve_csv": "Kintat.csv"
+      "hazard_curve_csv": "Kintat.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Myogyi",
@@ -556,7 +625,9 @@
       "risk_grade": "High",
       "composite_risk_upper": 6.2,
       "risk_grade_upper": "High",
-      "hazard_curve_csv": "Myogyi.csv"
+      "hazard_curve_csv": "Myogyi.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "within_1km_unique"
     },
     {
       "name": "North Pinle",
@@ -568,7 +639,9 @@
       "risk_grade": "High",
       "composite_risk_upper": 7.7,
       "risk_grade_upper": "Critical",
-      "hazard_curve_csv": "North_Pinle.csv"
+      "hazard_curve_csv": "North_Pinle.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Sedawgyi",
@@ -580,7 +653,9 @@
       "risk_grade": "High",
       "composite_risk_upper": 7.5,
       "risk_grade_upper": "Critical",
-      "hazard_curve_csv": "Sedawgyi_2.csv"
+      "hazard_curve_csv": "Sedawgyi_2.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "within_1km_ambiguous"
     },
     {
       "name": "South Pinle",
@@ -592,7 +667,9 @@
       "risk_grade": "High",
       "composite_risk_upper": 7.6,
       "risk_grade_upper": "Critical",
-      "hazard_curve_csv": "South_Pinle.csv"
+      "hazard_curve_csv": "South_Pinle.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Kinda",
@@ -604,7 +681,9 @@
       "risk_grade": "High",
       "composite_risk_upper": 6.1,
       "risk_grade_upper": "High",
-      "hazard_curve_csv": "Kinda.csv"
+      "hazard_curve_csv": "Kinda.csv",
+      "fragility_disposition": "assigned_illustrative",
+      "mimu_match_flag": "within_1km_unique"
     },
     {
       "name": "Deedoke",
@@ -616,7 +695,9 @@
       "risk_grade": "High",
       "composite_risk_upper": 6.0,
       "risk_grade_upper": "High",
-      "hazard_curve_csv": "Deedoke.csv"
+      "hazard_curve_csv": "Deedoke.csv",
+      "fragility_disposition": "assigned_illustrative",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Sinlan",
@@ -628,7 +709,9 @@
       "risk_grade": "High",
       "composite_risk_upper": 7.4,
       "risk_grade_upper": "Critical",
-      "hazard_curve_csv": "Sinlan.csv"
+      "hazard_curve_csv": "Sinlan.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Letpan",
@@ -640,7 +723,9 @@
       "risk_grade": "High",
       "composite_risk_upper": 7.4,
       "risk_grade_upper": "Critical",
-      "hazard_curve_csv": "Letpan.csv"
+      "hazard_curve_csv": "Letpan.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Dam near 21.55N 95.54E",
@@ -652,7 +737,9 @@
       "risk_grade": "High",
       "composite_risk_upper": 7.3,
       "risk_grade_upper": "Critical",
-      "hazard_curve_csv": "Dam_near_21_55N_95_54E.csv"
+      "hazard_curve_csv": "Dam_near_21_55N_95_54E.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Samon",
@@ -664,7 +751,9 @@
       "risk_grade": "High",
       "composite_risk_upper": 7.3,
       "risk_grade_upper": "Critical",
-      "hazard_curve_csv": "Samon.csv"
+      "hazard_curve_csv": "Samon.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Dam near 21.01N 95.73E",
@@ -676,7 +765,9 @@
       "risk_grade": "High",
       "composite_risk_upper": 7.3,
       "risk_grade_upper": "Critical",
-      "hazard_curve_csv": "Dam_near_21_01N_95_73E.csv"
+      "hazard_curve_csv": "Dam_near_21_01N_95_73E.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Shweli 3",
@@ -688,7 +779,9 @@
       "risk_grade": "High",
       "composite_risk_upper": 5.8,
       "risk_grade_upper": "High",
-      "hazard_curve_csv": "Shweli_3.csv"
+      "hazard_curve_csv": "Shweli_3.csv",
+      "fragility_disposition": "assigned_illustrative",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Thauk Ye Khat 2",
@@ -700,7 +793,9 @@
       "risk_grade": "High",
       "composite_risk_upper": 5.7,
       "risk_grade_upper": "High",
-      "hazard_curve_csv": "Thauk_Ye_Khat_2.csv"
+      "hazard_curve_csv": "Thauk_Ye_Khat_2.csv",
+      "fragility_disposition": "withheld_source_conflict",
+      "mimu_match_flag": "within_1km_unique"
     },
     {
       "name": "Paung Laung (middle)",
@@ -712,7 +807,9 @@
       "risk_grade": "High",
       "composite_risk_upper": 5.7,
       "risk_grade_upper": "High",
-      "hazard_curve_csv": "Paung_Laung_middle.csv"
+      "hazard_curve_csv": "Paung_Laung_middle.csv",
+      "fragility_disposition": "assigned_illustrative",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Paung Laung (upper)",
@@ -724,7 +821,9 @@
       "risk_grade": "High",
       "composite_risk_upper": 5.7,
       "risk_grade_upper": "High",
-      "hazard_curve_csv": "Paung_Laung_upper.csv"
+      "hazard_curve_csv": "Paung_Laung_upper.csv",
+      "fragility_disposition": "assigned_illustrative",
+      "mimu_match_flag": "within_1km_unique"
     },
     {
       "name": "Yeywa (upper)",
@@ -736,7 +835,9 @@
       "risk_grade": "High",
       "composite_risk_upper": 5.7,
       "risk_grade_upper": "High",
-      "hazard_curve_csv": "Yeywa_upper.csv"
+      "hazard_curve_csv": "Yeywa_upper.csv",
+      "fragility_disposition": "assigned_illustrative",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Dam near 21.51N 95.53E",
@@ -748,7 +849,9 @@
       "risk_grade": "High",
       "composite_risk_upper": 7.2,
       "risk_grade_upper": "Critical",
-      "hazard_curve_csv": "Dam_near_21_51N_95_53E.csv"
+      "hazard_curve_csv": "Dam_near_21_51N_95_53E.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Kyee Ni",
@@ -760,7 +863,9 @@
       "risk_grade": "High",
       "composite_risk_upper": 7.1,
       "risk_grade_upper": "Critical",
-      "hazard_curve_csv": "Kyee_Ni.csv"
+      "hazard_curve_csv": "Kyee_Ni.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Dam near 20.58N 96.17E",
@@ -772,7 +877,9 @@
       "risk_grade": "High",
       "composite_risk_upper": 7.1,
       "risk_grade_upper": "Critical",
-      "hazard_curve_csv": "Dam_near_20_58N_96_17E.csv"
+      "hazard_curve_csv": "Dam_near_20_58N_96_17E.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Belin",
@@ -784,7 +891,9 @@
       "risk_grade": "High",
       "composite_risk_upper": 5.6,
       "risk_grade_upper": "High",
-      "hazard_curve_csv": "Belin.csv"
+      "hazard_curve_csv": "Belin.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Thinbon",
@@ -796,7 +905,9 @@
       "risk_grade": "High",
       "composite_risk_upper": 7.1,
       "risk_grade_upper": "Critical",
-      "hazard_curve_csv": "Thinbon.csv"
+      "hazard_curve_csv": "Thinbon.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Nancho",
@@ -808,7 +919,9 @@
       "risk_grade": "High",
       "composite_risk_upper": 5.5,
       "risk_grade_upper": "High",
-      "hazard_curve_csv": "Nancho.csv"
+      "hazard_curve_csv": "Nancho.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "within_1km_unique"
     },
     {
       "name": "Kyin-tha",
@@ -820,7 +933,9 @@
       "risk_grade": "High",
       "composite_risk_upper": 7.0,
       "risk_grade_upper": "High",
-      "hazard_curve_csv": "Kyin-tha.csv"
+      "hazard_curve_csv": "Kyin-tha.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Dam near 21.39N 95.52E",
@@ -832,7 +947,9 @@
       "risk_grade": "High",
       "composite_risk_upper": 7.0,
       "risk_grade_upper": "High",
-      "hazard_curve_csv": "Dam_near_21_39N_95_52E.csv"
+      "hazard_curve_csv": "Dam_near_21_39N_95_52E.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Dam near 20.81N 95.72E",
@@ -844,7 +961,9 @@
       "risk_grade": "High",
       "composite_risk_upper": 7.0,
       "risk_grade_upper": "Critical",
-      "hazard_curve_csv": "Dam_near_20_81N_95_72E.csv"
+      "hazard_curve_csv": "Dam_near_20_81N_95_72E.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Kyeebin-et",
@@ -856,7 +975,9 @@
       "risk_grade": "High",
       "composite_risk_upper": 7.0,
       "risk_grade_upper": "High",
-      "hazard_curve_csv": "Kyeebin-et.csv"
+      "hazard_curve_csv": "Kyeebin-et.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Thapanzeik",
@@ -868,7 +989,9 @@
       "risk_grade": "High",
       "composite_risk_upper": 5.5,
       "risk_grade_upper": "High",
-      "hazard_curve_csv": "Thapanzeik.csv"
+      "hazard_curve_csv": "Thapanzeik.csv",
+      "fragility_disposition": "assigned_illustrative",
+      "mimu_match_flag": "within_1km_ambiguous"
     },
     {
       "name": "Ywathit",
@@ -880,7 +1003,9 @@
       "risk_grade": "High",
       "composite_risk_upper": 5.5,
       "risk_grade_upper": "High",
-      "hazard_curve_csv": "Ywathit.csv"
+      "hazard_curve_csv": "Ywathit.csv",
+      "fragility_disposition": "assigned_illustrative",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Nwegway",
@@ -892,7 +1017,9 @@
       "risk_grade": "High",
       "composite_risk_upper": 7.0,
       "risk_grade_upper": "Critical",
-      "hazard_curve_csv": "Nwegway.csv"
+      "hazard_curve_csv": "Nwegway.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Pegyi",
@@ -904,7 +1031,9 @@
       "risk_grade": "High",
       "composite_risk_upper": 6.9,
       "risk_grade_upper": "High",
-      "hazard_curve_csv": "Pegyi.csv"
+      "hazard_curve_csv": "Pegyi.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Zaungtu",
@@ -916,7 +1045,9 @@
       "risk_grade": "High",
       "composite_risk_upper": 5.4,
       "risk_grade_upper": "High",
-      "hazard_curve_csv": "Zaungtu.csv"
+      "hazard_curve_csv": "Zaungtu.csv",
+      "fragility_disposition": "withheld_ambiguous_type",
+      "mimu_match_flag": "within_1km_unique"
     },
     {
       "name": "Thazi",
@@ -928,7 +1059,9 @@
       "risk_grade": "High",
       "composite_risk_upper": 6.8,
       "risk_grade_upper": "High",
-      "hazard_curve_csv": "Thazi.csv"
+      "hazard_curve_csv": "Thazi.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Htanzaloke",
@@ -940,7 +1073,9 @@
       "risk_grade": "High",
       "composite_risk_upper": 6.8,
       "risk_grade_upper": "High",
-      "hazard_curve_csv": "Htanzaloke.csv"
+      "hazard_curve_csv": "Htanzaloke.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Bawgata",
@@ -952,7 +1087,9 @@
       "risk_grade": "High",
       "composite_risk_upper": 5.3,
       "risk_grade_upper": "High",
-      "hazard_curve_csv": "Bawgata.csv"
+      "hazard_curve_csv": "Bawgata.csv",
+      "fragility_disposition": "assigned_illustrative",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Thettaw",
@@ -964,7 +1101,9 @@
       "risk_grade": "High",
       "composite_risk_upper": 6.8,
       "risk_grade_upper": "High",
-      "hazard_curve_csv": "Thettaw.csv"
+      "hazard_curve_csv": "Thettaw.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Sunlun",
@@ -976,7 +1115,9 @@
       "risk_grade": "High",
       "composite_risk_upper": 6.8,
       "risk_grade_upper": "High",
-      "hazard_curve_csv": "Sunlun.csv"
+      "hazard_curve_csv": "Sunlun.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Dam near 23.36N 95.66E",
@@ -988,7 +1129,9 @@
       "risk_grade": "High",
       "composite_risk_upper": 6.7,
       "risk_grade_upper": "High",
-      "hazard_curve_csv": "Dam_near_23_36N_95_66E.csv"
+      "hazard_curve_csv": "Dam_near_23_36N_95_66E.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Thapanzeik",
@@ -1000,7 +1143,9 @@
       "risk_grade": "High",
       "composite_risk_upper": 6.1,
       "risk_grade_upper": "High",
-      "hazard_curve_csv": "Thapanzeik_2.csv"
+      "hazard_curve_csv": "Thapanzeik_2.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "within_1km_ambiguous"
     },
     {
       "name": "Zawgyi II",
@@ -1012,7 +1157,9 @@
       "risk_grade": "High",
       "composite_risk_upper": 5.2,
       "risk_grade_upper": "High",
-      "hazard_curve_csv": "Zawgyi_II.csv"
+      "hazard_curve_csv": "Zawgyi_II.csv",
+      "fragility_disposition": "assigned_illustrative",
+      "mimu_match_flag": "within_1km_ambiguous"
     },
     {
       "name": "Taungtha",
@@ -1024,7 +1171,9 @@
       "risk_grade": "High",
       "composite_risk_upper": 6.7,
       "risk_grade_upper": "High",
-      "hazard_curve_csv": "Taungtha.csv"
+      "hazard_curve_csv": "Taungtha.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Myothit",
@@ -1036,7 +1185,9 @@
       "risk_grade": "High",
       "composite_risk_upper": 6.6,
       "risk_grade_upper": "High",
-      "hazard_curve_csv": "Myothit.csv"
+      "hazard_curve_csv": "Myothit.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Shanma-Nge",
@@ -1048,7 +1199,9 @@
       "risk_grade": "High",
       "composite_risk_upper": 6.6,
       "risk_grade_upper": "High",
-      "hazard_curve_csv": "Shanma-Nge.csv"
+      "hazard_curve_csv": "Shanma-Nge.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Dam near 23.13N 95.58E",
@@ -1060,7 +1213,9 @@
       "risk_grade": "High",
       "composite_risk_upper": 6.6,
       "risk_grade_upper": "High",
-      "hazard_curve_csv": "Dam_near_23_13N_95_58E.csv"
+      "hazard_curve_csv": "Dam_near_23_13N_95_58E.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Shwegyin",
@@ -1072,7 +1227,9 @@
       "risk_grade": "High",
       "composite_risk_upper": 5.1,
       "risk_grade_upper": "High",
-      "hazard_curve_csv": "Shwegyin.csv"
+      "hazard_curve_csv": "Shwegyin.csv",
+      "fragility_disposition": "assigned_illustrative",
+      "mimu_match_flag": "within_1km_unique"
     },
     {
       "name": "Kyauktalone (1)",
@@ -1084,7 +1241,9 @@
       "risk_grade": "High",
       "composite_risk_upper": 6.5,
       "risk_grade_upper": "High",
-      "hazard_curve_csv": "Kyauktalone_1.csv"
+      "hazard_curve_csv": "Kyauktalone_1.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Kyauktalone (2) - Modulating Dam",
@@ -1096,7 +1255,9 @@
       "risk_grade": "High",
       "composite_risk_upper": 6.5,
       "risk_grade_upper": "High",
-      "hazard_curve_csv": "Kyauktalone_2_-_Modulating_Dam.csv"
+      "hazard_curve_csv": "Kyauktalone_2_-_Modulating_Dam.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Nam Pawn (lower)",
@@ -1108,7 +1269,9 @@
       "risk_grade": "Moderate",
       "composite_risk_upper": 5.0,
       "risk_grade_upper": "Moderate",
-      "hazard_curve_csv": "Nam_Pawn_lower.csv"
+      "hazard_curve_csv": "Nam_Pawn_lower.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Sarlingyi",
@@ -1120,7 +1283,9 @@
       "risk_grade": "Moderate",
       "composite_risk_upper": 6.5,
       "risk_grade_upper": "High",
-      "hazard_curve_csv": "Sarlingyi.csv"
+      "hazard_curve_csv": "Sarlingyi.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Phaunggada",
@@ -1132,7 +1297,9 @@
       "risk_grade": "Moderate",
       "composite_risk_upper": 6.5,
       "risk_grade_upper": "High",
-      "hazard_curve_csv": "Phaunggada.csv"
+      "hazard_curve_csv": "Phaunggada.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Linban",
@@ -1144,7 +1311,9 @@
       "risk_grade": "Moderate",
       "composite_risk_upper": 6.5,
       "risk_grade_upper": "High",
-      "hazard_curve_csv": "Linban.csv"
+      "hazard_curve_csv": "Linban.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Nam Tu",
@@ -1156,7 +1325,9 @@
       "risk_grade": "Moderate",
       "composite_risk_upper": 5.4,
       "risk_grade_upper": "High",
-      "hazard_curve_csv": "Nam_Tu.csv"
+      "hazard_curve_csv": "Nam_Tu.csv",
+      "fragility_disposition": "assigned_illustrative",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Hawkham (upper)",
@@ -1168,7 +1339,9 @@
       "risk_grade": "Moderate",
       "composite_risk_upper": 4.9,
       "risk_grade_upper": "Moderate",
-      "hazard_curve_csv": "Hawkham_upper.csv"
+      "hazard_curve_csv": "Hawkham_upper.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Ngwe Thar",
@@ -1180,7 +1353,9 @@
       "risk_grade": "Moderate",
       "composite_risk_upper": 6.4,
       "risk_grade_upper": "High",
-      "hazard_curve_csv": "Ngwe_Thar.csv"
+      "hazard_curve_csv": "Ngwe_Thar.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Sin Chaung",
@@ -1192,7 +1367,9 @@
       "risk_grade": "Moderate",
       "composite_risk_upper": 6.4,
       "risk_grade_upper": "High",
-      "hazard_curve_csv": "Sin_Chaung.csv"
+      "hazard_curve_csv": "Sin_Chaung.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Welaung",
@@ -1204,7 +1381,9 @@
       "risk_grade": "Moderate",
       "composite_risk_upper": 6.4,
       "risk_grade_upper": "High",
-      "hazard_curve_csv": "Welaung.csv"
+      "hazard_curve_csv": "Welaung.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Zawgyi",
@@ -1216,7 +1395,9 @@
       "risk_grade": "Moderate",
       "composite_risk_upper": 6.2,
       "risk_grade_upper": "High",
-      "hazard_curve_csv": "Zawgyi.csv"
+      "hazard_curve_csv": "Zawgyi.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "within_1km_ambiguous"
     },
     {
       "name": "Dam near 20.70N 95.47E",
@@ -1228,7 +1409,9 @@
       "risk_grade": "Moderate",
       "composite_risk_upper": 6.3,
       "risk_grade_upper": "High",
-      "hazard_curve_csv": "Dam_near_20_70N_95_47E.csv"
+      "hazard_curve_csv": "Dam_near_20_70N_95_47E.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Shwezaye",
@@ -1240,7 +1423,9 @@
       "risk_grade": "Moderate",
       "composite_risk_upper": 6.3,
       "risk_grade_upper": "High",
-      "hazard_curve_csv": "Shwezaye.csv"
+      "hazard_curve_csv": "Shwezaye.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Middle Yeywa",
@@ -1252,7 +1437,9 @@
       "risk_grade": "Moderate",
       "composite_risk_upper": 6.3,
       "risk_grade_upper": "High",
-      "hazard_curve_csv": "Middle_Yeywa.csv"
+      "hazard_curve_csv": "Middle_Yeywa.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Sindewa",
@@ -1264,7 +1451,9 @@
       "risk_grade": "Moderate",
       "composite_risk_upper": 6.3,
       "risk_grade_upper": "High",
-      "hazard_curve_csv": "Sindewa.csv"
+      "hazard_curve_csv": "Sindewa.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Kinmundaung",
@@ -1276,7 +1465,9 @@
       "risk_grade": "Moderate",
       "composite_risk_upper": 6.3,
       "risk_grade_upper": "High",
-      "hazard_curve_csv": "Kinmundaung.csv"
+      "hazard_curve_csv": "Kinmundaung.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Dam near 20.76N 95.36E",
@@ -1288,7 +1479,9 @@
       "risk_grade": "Moderate",
       "composite_risk_upper": 6.2,
       "risk_grade_upper": "High",
-      "hazard_curve_csv": "Dam_near_20_76N_95_36E.csv"
+      "hazard_curve_csv": "Dam_near_20_76N_95_36E.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Ngathayauk",
@@ -1300,7 +1493,9 @@
       "risk_grade": "Moderate",
       "composite_risk_upper": 6.2,
       "risk_grade_upper": "High",
-      "hazard_curve_csv": "Ngathayauk.csv"
+      "hazard_curve_csv": "Ngathayauk.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Dam near 20.11N 95.60E",
@@ -1312,7 +1507,9 @@
       "risk_grade": "Moderate",
       "composite_risk_upper": 6.2,
       "risk_grade_upper": "High",
-      "hazard_curve_csv": "Dam_near_20_11N_95_60E.csv"
+      "hazard_curve_csv": "Dam_near_20_11N_95_60E.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Nga Moe Yeik",
@@ -1324,7 +1521,9 @@
       "risk_grade": "Moderate",
       "composite_risk_upper": 6.1,
       "risk_grade_upper": "High",
-      "hazard_curve_csv": "Nga_Moe_Yeik.csv"
+      "hazard_curve_csv": "Nga_Moe_Yeik.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Sunchaung",
@@ -1336,7 +1535,9 @@
       "risk_grade": "Moderate",
       "composite_risk_upper": 6.2,
       "risk_grade_upper": "High",
-      "hazard_curve_csv": "Sunchaung.csv"
+      "hazard_curve_csv": "Sunchaung.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Baluchaung (upper)",
@@ -1348,7 +1549,9 @@
       "risk_grade": "Moderate",
       "composite_risk_upper": 5.9,
       "risk_grade_upper": "High",
-      "hazard_curve_csv": "Baluchaung_upper.csv"
+      "hazard_curve_csv": "Baluchaung_upper.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "within_1km_unique"
     },
     {
       "name": "Dam near 20.76N 95.39E",
@@ -1360,7 +1563,9 @@
       "risk_grade": "Moderate",
       "composite_risk_upper": 6.2,
       "risk_grade_upper": "High",
-      "hazard_curve_csv": "Dam_near_20_76N_95_39E.csv"
+      "hazard_curve_csv": "Dam_near_20_76N_95_39E.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Thirinandar",
@@ -1372,7 +1577,9 @@
       "risk_grade": "Moderate",
       "composite_risk_upper": 6.2,
       "risk_grade_upper": "High",
-      "hazard_curve_csv": "Thirinandar.csv"
+      "hazard_curve_csv": "Thirinandar.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Dam near 20.74N 95.38E",
@@ -1384,7 +1591,9 @@
       "risk_grade": "Moderate",
       "composite_risk_upper": 6.2,
       "risk_grade_upper": "High",
-      "hazard_curve_csv": "Dam_near_20_74N_95_38E.csv"
+      "hazard_curve_csv": "Dam_near_20_74N_95_38E.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Dam near 20.77N 95.35E",
@@ -1396,7 +1605,9 @@
       "risk_grade": "Moderate",
       "composite_risk_upper": 6.2,
       "risk_grade_upper": "High",
-      "hazard_curve_csv": "Dam_near_20_77N_95_35E.csv"
+      "hazard_curve_csv": "Dam_near_20_77N_95_35E.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Dam near 20.72N 95.42E",
@@ -1408,7 +1619,9 @@
       "risk_grade": "Moderate",
       "composite_risk_upper": 6.2,
       "risk_grade_upper": "High",
-      "hazard_curve_csv": "Dam_near_20_72N_95_42E.csv"
+      "hazard_curve_csv": "Dam_near_20_72N_95_42E.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Dam near 20.75N 95.40E",
@@ -1420,7 +1633,9 @@
       "risk_grade": "Moderate",
       "composite_risk_upper": 6.2,
       "risk_grade_upper": "High",
-      "hazard_curve_csv": "Dam_near_20_75N_95_40E.csv"
+      "hazard_curve_csv": "Dam_near_20_75N_95_40E.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Myaing Chaung",
@@ -1432,7 +1647,9 @@
       "risk_grade": "Moderate",
       "composite_risk_upper": 6.1,
       "risk_grade_upper": "High",
-      "hazard_curve_csv": "Myaing_Chaung.csv"
+      "hazard_curve_csv": "Myaing_Chaung.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Zawgyi I",
@@ -1444,7 +1661,9 @@
       "risk_grade": "Moderate",
       "composite_risk_upper": 6.1,
       "risk_grade_upper": "High",
-      "hazard_curve_csv": "Zawgyi_I.csv"
+      "hazard_curve_csv": "Zawgyi_I.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "within_1km_unique"
     },
     {
       "name": "Nam Lang",
@@ -1456,7 +1675,9 @@
       "risk_grade": "Moderate",
       "composite_risk_upper": 5.9,
       "risk_grade_upper": "High",
-      "hazard_curve_csv": "Nam_Lang.csv"
+      "hazard_curve_csv": "Nam_Lang.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Dam near 20.78N 95.34E",
@@ -1468,7 +1689,9 @@
       "risk_grade": "Moderate",
       "composite_risk_upper": 6.1,
       "risk_grade_upper": "High",
-      "hazard_curve_csv": "Dam_near_20_78N_95_34E.csv"
+      "hazard_curve_csv": "Dam_near_20_78N_95_34E.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Popa",
@@ -1480,7 +1703,9 @@
       "risk_grade": "Moderate",
       "composite_risk_upper": 6.1,
       "risk_grade_upper": "High",
-      "hazard_curve_csv": "Popa.csv"
+      "hazard_curve_csv": "Popa.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "South Yamar",
@@ -1492,7 +1717,9 @@
       "risk_grade": "Moderate",
       "composite_risk_upper": 6.1,
       "risk_grade_upper": "High",
-      "hazard_curve_csv": "South_Yamar.csv"
+      "hazard_curve_csv": "South_Yamar.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Natmouk",
@@ -1504,7 +1731,9 @@
       "risk_grade": "Moderate",
       "composite_risk_upper": 6.1,
       "risk_grade_upper": "High",
-      "hazard_curve_csv": "Natmouk.csv"
+      "hazard_curve_csv": "Natmouk.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Pinn Chaung",
@@ -1516,7 +1745,9 @@
       "risk_grade": "Moderate",
       "composite_risk_upper": 6.1,
       "risk_grade_upper": "High",
-      "hazard_curve_csv": "Pinn_Chaung.csv"
+      "hazard_curve_csv": "Pinn_Chaung.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Palin",
@@ -1528,7 +1759,9 @@
       "risk_grade": "Moderate",
       "composite_risk_upper": 6.1,
       "risk_grade_upper": "High",
-      "hazard_curve_csv": "Palin.csv"
+      "hazard_curve_csv": "Palin.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "North Yamar (1)",
@@ -1540,7 +1773,9 @@
       "risk_grade": "Moderate",
       "composite_risk_upper": 6.0,
       "risk_grade_upper": "High",
-      "hazard_curve_csv": "North_Yamar_1.csv"
+      "hazard_curve_csv": "North_Yamar_1.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Paunglinn",
@@ -1552,7 +1787,9 @@
       "risk_grade": "Moderate",
       "composite_risk_upper": 6.0,
       "risk_grade_upper": "High",
-      "hazard_curve_csv": "Paunglinn.csv"
+      "hazard_curve_csv": "Paunglinn.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Thauk Ye Khat 1",
@@ -1564,7 +1801,9 @@
       "risk_grade": "Moderate",
       "composite_risk_upper": 6.0,
       "risk_grade_upper": "High",
-      "hazard_curve_csv": "Thauk_Ye_Khat_1.csv"
+      "hazard_curve_csv": "Thauk_Ye_Khat_1.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Hlaw Ga",
@@ -1576,7 +1815,9 @@
       "risk_grade": "Moderate",
       "composite_risk_upper": 6.0,
       "risk_grade_upper": "High",
-      "hazard_curve_csv": "Hlaw_Ga.csv"
+      "hazard_curve_csv": "Hlaw_Ga.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Inya",
@@ -1588,7 +1829,9 @@
       "risk_grade": "Moderate",
       "composite_risk_upper": 6.0,
       "risk_grade_upper": "High",
-      "hazard_curve_csv": "Inya.csv"
+      "hazard_curve_csv": "Inya.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Nam Hsim",
@@ -1600,7 +1843,9 @@
       "risk_grade": "Moderate",
       "composite_risk_upper": 6.0,
       "risk_grade_upper": "High",
-      "hazard_curve_csv": "Nam_Hsim.csv"
+      "hazard_curve_csv": "Nam_Hsim.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Upper Baluchaung 1",
@@ -1612,7 +1857,9 @@
       "risk_grade": "Moderate",
       "composite_risk_upper": 5.9,
       "risk_grade_upper": "High",
-      "hazard_curve_csv": "Upper_Baluchaung_1.csv"
+      "hazard_curve_csv": "Upper_Baluchaung_1.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Hlaing Chaung",
@@ -1624,7 +1871,9 @@
       "risk_grade": "Moderate",
       "composite_risk_upper": 5.9,
       "risk_grade_upper": "High",
-      "hazard_curve_csv": "Hlaing_Chaung.csv"
+      "hazard_curve_csv": "Hlaing_Chaung.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Gyobyu",
@@ -1636,7 +1885,9 @@
       "risk_grade": "Moderate",
       "composite_risk_upper": 5.9,
       "risk_grade_upper": "High",
-      "hazard_curve_csv": "Gyobyu.csv"
+      "hazard_curve_csv": "Gyobyu.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Phugyi",
@@ -1648,7 +1899,9 @@
       "risk_grade": "Moderate",
       "composite_risk_upper": 5.9,
       "risk_grade_upper": "High",
-      "hazard_curve_csv": "Phugyi.csv"
+      "hazard_curve_csv": "Phugyi.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Upper Yeywa",
@@ -1660,7 +1913,9 @@
       "risk_grade": "Moderate",
       "composite_risk_upper": 5.9,
       "risk_grade_upper": "High",
-      "hazard_curve_csv": "Upper_Yeywa.csv"
+      "hazard_curve_csv": "Upper_Yeywa.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Yanpe",
@@ -1672,7 +1927,9 @@
       "risk_grade": "Moderate",
       "composite_risk_upper": 5.9,
       "risk_grade_upper": "High",
-      "hazard_curve_csv": "Yanpe.csv"
+      "hazard_curve_csv": "Yanpe.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Ledaingzin",
@@ -1684,7 +1941,9 @@
       "risk_grade": "Moderate",
       "composite_risk_upper": 5.9,
       "risk_grade_upper": "High",
-      "hazard_curve_csv": "Ledaingzin.csv"
+      "hazard_curve_csv": "Ledaingzin.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Nagar",
@@ -1696,7 +1955,9 @@
       "risk_grade": "Moderate",
       "composite_risk_upper": 5.9,
       "risk_grade_upper": "High",
-      "hazard_curve_csv": "Nagar.csv"
+      "hazard_curve_csv": "Nagar.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Dam near 17.62N 96.01E",
@@ -1708,7 +1969,9 @@
       "risk_grade": "Moderate",
       "composite_risk_upper": 5.9,
       "risk_grade_upper": "High",
-      "hazard_curve_csv": "Dam_near_17_62N_96_01E.csv"
+      "hazard_curve_csv": "Dam_near_17_62N_96_01E.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Bawbin",
@@ -1720,7 +1983,9 @@
       "risk_grade": "Moderate",
       "composite_risk_upper": 5.7,
       "risk_grade_upper": "High",
-      "hazard_curve_csv": "Bawbin.csv"
+      "hazard_curve_csv": "Bawbin.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Min Hla",
@@ -1732,7 +1997,9 @@
       "risk_grade": "Moderate",
       "composite_risk_upper": 5.8,
       "risk_grade_upper": "High",
-      "hazard_curve_csv": "Min_Hla.csv"
+      "hazard_curve_csv": "Min_Hla.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Pade",
@@ -1744,7 +2011,9 @@
       "risk_grade": "Moderate",
       "composite_risk_upper": 5.8,
       "risk_grade_upper": "High",
-      "hazard_curve_csv": "Pade.csv"
+      "hazard_curve_csv": "Pade.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Thonze",
@@ -1756,7 +2025,9 @@
       "risk_grade": "Moderate",
       "composite_risk_upper": 5.8,
       "risk_grade_upper": "High",
-      "hazard_curve_csv": "Thonze.csv"
+      "hazard_curve_csv": "Thonze.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Moby\u00e8",
@@ -1768,7 +2039,9 @@
       "risk_grade": "Moderate",
       "composite_risk_upper": 5.7,
       "risk_grade_upper": "High",
-      "hazard_curve_csv": "Moby.csv"
+      "hazard_curve_csv": "Moby.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Ngwedaung",
@@ -1780,7 +2053,9 @@
       "risk_grade": "Moderate",
       "composite_risk_upper": 5.6,
       "risk_grade_upper": "High",
-      "hazard_curve_csv": "Ngwedaung.csv"
+      "hazard_curve_csv": "Ngwedaung.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Dam near 18.28N 95.86E",
@@ -1792,7 +2067,9 @@
       "risk_grade": "Moderate",
       "composite_risk_upper": 5.8,
       "risk_grade_upper": "High",
-      "hazard_curve_csv": "Dam_near_18_28N_95_86E.csv"
+      "hazard_curve_csv": "Dam_near_18_28N_95_86E.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Kantin-BeeLin",
@@ -1804,7 +2081,9 @@
       "risk_grade": "Moderate",
       "composite_risk_upper": 5.8,
       "risk_grade_upper": "High",
-      "hazard_curve_csv": "Kantin-BeeLin.csv"
+      "hazard_curve_csv": "Kantin-BeeLin.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Hutgyi",
@@ -1816,7 +2095,9 @@
       "risk_grade": "Moderate",
       "composite_risk_upper": 4.3,
       "risk_grade_upper": "Moderate",
-      "hazard_curve_csv": "Hutgyi.csv"
+      "hazard_curve_csv": "Hutgyi.csv",
+      "fragility_disposition": "assigned_illustrative",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Baluchaung 2",
@@ -1828,7 +2109,9 @@
       "risk_grade": "Moderate",
       "composite_risk_upper": 5.6,
       "risk_grade_upper": "High",
-      "hazard_curve_csv": "Baluchaung_2.csv"
+      "hazard_curve_csv": "Baluchaung_2.csv",
+      "fragility_disposition": "withheld_ambiguous_type",
+      "mimu_match_flag": "within_1km_unique"
     },
     {
       "name": "Bewt Gyi",
@@ -1840,7 +2123,9 @@
       "risk_grade": "Moderate",
       "composite_risk_upper": 5.7,
       "risk_grade_upper": "High",
-      "hazard_curve_csv": "Bewt_Gyi.csv"
+      "hazard_curve_csv": "Bewt_Gyi.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Dam near 18.53N 95.72E",
@@ -1852,7 +2137,9 @@
       "risk_grade": "Moderate",
       "composite_risk_upper": 5.7,
       "risk_grade_upper": "High",
-      "hazard_curve_csv": "Dam_near_18_53N_95_72E.csv"
+      "hazard_curve_csv": "Dam_near_18_53N_95_72E.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "South Nawin (2)",
@@ -1864,7 +2151,9 @@
       "risk_grade": "Moderate",
       "composite_risk_upper": 5.7,
       "risk_grade_upper": "High",
-      "hazard_curve_csv": "South_Nawin_2.csv"
+      "hazard_curve_csv": "South_Nawin_2.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Taungnawin",
@@ -1876,7 +2165,9 @@
       "risk_grade": "Moderate",
       "composite_risk_upper": 5.7,
       "risk_grade_upper": "High",
-      "hazard_curve_csv": "Taungnawin.csv"
+      "hazard_curve_csv": "Taungnawin.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Baluchaung 1",
@@ -1888,7 +2179,9 @@
       "risk_grade": "Moderate",
       "composite_risk_upper": 4.2,
       "risk_grade_upper": "Moderate",
-      "hazard_curve_csv": "Baluchaung_1.csv"
+      "hazard_curve_csv": "Baluchaung_1.csv",
+      "fragility_disposition": "assigned_illustrative",
+      "mimu_match_flag": "within_1km_unique"
     },
     {
       "name": "Wegyi",
@@ -1900,7 +2193,9 @@
       "risk_grade": "Moderate",
       "composite_risk_upper": 5.7,
       "risk_grade_upper": "High",
-      "hazard_curve_csv": "Wegyi.csv"
+      "hazard_curve_csv": "Wegyi.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "The-gaw",
@@ -1912,7 +2207,9 @@
       "risk_grade": "Moderate",
       "composite_risk_upper": 5.7,
       "risk_grade_upper": "High",
-      "hazard_curve_csv": "The-gaw.csv"
+      "hazard_curve_csv": "The-gaw.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Baluchaung Dam",
@@ -1924,7 +2221,9 @@
       "risk_grade": "Moderate",
       "composite_risk_upper": 5.6,
       "risk_grade_upper": "High",
-      "hazard_curve_csv": "Baluchaung_Dam.csv"
+      "hazard_curve_csv": "Baluchaung_Dam.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Upper Haw Kham",
@@ -1936,7 +2235,9 @@
       "risk_grade": "Moderate",
       "composite_risk_upper": 5.6,
       "risk_grade_upper": "High",
-      "hazard_curve_csv": "Upper_Haw_Kham.csv"
+      "hazard_curve_csv": "Upper_Haw_Kham.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Hpak Nam",
@@ -1948,7 +2249,9 @@
       "risk_grade": "Moderate",
       "composite_risk_upper": 4.1,
       "risk_grade_upper": "Moderate",
-      "hazard_curve_csv": "Hpak_Nam.csv"
+      "hazard_curve_csv": "Hpak_Nam.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Kyee Ohn Kyee Wa",
@@ -1960,7 +2263,9 @@
       "risk_grade": "Moderate",
       "composite_risk_upper": 4.1,
       "risk_grade_upper": "Moderate",
-      "hazard_curve_csv": "Kyee_Ohn_Kyee_Wa.csv"
+      "hazard_curve_csv": "Kyee_Ohn_Kyee_Wa.csv",
+      "fragility_disposition": "assigned_illustrative",
+      "mimu_match_flag": "within_1km_ambiguous"
     },
     {
       "name": "Kanggyigone",
@@ -1972,7 +2277,9 @@
       "risk_grade": "Moderate",
       "composite_risk_upper": 5.6,
       "risk_grade_upper": "High",
-      "hazard_curve_csv": "Kanggyigone.csv"
+      "hazard_curve_csv": "Kanggyigone.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Dam near 19.07N 95.44E",
@@ -1984,7 +2291,9 @@
       "risk_grade": "Moderate",
       "composite_risk_upper": 5.6,
       "risk_grade_upper": "High",
-      "hazard_curve_csv": "Dam_near_19_07N_95_44E.csv"
+      "hazard_curve_csv": "Dam_near_19_07N_95_44E.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Upper Nam Pawn",
@@ -1996,7 +2305,9 @@
       "risk_grade": "Moderate",
       "composite_risk_upper": 5.6,
       "risk_grade_upper": "High",
-      "hazard_curve_csv": "Upper_Nam_Pawn.csv"
+      "hazard_curve_csv": "Upper_Nam_Pawn.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Baluchaung 3",
@@ -2008,7 +2319,9 @@
       "risk_grade": "Moderate",
       "composite_risk_upper": 5.6,
       "risk_grade_upper": "High",
-      "hazard_curve_csv": "Baluchaung_3.csv"
+      "hazard_curve_csv": "Baluchaung_3.csv",
+      "fragility_disposition": "withheld_ambiguous_type",
+      "mimu_match_flag": "within_1km_unique"
     },
     {
       "name": "Yunzalin",
@@ -2020,7 +2333,9 @@
       "risk_grade": "Moderate",
       "composite_risk_upper": 5.5,
       "risk_grade_upper": "High",
-      "hazard_curve_csv": "Yunzalin.csv"
+      "hazard_curve_csv": "Yunzalin.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Mindon",
@@ -2032,7 +2347,9 @@
       "risk_grade": "Moderate",
       "composite_risk_upper": 5.5,
       "risk_grade_upper": "High",
-      "hazard_curve_csv": "Mindon.csv"
+      "hazard_curve_csv": "Mindon.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Ma Mya",
@@ -2044,7 +2361,9 @@
       "risk_grade": "Moderate",
       "composite_risk_upper": 5.4,
       "risk_grade_upper": "High",
-      "hazard_curve_csv": "Ma_Mya.csv"
+      "hazard_curve_csv": "Ma_Mya.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Shwedaung",
@@ -2056,7 +2375,9 @@
       "risk_grade": "Moderate",
       "composite_risk_upper": 5.5,
       "risk_grade_upper": "High",
-      "hazard_curve_csv": "Shwedaung.csv"
+      "hazard_curve_csv": "Shwedaung.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Nyaung-gaing",
@@ -2068,7 +2389,9 @@
       "risk_grade": "Moderate",
       "composite_risk_upper": 5.5,
       "risk_grade_upper": "High",
-      "hazard_curve_csv": "Nyaung-gaing.csv"
+      "hazard_curve_csv": "Nyaung-gaing.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Khawar",
@@ -2080,7 +2403,9 @@
       "risk_grade": "Moderate",
       "composite_risk_upper": 5.5,
       "risk_grade_upper": "High",
-      "hazard_curve_csv": "Khawar.csv"
+      "hazard_curve_csv": "Khawar.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Kanyin",
@@ -2092,7 +2417,9 @@
       "risk_grade": "Moderate",
       "composite_risk_upper": 5.4,
       "risk_grade_upper": "High",
-      "hazard_curve_csv": "Kanyin.csv"
+      "hazard_curve_csv": "Kanyin.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Yinshe",
@@ -2104,7 +2431,9 @@
       "risk_grade": "Moderate",
       "composite_risk_upper": 5.5,
       "risk_grade_upper": "High",
-      "hazard_curve_csv": "Yinshe.csv"
+      "hazard_curve_csv": "Yinshe.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Weigyi",
@@ -2116,7 +2445,9 @@
       "risk_grade": "Moderate",
       "composite_risk_upper": 5.5,
       "risk_grade_upper": "High",
-      "hazard_curve_csv": "Weigyi.csv"
+      "hazard_curve_csv": "Weigyi.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Dam near 18.65N 95.25E",
@@ -2128,7 +2459,9 @@
       "risk_grade": "Moderate",
       "composite_risk_upper": 5.5,
       "risk_grade_upper": "High",
-      "hazard_curve_csv": "Dam_near_18_65N_95_25E.csv"
+      "hazard_curve_csv": "Dam_near_18_65N_95_25E.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Mone Chaung",
@@ -2140,7 +2473,9 @@
       "risk_grade": "Moderate",
       "composite_risk_upper": 3.9,
       "risk_grade_upper": "Moderate",
-      "hazard_curve_csv": "Mone_Chaung.csv"
+      "hazard_curve_csv": "Mone_Chaung.csv",
+      "fragility_disposition": "assigned_illustrative",
+      "mimu_match_flag": "within_1km_ambiguous"
     },
     {
       "name": "Buywa (upper)",
@@ -2152,7 +2487,9 @@
       "risk_grade": "Moderate",
       "composite_risk_upper": 3.9,
       "risk_grade_upper": "Moderate",
-      "hazard_curve_csv": "Buywa_upper.csv"
+      "hazard_curve_csv": "Buywa_upper.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Shweli 2",
@@ -2164,7 +2501,9 @@
       "risk_grade": "Moderate",
       "composite_risk_upper": 3.9,
       "risk_grade_upper": "Moderate",
-      "hazard_curve_csv": "Shweli_2.csv"
+      "hazard_curve_csv": "Shweli_2.csv",
+      "fragility_disposition": "assigned_illustrative",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Lower Nam Pawn",
@@ -2176,7 +2515,9 @@
       "risk_grade": "Moderate",
       "composite_risk_upper": 5.4,
       "risk_grade_upper": "High",
-      "hazard_curve_csv": "Lower_Nam_Pawn.csv"
+      "hazard_curve_csv": "Lower_Nam_Pawn.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Ta Nai Hka",
@@ -2188,7 +2529,9 @@
       "risk_grade": "Moderate",
       "composite_risk_upper": 5.4,
       "risk_grade_upper": "High",
-      "hazard_curve_csv": "Ta_Nai_Hka.csv"
+      "hazard_curve_csv": "Ta_Nai_Hka.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Wanpon",
@@ -2200,7 +2543,9 @@
       "risk_grade": "Moderate",
       "composite_risk_upper": 5.3,
       "risk_grade_upper": "High",
-      "hazard_curve_csv": "Wanpon.csv"
+      "hazard_curve_csv": "Wanpon.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Manipur",
@@ -2212,7 +2557,9 @@
       "risk_grade": "Moderate",
       "composite_risk_upper": 3.8,
       "risk_grade_upper": "Moderate",
-      "hazard_curve_csv": "Manipur.csv"
+      "hazard_curve_csv": "Manipur.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Maday",
@@ -2224,7 +2571,9 @@
       "risk_grade": "Moderate",
       "composite_risk_upper": 5.2,
       "risk_grade_upper": "High",
-      "hazard_curve_csv": "Maday.csv"
+      "hazard_curve_csv": "Maday.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Nam Pawn (upper)",
@@ -2236,7 +2585,9 @@
       "risk_grade": "Moderate",
       "composite_risk_upper": 3.7,
       "risk_grade_upper": "Moderate",
-      "hazard_curve_csv": "Nam_Pawn_upper.csv"
+      "hazard_curve_csv": "Nam_Pawn_upper.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Myittha",
@@ -2248,7 +2599,9 @@
       "risk_grade": "Moderate",
       "composite_risk_upper": 3.7,
       "risk_grade_upper": "Moderate",
-      "hazard_curve_csv": "Myittha.csv"
+      "hazard_curve_csv": "Myittha.csv",
+      "fragility_disposition": "assigned_illustrative",
+      "mimu_match_flag": "within_1km_unique"
     },
     {
       "name": "Hpi Hseng",
@@ -2260,7 +2613,9 @@
       "risk_grade": "Moderate",
       "composite_risk_upper": 3.7,
       "risk_grade_upper": "Moderate",
-      "hazard_curve_csv": "Hpi_Hseng.csv"
+      "hazard_curve_csv": "Hpi_Hseng.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Kyeeon Kyeewa",
@@ -2272,7 +2627,9 @@
       "risk_grade": "Moderate",
       "composite_risk_upper": 5.1,
       "risk_grade_upper": "High",
-      "hazard_curve_csv": "Kyeeon_Kyeewa.csv"
+      "hazard_curve_csv": "Kyeeon_Kyeewa.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "within_1km_ambiguous"
     },
     {
       "name": "Mone Yin",
@@ -2284,7 +2641,9 @@
       "risk_grade": "Moderate",
       "composite_risk_upper": 5.1,
       "risk_grade_upper": "High",
-      "hazard_curve_csv": "Mone_Yin.csv"
+      "hazard_curve_csv": "Mone_Yin.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Dam near 20.87N 94.37E",
@@ -2296,7 +2655,9 @@
       "risk_grade": "Moderate",
       "composite_risk_upper": 5.1,
       "risk_grade_upper": "High",
-      "hazard_curve_csv": "Dam_near_20_87N_94_37E.csv"
+      "hazard_curve_csv": "Dam_near_20_87N_94_37E.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Namtu",
@@ -2308,7 +2669,9 @@
       "risk_grade": "Moderate",
       "composite_risk_upper": 5.0,
       "risk_grade_upper": "Moderate",
-      "hazard_curve_csv": "Namtu.csv"
+      "hazard_curve_csv": "Namtu.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Manchaung (Mann)",
@@ -2320,7 +2683,9 @@
       "risk_grade": "Moderate",
       "composite_risk_upper": 5.0,
       "risk_grade_upper": "Moderate",
-      "hazard_curve_csv": "Manchaung_Mann.csv"
+      "hazard_curve_csv": "Manchaung_Mann.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Nankathu",
@@ -2332,7 +2697,9 @@
       "risk_grade": "Moderate",
       "composite_risk_upper": 4.9,
       "risk_grade_upper": "Moderate",
-      "hazard_curve_csv": "Nankathu.csv"
+      "hazard_curve_csv": "Nankathu.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Buywa",
@@ -2344,7 +2711,9 @@
       "risk_grade": "Moderate",
       "composite_risk_upper": 3.4,
       "risk_grade_upper": "Moderate",
-      "hazard_curve_csv": "Buywa.csv"
+      "hazard_curve_csv": "Buywa.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Shweli 1",
@@ -2356,7 +2725,9 @@
       "risk_grade": "Moderate",
       "composite_risk_upper": 3.2,
       "risk_grade_upper": "Moderate",
-      "hazard_curve_csv": "Shweli_1.csv"
+      "hazard_curve_csv": "Shweli_1.csv",
+      "fragility_disposition": "assigned_illustrative",
+      "mimu_match_flag": "within_1km_unique"
     },
     {
       "name": "Mone",
@@ -2368,7 +2739,9 @@
       "risk_grade": "Moderate",
       "composite_risk_upper": 4.7,
       "risk_grade_upper": "Moderate",
-      "hazard_curve_csv": "Mone.csv"
+      "hazard_curve_csv": "Mone.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "within_1km_ambiguous"
     },
     {
       "name": "Thahtay",
@@ -2380,7 +2753,9 @@
       "risk_grade": "Moderate",
       "composite_risk_upper": 3.8,
       "risk_grade_upper": "Moderate",
-      "hazard_curve_csv": "Thahtay.csv"
+      "hazard_curve_csv": "Thahtay.csv",
+      "fragility_disposition": "assigned_illustrative",
+      "mimu_match_flag": "within_1km_unique"
     },
     {
       "name": "Lemro 1",
@@ -2392,7 +2767,9 @@
       "risk_grade": "Moderate",
       "composite_risk_upper": 3.2,
       "risk_grade_upper": "Moderate",
-      "hazard_curve_csv": "Lemro_1.csv"
+      "hazard_curve_csv": "Lemro_1.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Keng Tawng (upper)",
@@ -2404,7 +2781,9 @@
       "risk_grade": "Moderate",
       "composite_risk_upper": 3.2,
       "risk_grade_upper": "Moderate",
-      "hazard_curve_csv": "Keng_Tawng_upper.csv"
+      "hazard_curve_csv": "Keng_Tawng_upper.csv",
+      "fragility_disposition": "assigned_illustrative",
+      "mimu_match_flag": "within_1km_unique"
     },
     {
       "name": "Tamanthi",
@@ -2416,7 +2795,9 @@
       "risk_grade": "Moderate",
       "composite_risk_upper": 3.2,
       "risk_grade_upper": "Moderate",
-      "hazard_curve_csv": "Tamanthi.csv"
+      "hazard_curve_csv": "Tamanthi.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "South Khayan",
@@ -2428,7 +2809,9 @@
       "risk_grade": "Moderate",
       "composite_risk_upper": 4.6,
       "risk_grade_upper": "Moderate",
-      "hazard_curve_csv": "South_Khayan.csv"
+      "hazard_curve_csv": "South_Khayan.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Mong Ton",
@@ -2440,7 +2823,9 @@
       "risk_grade": "Moderate",
       "composite_risk_upper": 3.1,
       "risk_grade_upper": "Moderate",
-      "hazard_curve_csv": "Mong_Ton.csv"
+      "hazard_curve_csv": "Mong_Ton.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Naopha",
@@ -2452,7 +2837,9 @@
       "risk_grade": "Moderate",
       "composite_risk_upper": 3.1,
       "risk_grade_upper": "Moderate",
-      "hazard_curve_csv": "Naopha.csv"
+      "hazard_curve_csv": "Naopha.csv",
+      "fragility_disposition": "assigned_illustrative",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Mantong",
@@ -2464,7 +2851,9 @@
       "risk_grade": "Moderate",
       "composite_risk_upper": 3.1,
       "risk_grade_upper": "Moderate",
-      "hazard_curve_csv": "Mantong.csv"
+      "hazard_curve_csv": "Mantong.csv",
+      "fragility_disposition": "assigned_illustrative",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "KunLong",
@@ -2476,7 +2865,9 @@
       "risk_grade": "Low",
       "composite_risk_upper": 2.9,
       "risk_grade_upper": "Low",
-      "hazard_curve_csv": "KunLong.csv"
+      "hazard_curve_csv": "KunLong.csv",
+      "fragility_disposition": "assigned_illustrative",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Ywathit",
@@ -2488,7 +2879,9 @@
       "risk_grade": "Low",
       "composite_risk_upper": 4.4,
       "risk_grade_upper": "Moderate",
-      "hazard_curve_csv": "Ywathit_2.csv"
+      "hazard_curve_csv": "Ywathit_2.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Myitsone",
@@ -2500,7 +2893,9 @@
       "risk_grade": "Low",
       "composite_risk_upper": 2.8,
       "risk_grade_upper": "Low",
-      "hazard_curve_csv": "Myitsone.csv"
+      "hazard_curve_csv": "Myitsone.csv",
+      "fragility_disposition": "assigned_illustrative",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Kaukkwe",
@@ -2512,7 +2907,9 @@
       "risk_grade": "Low",
       "composite_risk_upper": 4.3,
       "risk_grade_upper": "Moderate",
-      "hazard_curve_csv": "Kaukkwe.csv"
+      "hazard_curve_csv": "Kaukkwe.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Yazagyo",
@@ -2524,7 +2921,9 @@
       "risk_grade": "Low",
       "composite_risk_upper": 4.2,
       "risk_grade_upper": "Moderate",
-      "hazard_curve_csv": "Yazagyo.csv"
+      "hazard_curve_csv": "Yazagyo.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Than Dwe",
@@ -2536,7 +2935,9 @@
       "risk_grade": "Low",
       "composite_risk_upper": 4.2,
       "risk_grade_upper": "Moderate",
-      "hazard_curve_csv": "Than_Dwe.csv"
+      "hazard_curve_csv": "Than_Dwe.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Keng Tawng",
@@ -2548,7 +2949,9 @@
       "risk_grade": "Low",
       "composite_risk_upper": 2.6,
       "risk_grade_upper": "Low",
-      "hazard_curve_csv": "Keng_Tawng.csv"
+      "hazard_curve_csv": "Keng_Tawng.csv",
+      "fragility_disposition": "assigned_illustrative",
+      "mimu_match_flag": "within_1km_unique"
     },
     {
       "name": "Nam Hka",
@@ -2560,7 +2963,9 @@
       "risk_grade": "Low",
       "composite_risk_upper": 2.6,
       "risk_grade_upper": "Low",
-      "hazard_curve_csv": "Nam_Hka.csv"
+      "hazard_curve_csv": "Nam_Hka.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Dapein 2",
@@ -2572,7 +2977,9 @@
       "risk_grade": "Low",
       "composite_risk_upper": 2.5,
       "risk_grade_upper": "Low",
-      "hazard_curve_csv": "Dapein_2.csv"
+      "hazard_curve_csv": "Dapein_2.csv",
+      "fragility_disposition": "assigned_illustrative",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Laza",
@@ -2584,7 +2991,9 @@
       "risk_grade": "Low",
       "composite_risk_upper": 2.5,
       "risk_grade_upper": "Low",
-      "hazard_curve_csv": "Laza.csv"
+      "hazard_curve_csv": "Laza.csv",
+      "fragility_disposition": "assigned_illustrative",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Nam Paw",
@@ -2596,7 +3005,9 @@
       "risk_grade": "Low",
       "composite_risk_upper": 2.4,
       "risk_grade_upper": "Low",
-      "hazard_curve_csv": "Nam_Paw.csv"
+      "hazard_curve_csv": "Nam_Paw.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Kyein Ta Li",
@@ -2608,7 +3019,9 @@
       "risk_grade": "Low",
       "composite_risk_upper": 3.9,
       "risk_grade_upper": "Moderate",
-      "hazard_curve_csv": "Kyein_Ta_Li.csv"
+      "hazard_curve_csv": "Kyein_Ta_Li.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Chipwi",
@@ -2620,7 +3033,9 @@
       "risk_grade": "Low",
       "composite_risk_upper": 2.4,
       "risk_grade_upper": "Low",
-      "hazard_curve_csv": "Chipwi.csv"
+      "hazard_curve_csv": "Chipwi.csv",
+      "fragility_disposition": "assigned_illustrative",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Shwenattaung",
@@ -2632,7 +3047,9 @@
       "risk_grade": "Low",
       "composite_risk_upper": 3.9,
       "risk_grade_upper": "Moderate",
-      "hazard_curve_csv": "Shwenattaung.csv"
+      "hazard_curve_csv": "Shwenattaung.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Upper Bu",
@@ -2644,7 +3061,9 @@
       "risk_grade": "Low",
       "composite_risk_upper": 3.8,
       "risk_grade_upper": "Moderate",
-      "hazard_curve_csv": "Upper_Bu.csv"
+      "hazard_curve_csv": "Upper_Bu.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Dapein 1",
@@ -2656,7 +3075,9 @@
       "risk_grade": "Low",
       "composite_risk_upper": 2.3,
       "risk_grade_upper": "Low",
-      "hazard_curve_csv": "Dapein_1.csv"
+      "hazard_curve_csv": "Dapein_1.csv",
+      "fragility_disposition": "assigned_illustrative",
+      "mimu_match_flag": "within_1km_unique"
     },
     {
       "name": "Wutsok",
@@ -2668,7 +3089,9 @@
       "risk_grade": "Low",
       "composite_risk_upper": 2.3,
       "risk_grade_upper": "Low",
-      "hazard_curve_csv": "Wutsok.csv"
+      "hazard_curve_csv": "Wutsok.csv",
+      "fragility_disposition": "assigned_illustrative",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Renan",
@@ -2680,7 +3103,9 @@
       "risk_grade": "Low",
       "composite_risk_upper": 2.3,
       "risk_grade_upper": "Low",
-      "hazard_curve_csv": "Renan.csv"
+      "hazard_curve_csv": "Renan.csv",
+      "fragility_disposition": "assigned_illustrative",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "U Yu Chaung",
@@ -2692,7 +3117,9 @@
       "risk_grade": "Low",
       "composite_risk_upper": 3.7,
       "risk_grade_upper": "Moderate",
-      "hazard_curve_csv": "U_Yu_Chaung.csv"
+      "hazard_curve_csv": "U_Yu_Chaung.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Khaunglanphu",
@@ -2704,7 +3131,9 @@
       "risk_grade": "Low",
       "composite_risk_upper": 2.2,
       "risk_grade_upper": "Low",
-      "hazard_curve_csv": "Khaunglanphu.csv"
+      "hazard_curve_csv": "Khaunglanphu.csv",
+      "fragility_disposition": "assigned_illustrative",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Pisa",
@@ -2716,7 +3145,9 @@
       "risk_grade": "Low",
       "composite_risk_upper": 2.2,
       "risk_grade_upper": "Low",
-      "hazard_curve_csv": "Pisa.csv"
+      "hazard_curve_csv": "Pisa.csv",
+      "fragility_disposition": "assigned_illustrative",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Nam Tabak I",
@@ -2728,7 +3159,9 @@
       "risk_grade": "Low",
       "composite_risk_upper": 1.9,
       "risk_grade_upper": "Low",
-      "hazard_curve_csv": "Nam_Tabak_I.csv"
+      "hazard_curve_csv": "Nam_Tabak_I.csv",
+      "fragility_disposition": "assigned_illustrative",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Taninthayi",
@@ -2740,7 +3173,9 @@
       "risk_grade": "Low",
       "composite_risk_upper": 1.9,
       "risk_grade_upper": "Low",
-      "hazard_curve_csv": "Taninthayi.csv"
+      "hazard_curve_csv": "Taninthayi.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Lawngdin",
@@ -2752,7 +3187,9 @@
       "risk_grade": "Low",
       "composite_risk_upper": 1.9,
       "risk_grade_upper": "Low",
-      "hazard_curve_csv": "Lawngdin.csv"
+      "hazard_curve_csv": "Lawngdin.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Dum Ban",
@@ -2764,7 +3201,9 @@
       "risk_grade": "Low",
       "composite_risk_upper": 1.9,
       "risk_grade_upper": "Low",
-      "hazard_curve_csv": "Dum_Ban.csv"
+      "hazard_curve_csv": "Dum_Ban.csv",
+      "fragility_disposition": "assigned_illustrative",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Tawog Hka",
@@ -2776,7 +3215,9 @@
       "risk_grade": "Low",
       "composite_risk_upper": 3.3,
       "risk_grade_upper": "Moderate",
-      "hazard_curve_csv": "Tawog_Hka.csv"
+      "hazard_curve_csv": "Tawog_Hka.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Lemro 2",
@@ -2788,7 +3229,9 @@
       "risk_grade": "Low",
       "composite_risk_upper": 3.2,
       "risk_grade_upper": "Moderate",
-      "hazard_curve_csv": "Lemro_2.csv"
+      "hazard_curve_csv": "Lemro_2.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Nam Li",
@@ -2800,7 +3243,9 @@
       "risk_grade": "Low",
       "composite_risk_upper": 1.7,
       "risk_grade_upper": "Low",
-      "hazard_curve_csv": "Nam_Li.csv"
+      "hazard_curve_csv": "Nam_Li.csv",
+      "fragility_disposition": "assigned_illustrative",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Nam Tabak II",
@@ -2812,7 +3257,9 @@
       "risk_grade": "Low",
       "composite_risk_upper": 2.8,
       "risk_grade_upper": "Low",
-      "hazard_curve_csv": "Nam_Tabak_II.csv"
+      "hazard_curve_csv": "Nam_Tabak_II.csv",
+      "fragility_disposition": "assigned_illustrative",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Nam Hka",
@@ -2824,7 +3271,9 @@
       "risk_grade": "Low",
       "composite_risk_upper": 3.1,
       "risk_grade_upper": "Moderate",
-      "hazard_curve_csv": "Nam_Hka_2.csv"
+      "hazard_curve_csv": "Nam_Hka_2.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Mi Chaung",
@@ -2836,7 +3285,9 @@
       "risk_grade": "Low",
       "composite_risk_upper": 3.1,
       "risk_grade_upper": "Moderate",
-      "hazard_curve_csv": "Mi_Chaung.csv"
+      "hazard_curve_csv": "Mi_Chaung.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Tongxinqiao",
@@ -2848,7 +3299,9 @@
       "risk_grade": "Low",
       "composite_risk_upper": 1.6,
       "risk_grade_upper": "Low",
-      "hazard_curve_csv": "Tongxinqiao.csv"
+      "hazard_curve_csv": "Tongxinqiao.csv",
+      "fragility_disposition": "assigned_illustrative",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Myet Taw Chaung",
@@ -2860,7 +3313,9 @@
       "risk_grade": "Low",
       "composite_risk_upper": 2.9,
       "risk_grade_upper": "Low",
-      "hazard_curve_csv": "Myet_Taw_Chaung.csv"
+      "hazard_curve_csv": "Myet_Taw_Chaung.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Mali",
@@ -2872,7 +3327,9 @@
       "risk_grade": "Low",
       "composite_risk_upper": 2.9,
       "risk_grade_upper": "Low",
-      "hazard_curve_csv": "Mali.csv"
+      "hazard_curve_csv": "Mali.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "within_1km_unique"
     },
     {
       "name": "M\u0113nt\u00f3u x\u012b",
@@ -2884,7 +3341,9 @@
       "risk_grade": "Low",
       "composite_risk_upper": 2.9,
       "risk_grade_upper": "Low",
-      "hazard_curve_csv": "M_nt_u_x.csv"
+      "hazard_curve_csv": "M_nt_u_x.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Chipwi Nge",
@@ -2896,7 +3355,9 @@
       "risk_grade": "Low",
       "composite_risk_upper": 1.4,
       "risk_grade_upper": "Low",
-      "hazard_curve_csv": "Chipwi_Nge.csv"
+      "hazard_curve_csv": "Chipwi_Nge.csv",
+      "fragility_disposition": "assigned_illustrative",
+      "mimu_match_flag": "within_1km_unique"
     },
     {
       "name": "Upper Salween",
@@ -2908,7 +3369,9 @@
       "risk_grade": "Low",
       "composite_risk_upper": 2.9,
       "risk_grade_upper": "Low",
-      "hazard_curve_csv": "Upper_Salween.csv"
+      "hazard_curve_csv": "Upper_Salween.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Ta Rung Hka",
@@ -2920,7 +3383,9 @@
       "risk_grade": "Low",
       "composite_risk_upper": 2.8,
       "risk_grade_upper": "Low",
-      "hazard_curve_csv": "Ta_Rung_Hka.csv"
+      "hazard_curve_csv": "Ta_Rung_Hka.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Saing Din",
@@ -2932,7 +3397,9 @@
       "risk_grade": "Low",
       "composite_risk_upper": 2.7,
       "risk_grade_upper": "Low",
-      "hazard_curve_csv": "Saing_Din.csv"
+      "hazard_curve_csv": "Saing_Din.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Mongwa",
@@ -2944,7 +3411,9 @@
       "risk_grade": "Low",
       "composite_risk_upper": 1.3,
       "risk_grade_upper": "Low",
-      "hazard_curve_csv": "Mongwa.csv"
+      "hazard_curve_csv": "Mongwa.csv",
+      "fragility_disposition": "assigned_illustrative",
+      "mimu_match_flag": "within_1km_unique"
     },
     {
       "name": "Hkankawn",
@@ -2956,7 +3425,9 @@
       "risk_grade": "Low",
       "composite_risk_upper": 1.2,
       "risk_grade_upper": "Low",
-      "hazard_curve_csv": "Hkankawn.csv"
+      "hazard_curve_csv": "Hkankawn.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Suo Lwe",
@@ -2968,7 +3439,9 @@
       "risk_grade": "Low",
       "composite_risk_upper": 2.3,
       "risk_grade_upper": "Low",
-      "hazard_curve_csv": "Suo_Lwe.csv"
+      "hazard_curve_csv": "Suo_Lwe.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Gaw Lan",
@@ -2980,7 +3453,9 @@
       "risk_grade": "Low",
       "composite_risk_upper": 1.2,
       "risk_grade_upper": "Low",
-      "hazard_curve_csv": "Gaw_Lan.csv"
+      "hazard_curve_csv": "Gaw_Lan.csv",
+      "fragility_disposition": "assigned_illustrative",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Keng Tong",
@@ -2992,7 +3467,9 @@
       "risk_grade": "Low",
       "composite_risk_upper": 2.6,
       "risk_grade_upper": "Low",
-      "hazard_curve_csv": "Keng_Tong.csv"
+      "hazard_curve_csv": "Keng_Tong.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Lam Pha",
@@ -3004,7 +3481,9 @@
       "risk_grade": "Low",
       "composite_risk_upper": 2.7,
       "risk_grade_upper": "Low",
-      "hazard_curve_csv": "Lam_Pha.csv"
+      "hazard_curve_csv": "Lam_Pha.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Nam Hkok",
@@ -3016,7 +3495,9 @@
       "risk_grade": "Low",
       "composite_risk_upper": 2.6,
       "risk_grade_upper": "Low",
-      "hazard_curve_csv": "Nam_Hkok.csv"
+      "hazard_curve_csv": "Nam_Hkok.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Mong Hsat",
@@ -3028,7 +3509,9 @@
       "risk_grade": "Low",
       "composite_risk_upper": 2.6,
       "risk_grade_upper": "Low",
-      "hazard_curve_csv": "Mong_Hsat.csv"
+      "hazard_curve_csv": "Mong_Hsat.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Nam Lin",
@@ -3040,7 +3523,9 @@
       "risk_grade": "Low",
       "composite_risk_upper": 1.1,
       "risk_grade_upper": "Low",
-      "hazard_curve_csv": "Nam_Lin.csv"
+      "hazard_curve_csv": "Nam_Lin.csv",
+      "fragility_disposition": "assigned_illustrative",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Yenam",
@@ -3052,7 +3537,9 @@
       "risk_grade": "Low",
       "composite_risk_upper": 2.6,
       "risk_grade_upper": "Low",
-      "hazard_curve_csv": "Yenam.csv"
+      "hazard_curve_csv": "Yenam.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Laiza",
@@ -3064,7 +3551,9 @@
       "risk_grade": "Low",
       "composite_risk_upper": 2.6,
       "risk_grade_upper": "Low",
-      "hazard_curve_csv": "Laiza.csv"
+      "hazard_curve_csv": "Laiza.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Tum Baing",
@@ -3076,7 +3565,9 @@
       "risk_grade": "Low",
       "composite_risk_upper": 2.5,
       "risk_grade_upper": "Low",
-      "hazard_curve_csv": "Tum_Baing.csv"
+      "hazard_curve_csv": "Tum_Baing.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Keng Yang",
@@ -3088,7 +3579,9 @@
       "risk_grade": "Low",
       "composite_risk_upper": 2.2,
       "risk_grade_upper": "Low",
-      "hazard_curve_csv": "Keng_Yang.csv"
+      "hazard_curve_csv": "Keng_Yang.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Pashe",
@@ -3100,7 +3593,9 @@
       "risk_grade": "Low",
       "composite_risk_upper": 2.3,
       "risk_grade_upper": "Low",
-      "hazard_curve_csv": "Pashe.csv"
+      "hazard_curve_csv": "Pashe.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "He Kou",
@@ -3112,7 +3607,9 @@
       "risk_grade": "Low",
       "composite_risk_upper": 2.1,
       "risk_grade_upper": "Low",
-      "hazard_curve_csv": "He_Kou.csv"
+      "hazard_curve_csv": "He_Kou.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Lakin",
@@ -3124,7 +3621,9 @@
       "risk_grade": "Low",
       "composite_risk_upper": 2.2,
       "risk_grade_upper": "Low",
-      "hazard_curve_csv": "Lakin.csv"
+      "hazard_curve_csv": "Lakin.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Phizaw",
@@ -3136,7 +3635,9 @@
       "risk_grade": "Low",
       "composite_risk_upper": 2.2,
       "risk_grade_upper": "Low",
-      "hazard_curve_csv": "Phizaw.csv"
+      "hazard_curve_csv": "Phizaw.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Sar Ra Wa Chaung",
@@ -3148,7 +3649,9 @@
       "risk_grade": "Low",
       "composite_risk_upper": 1.9,
       "risk_grade_upper": "Low",
-      "hazard_curve_csv": "Sar_Ra_Wa_Chaung.csv"
+      "hazard_curve_csv": "Sar_Ra_Wa_Chaung.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Thein Kun Chaung",
@@ -3160,7 +3663,9 @@
       "risk_grade": "Low",
       "composite_risk_upper": 1.8,
       "risk_grade_upper": "Low",
-      "hazard_curve_csv": "Thein_Kun_Chaung.csv"
+      "hazard_curve_csv": "Thein_Kun_Chaung.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Tha Gyet Chaung",
@@ -3172,7 +3677,9 @@
       "risk_grade": "Low",
       "composite_risk_upper": 1.8,
       "risk_grade_upper": "Low",
-      "hazard_curve_csv": "Tha_Gyet_Chaung.csv"
+      "hazard_curve_csv": "Tha_Gyet_Chaung.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     },
     {
       "name": "Glohong Kra",
@@ -3184,7 +3691,9 @@
       "risk_grade": "Low",
       "composite_risk_upper": 1.7,
       "risk_grade_upper": "Low",
-      "hazard_curve_csv": "Glohong_Kra.csv"
+      "hazard_curve_csv": "Glohong_Kra.csv",
+      "fragility_disposition": "withheld_missing_type",
+      "mimu_match_flag": "unmatched_gt_1km"
     }
   ]
 }

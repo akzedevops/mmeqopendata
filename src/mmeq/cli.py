@@ -247,8 +247,10 @@ def cmd_report(args) -> None:
         logging.info("Running aftershock forecast...")
         from mmeq.analysis.seismology import select_scenario_event
         main = select_scenario_event(df)
-        cutoff = main.time_utc + pd.Timedelta(days=30)
-        if args.min_mag > 3 or df.time_utc.max() < cutoff:
+        from datetime import timedelta
+        main_utc = pd.to_datetime(main.time_utc, utc=True)
+        cutoff = main_utc + timedelta(days=30)
+        if args.min_mag > 3 or pd.to_datetime(df.time_utc, utc=True).max() < cutoff:
             logging.warning("Day-30 M>=3 diagnostic needs the full training window and magnitude coverage")
         else:
             forecast_df, forecast_params = modified_omori_forecast(

@@ -56,7 +56,8 @@ def test_map_html_contains_no_unescaped_payload(tmp_path):
         df, output_path=out, dams_path=str(dams_path),
         show_heatmap=False, cluster_markers=False,
     )
-    html_text = open(out, encoding="utf-8").read()
+    from pathlib import Path
+    html_text = Path(out).read_text(encoding="utf-8")
     assert PAYLOAD not in html_text, "raw payload reached the published HTML"
     assert TPL_PAYLOAD not in html_text, "raw ${...} interpolation reached the published HTML"
     assert "&lt;img src=x" in html_text, "escaped payload should be present"

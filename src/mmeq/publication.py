@@ -193,7 +193,10 @@ def publish(catalog_path: Path, site: Path, paper: Path, readme: Path, report_in
     (generated / "station_table.tex").write_text(station_table, encoding="utf-8")
     critical = risk[risk["risk_grade"] == "Critical"].sort_values("composite_risk", ascending=False).head(10)
     fields = ["name", "pga_g", "dist_to_fault_km", "composite_risk"]
+    from mmeq.analysis.dam_provenance import audit_dam_provenance
+
     hazard_slug_map = {}
+    inv_dams = None
     try:
         from mmeq.analysis.dam_risk import load_dams_df
         inv_dams = load_dams_df()
@@ -211,13 +214,35 @@ def publish(catalog_path: Path, site: Path, paper: Path, readme: Path, report_in
                     hazard_slug_map[(str(drow["name"]), round(float(drow["latitude"]), 4),
                                      round(float(drow["longitude"]), 4))] = fname
     except Exception:
-        pass
+        inv_dams = None
+
+    prov_source = inv_dams if (inv_dams is not None and len(inv_dams) == len(risk)) else (
+        risk if {"latitude", "longitude"}.issubset(risk.columns) else None
+    )
+    prov_by_key = {}
+    prov_by_name = {}
+    if prov_source is not None and not prov_source.empty:
+        prov_df, _ = audit_dam_provenance(dams_df=prov_source)
+        prov_csv = report / "dam_provenance_audit.csv"
+        prov_df.to_csv(prov_csv, index=False)
+        provenance["dam_provenance_sha256"] = digest(prov_csv)
+        for _, prow in prov_df.iterrows():
+            pname = str(prow["name"])
+            info = (str(prow["fragility_disposition"]), str(prow["mimu_match_flag"]))
+            prov_by_key[(pname, round(float(prow["latitude"]), 4), round(float(prow["longitude"]), 4))] = info
+            prov_by_name.setdefault(pname, info)
+
     dam_screening = []
     for _, r in risk.sort_values("composite_risk", ascending=False).iterrows():
         name = str(r["name"])
         fname = None
+        prov_info = None
         if "latitude" in r and "longitude" in r and pd.notna(r["latitude"]) and pd.notna(r["longitude"]):
-            fname = hazard_slug_map.get((name, round(float(r["latitude"]), 4), round(float(r["longitude"]), 4)))
+            key = (name, round(float(r["latitude"]), 4), round(float(r["longitude"]), 4))
+            fname = hazard_slug_map.get(key)
+            prov_info = prov_by_key.get(key)
+        if prov_info is None:
+            prov_info = prov_by_name.get(name)
         if fname is None:
             cand = (re.sub(r"[^A-Za-z0-9_-]+", "_", name).strip("_") or "dam") + ".csv"
             if (report / "hazard_curves" / cand).is_file():
@@ -235,6 +260,8 @@ def publish(catalog_path: Path, site: Path, paper: Path, readme: Path, report_in
             "composite_risk_upper": hi_score,
             "risk_grade_upper": str(r["risk_grade_upper"]),
             "hazard_curve_csv": fname,
+            "fragility_disposition": prov_info[0] if prov_info else None,
+            "mimu_match_flag": prov_info[1] if prov_info else None,
         })
     metadata = {"catalog_sha256": digest(catalog_path), "provenance": provenance, "values": values,
                 "critical_dams": critical[fields].to_dict(orient="records"),

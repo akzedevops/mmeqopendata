@@ -60,3 +60,4 @@ new spec from `TEMPLATE.md`, then drive steps 2–5 until every acceptance crite
 | [017](017-hazard-integrity.md) | Check hazard calculations and source assumptions | Done |
 | [018](018-publication-integrity.md) | Synchronize the scientific correction | Done |
 | [019](019-platform-and-model-upgrades.md) | Platform, catalog completeness, depth-stratified PSHA, and 3D Okada Coulomb upgrades | Done |
+| [020](020-hybrid-psha-provenance-and-ui-ci.md) | Hybrid fault-source PSHA, cited dam provenance audit, paired magnitude / Weichert diagnostics, and Playwright CI gate | Done |

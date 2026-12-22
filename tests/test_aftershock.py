@@ -7,8 +7,10 @@ from mmeq.analysis.aftershock import omori_params
 
 def _sequence(dt_hours):
     """Catalog: a M7.0 mainshock at t0 plus aftershocks at the given offsets."""
+    from datetime import timedelta
+
     t0 = pd.Timestamp("2025-03-28 06:00:00")
-    times = [t0] + [t0 + pd.Timedelta(hours=float(h)) for h in dt_hours]
+    times = [t0] + [t0 + timedelta(hours=float(h)) for h in dt_hours]
     mags = [7.0] + [4.0] * len(dt_hours)
     return pd.DataFrame({"time_utc": times, "mag": mags}), t0
 

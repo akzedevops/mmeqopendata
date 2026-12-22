@@ -9,8 +9,10 @@ part of the daily pipeline unless noted.
 | [`backfill_usgs.py`](backfill_usgs.py) | Fill catalog gaps from USGS FDSN with spatio-temporal cross-network dedup | Repairing a coverage hole / completeness gap |
 | [`backfill.py`](backfill.py) | Re-fetch & merge specific months from the mmeq API into the monthly files | After a bad/partial daily run |
 | [`build_figure_data.py`](build_figure_data.py) | Precompute the report CSVs (dam risk, Vs30, sensitivity) that the figures read | In CI before `generate_figures.py`; locally to refresh figures |
+| [`build_dam_provenance.py`](build_dam_provenance.py) | Snapshot MIMU 2025 hydropower layer and emit non-destructive `dam_provenance_audit.csv` | Refreshing dam provenance audit (`--offline` reuses snapshot) |
+| [`build_paired_magnitudes.py`](build_paired_magnitudes.py) | Build deterministic USGS-paired cross-network magnitudes CSV (`data/usgs_paired_magnitudes.csv`) | Refreshing paired magnitude diagnostics (`--offline` validates CSV) |
 | [`check_automation.py`](check_automation.py) | Check scheduled workflow heartbeats and deployed catalog SHA-256 | Daily independent monitor; needs `GH_TOKEN` for GitHub API access |
-| [`check_map_filters.cjs`](check_map_filters.cjs) | Offline Chromium checks of year filters, reset, playback, and mobile controls | After changing either map; requires Node.js, Playwright, and installed Chromium |
+| [`check_map_filters.cjs`](check_map_filters.cjs) | Offline Chromium checks of year filters, playback, mobile controls, lazy OSM hydration, and Dam Screening Explorer | Run in CI `browser-ui` job and after changing maps or `docs/index.html` |
 | [`build_as08_reference.py`](build_as08_reference.py) | Generate 80 independent AS08 reference cases | Optional separate OpenQuake 3.26.2 environment; not a runtime dependency |
 | [`diff_exports.py`](diff_exports.py) | Id-keyed, float-tolerant diff of two export trees (Python vs Go) | Verifying Go/Python export parity |
 | [`fetch_vendor.py`](fetch_vendor.py) | Download & hash-pin the self-hosted JS/CSS for the maps/dashboard | When bumping folium/plotly; `--verify` in CI |

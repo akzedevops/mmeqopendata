@@ -25,10 +25,12 @@ src/mmeq/                 # ← canonical v2 package (edit code here)
 ├── publication.py        # sync publication manifests/tables + local link checks
 ├── export/               # fetcher.py (API + date ranges), writer.py (CSV/JSON, validate,
 │                         #   dedup), pipeline.py (run_export orchestration)
-├── analysis/             # seismology, dam_risk (AS08/AB03 GMPE, Vs30, PSHA), clustering,
-│                         #   aftershock, coulomb, okada, fragility, finite_fault, gem_faults,
-│                         #   integrity, osm_exposure, population, shakemap_validation,
-│                         #   temporal, geocoder
+├── analysis/             # seismology (incl. Weichert 1980 & paired Mw diagnostics),
+│                         #   dam_risk (AS08/AB03 GMPE, opt-in Sagaing fault PSHA, Vs30),
+│                         #   dam_provenance (MIMU 2025 spatial & citation audit),
+│                         #   clustering, aftershock, coulomb, okada, fragility,
+│                         #   finite_fault, gem_faults, integrity, osm_exposure,
+│                         #   population, shakemap_validation, temporal, geocoder
 └── visualization/        # map (Folium compact canvas + lazy OSM overlay), map_controls,
                           #   dashboard (Plotly), cross_section (3D), animated_map,
                           #   report (PDF), assets.py + vendor/ (self-hosted JS/CSS —
@@ -39,18 +41,22 @@ go/                       # Go export pipeline ONLY (specs/002+004+014), live in
                           #   golden-file tested for byte-parity with Python — run
                           #   `cd go && go vet ./... && go test -race ./...` when touching it
 tests/                    # pytest suite covering validation, dateranges, writer/fetcher,
-                          #   seismology, geocoder, population, temporal, report, gem_faults,
-                          #   dam-risk scoring, ab03/PSHA, okada/coulomb, map XSS +
+                          #   seismology, weichert/paired magnitudes, geocoder, population,
+                          #   temporal, report, gem_faults, dam-risk scoring, ab03/PSHA,
+                          #   hybrid fault PSHA, dam provenance, okada/coulomb, map XSS +
                           #   perf/layers, vendored assets, publication, and integrity
 tools/                    # see tools/README.md — diff_exports.py (Python-vs-Go tree diff),
                           #   backfill.py, backfill_usgs.py (USGS gap/completeness fill),
-                          #   build_figure_data.py, fetch_vendor.py (+ vendor_lock.json)
+                          #   build_dam_provenance.py, build_paired_magnitudes.py,
+                          #   build_figure_data.py, check_map_filters.cjs (Playwright),
+                          #   fetch_vendor.py (+ vendor_lock.json)
 data/                     # input datasets: admin boundaries, shakemap, osm, gem_faults,
-                          #   finite_fault (complete_inversion.fsp)
+                          #   finite_fault (complete_inversion.fsp), dams (MIMU 2025 + audit),
+                          #   usgs_paired_magnitudes.csv
 quake_exports/            # generated earthquake CSV/JSON (csv|json × monthly|yearly|combined)
 docs/                     # GitHub Pages site, scientific-integrity.md, generated report/
 paper/                    # LaTeX write-up (main.tex) + generated/ + figures/ (14 figs, PDF+PNG)
-.github/workflows/        # daily_data_fetch.yml, report_and_pages.yml, tests.yml,
+.github/workflows/        # daily_data_fetch.yml, report_and_pages.yml, tests.yml (+ browser-ui),
                           #   shadow_go_export.yml (nightly Python-vs-Go parity diff)
 ```
 
@@ -100,8 +106,9 @@ the Python `mmeq export` remains for local use and fetches the same paginated
 
 **CI gates on tests:** `report_and_pages.yml`'s deploy `needs:` a `test` job (ruff,
 pytest, vendor verification), and `tests.yml` runs on every PR/push (adding
-`mmeq publish --check-links`) — keep both green or the dashboard won't deploy.
-**Spec status:** `001`–`004`, `006`–`018` Done; `019` In progress (until merge); `005`
+`mmeq publish --check-links` and headless Playwright `browser-ui` checks on maps and
+the Dam Screening Explorer) — keep both green or the dashboard won't deploy.
+**Spec status:** `001`–`004`, `006`–`019` Done; `020` In progress (until merge); `005`
 (artifact column-trim) **Rejected** (keep all 32 columns). The December 2026 scientific
 integrity audit is documented in [`docs/scientific-integrity.md`](docs/scientific-integrity.md)
 (`specs/013`–`018`). See `specs/README.md`.

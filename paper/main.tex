@@ -113,6 +113,8 @@ Fitting the full catalog with automatic completeness gives $b = \RawB$ at $M_c =
 For comparison across snapshots, I also fit a fixed threshold of $M_c=4.0$.
 This gives $b = \FixedB$ with \FixedCount{} events. The threshold is a sensitivity choice. The stability plot alone cannot establish detection completeness.
 
+To account for unequal historical observation periods without discarding pre-2020 events, a Weichert (1980) maximum-likelihood diagnostic with illustrative windows ($M \ge 3.0$ from 2020, $M \ge 4.0$ from 1970, $M \ge 5.0$ from 1965, $M \ge 6.0$ from 1950; $N = 3{,}120$ declustered events) yields $b = 0.724 \pm 0.010$ ($\lambda_{M\ge 4.5} = 15.35\,\mathrm{yr}^{-1}$, $\lambda_{M\ge 5.0} = 6.67\,\mathrm{yr}^{-1}$), compared with declustered Aki MLE $b = 0.694$ at $M_c = 4.0$ and $1.045$ at $M_c = 4.5$. Separately, 438 non-\texttt{us} catalog events spatio-temporally paired ($\le 35$\,s, $\le 250$\,km) against USGS FDSN (\texttt{data/usgs\_paired\_magnitudes.csv}) show regional $m_b$ agrees closely with USGS $m_b$ (mean offsets $0.00$ to $+0.06$), and 16 \texttt{iscgem} $M_w$ pairs match USGS $M_w$ exactly (0.00 offset and RMSE), whereas local magnitudes sit substantially lower: \texttt{in:ml} minus USGS $m_b$ averages $-0.31$ on the chronological training split ($n=103$, holdout RMSE $0.333$ raw vs.\ $0.365$ constant-offset and $0.158$ OLS on $n=34$ withheld pairs) and \texttt{th:ml} averages $-0.21$ ($n=23$, holdout RMSE $0.802$ raw vs.\ $0.676$ constant-offset and $0.253$ OLS on $n=8$). Because direct $M_w$-family pairs for regional $m_l$ feeds are sparse (0 \texttt{th}, 3 \texttt{in}, 3 \texttt{ems}), raw catalog magnitudes are retained unmodified.
+
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=\textwidth]{figures/fig2_fmd.png}
@@ -244,10 +246,12 @@ The 475-year PGA (approximately 10\% chance of exceedance in 50 years under a st
 Of \SourceCount{} declustered events at or above $M_c$, \DeepSources{} are at least 70\,km deep. Because Atkinson \& Boore (2003) global in-slab models higher high-frequency stress drops and classifies $V_{S30} \le 760$\,m/s as NEHRP Class~C, stratifying deep events raises catalog-only 475-year PGA relative to the legacy single-crustal-GMPE baseline (recorded alongside site comparisons in \texttt{scientific\_checks.json}).
 These remain \emph{catalog-only estimates}: there is no active-fault slip-rate recurrence term, and a single regional completeness model is applied despite network and temporal heterogeneity. AS08 is also extrapolated for distant source cells. Comparisons with Yang et al.\ (2023) and GEM are contextual only: their source models, locations, site conditions, and assumptions differ. Agreement or divergence in regional ranges does not independently validate this model.
 
+As an opt-in active-fault sensitivity (\texttt{include\_fault\_sources=True} in \texttt{scientific\_checks.json}), the 950.1\,km vertical strike-slip Sagaing Fault trace from GEM (\texttt{GAF\_127}; Vigny et al.\ 2003; Wang et al.\ 2014) is assigned a slip rate of 18\,mm/yr (bounds 16--20\,mm/yr), 15\,km seismogenic width, $b = 0.9$, and shear modulus $\mu = 30$\,GPa ($\dot{M}_0 = 7.70 \times 10^{18}$\,N$\cdot$m/yr). To avoid double counting, 26 shallow ($z < 50$\,km or unknown) declustered $M \ge 4.7$ events (carved at $\min(M_c, 5.0)$) within 15\,km of the trace are carved from the smoothed background while retaining all deeper intraslab events. Floating Wells \& Coppersmith (1994) strike-slip ruptures raise the 254-site 475-year PGA range to 0.003--1.114$g$ (mean 0.242$g$; 221 above 0.1$g$, 145 above 0.2$g$, 8 above 0.5$g$, 1 above 1.0$g$). Near-fault sites reach 0.918$g$ at Paung Laung (lower) (3.2\,km) and 1.114$g$ at Thettaw (1.4\,km; 1.066--1.152$g$ for 16--20\,mm/yr), while Meikhtila increases from 0.194$g$ to 0.312$g$ and far-field Ta Nai Hka (187.8\,km) stays essentially unchanged (0.250$g$ to 0.251$g$). Dipping thrusts and offshore features are excluded because only the vertical strike-slip AS08 kernel is validated here; only 13 of 395 GEM features carry populated \texttt{net\_slip\_rate} attributes.
+
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.85\textwidth]{figures/fig10_hazard_curves.png}
-    \caption{Depth-stratified hazard curves (AS08 crustal, AB03 global in-slab) at representative dams. Dashed lines mark 475-year and 2,475-year return periods.}
+    \includegraphics[width=\textwidth]{figures/fig10_hazard_curves.png}
+    \caption{(a) Baseline depth-stratified catalog-only hazard curves (AS08 crustal, AB03 global in-slab) at representative dams. (b) Opt-in hybrid Sagaing Fault (18\,mm/yr \texttt{GAF\_127} plus 15\,km carved background, dashed) versus catalog-only (solid). Dashed horizontal lines mark 475-year and 2,475-year return periods.}
     \label{fig:hazard}
 \end{figure}
 
@@ -278,7 +282,7 @@ At $\pm$0.01\,MPa, \CoulombTriggered{} dam locations are labeled positive (``Tri
 
 \subsection{Dam Fragility Curves}
 
-The source supplies \TypedCount{} nonempty type descriptions. After excluding ambiguous labels and two records with conflicting sources, \ClassifiedCount{} entries receive an illustrative curve. Unclassified rows retain shaking estimates and have null damage and loss fields. Construction labels may refer to designs. The assumed curves have no Myanmar calibration and cannot establish dam failure or loss probabilities. The correction record documents exclusions and references.
+The source supplies \TypedCount{} nonempty type descriptions. After excluding ambiguous labels and two records with conflicting sources, \ClassifiedCount{} entries receive an illustrative curve. Unclassified rows retain shaking estimates and have null damage and loss fields. Construction labels may refer to designs. The assumed curves have no Myanmar calibration and cannot establish dam failure or loss probabilities. The correction record documents exclusions and references. A non-destructive provenance audit (\texttt{dam\_provenance\_audit.csv}) preserves the 2018 inventory unaltered while classifying every entry (47 assigned illustrative, 2 withheld for source conflicts with JICA/MOEP/NLM citations, 6 ambiguous, 199 blank) and checking proximity to the 34-feature 2025 MIMU/CDE hydropower layer (32 features lie within 1\,km of at least one inventory point; 27 inventory entries have unique matches, 10 are ambiguous, and 217 exceed 1\,km).
 
 \begin{figure}[htbp]
     \centering
@@ -427,9 +431,12 @@ Live dashboard: \url{https://akzedevops.github.io/mmeqopendata/}
     \item Yang, H.-B., Chang, Y.-K., Liu, W., Sung, G.-Y., Gao, J.-C., Thant, M., Maung Maung, P.\ \& Chan, C.-H.\ (2023). Probabilistic seismic hazard assessments for Myanmar and its metropolitan areas. \textit{Geoscience Letters}, 10:48.
     \item Utsu, T.\ (1961). A statistical study on the occurrence of aftershocks. \textit{Geophys.\ Mag.}, 30:521--605.
     \item USGS (2025). M 7.7 Mandalay, Burma. Event us7000pn9s.
+    \item Vigny, C.\ et al.\ (2003). Present-day crustal deformation around Sagaing fault, Myanmar. \textit{JGR}, 108(B11):2533.
     \item Wald, D.J.\ \& Allen, T.I.\ (2007). Topographic slope as a proxy for Vs30. \textit{BSSA}, 97(5):1379--1395.
     \item Wald, D.J.\ et al.\ (1999). Relationships between peak ground acceleration/velocity and Modified Mercalli Intensity in California. \textit{Earthquake Spectra}, 15(3):557--564.
     \item Wang, Y.\ et al.\ (2014). Active tectonics and earthquake potential of Myanmar. \textit{JGR}, 119(4):3767--3822.
+    \item Weichert, D.H.\ (1980). Estimation of the earthquake recurrence parameters for unequal observation periods for different magnitudes. \textit{BSSA}, 70(4):1337--1346.
+    \item Wells, D.L.\ \& Coppersmith, K.J.\ (1994). New empirical relationships among magnitude, rupture length, rupture width, rupture area, and surface displacement. \textit{BSSA}, 84(4):974--1002.
 
 \end{enumerate}
 
