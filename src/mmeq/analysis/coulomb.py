@@ -1,14 +1,15 @@
 """
 Coulomb stress transfer modeling for the 2025 Mw 7.7 Sagaing Fault rupture.
 
-Computes static Coulomb failure stress change (ΔCFS) using the point-source
-double-couple summation over fault patches, following Aki & Richards (2002).
-
-Each fault segment is divided into rectangular patches. For each patch, the
-static stress at the observation point is computed using the far-field
-double-couple radiation pattern, then summed to get the total Coulomb stress.
+Computes static Coulomb failure stress change (ΔCFS) using either the Okada
+(1992) rectangular finite-fault half-space dislocation solver (``okada_fsp``,
+default when using the USGS finite-fault inversion) or the legacy point-source
+double-couple summation over fault patches (``point_source``), following
+Aki & Richards (2002).
 
 References:
+    Okada, Y. (1992). Internal deformation due to shear and tensile faults in a
+    half-space. Bull. Seism. Soc. Am., 82(2), 1018-1040.
     Aki, K., & Richards, P. G. (2002). Quantitative Seismology (2nd ed.).
     King, G. C. P., Stein, R. S., & Lin, J. (1994). Static stress changes
     and the triggering of earthquakes. Bull. Seism. Soc. Am., 84(3), 935-953.
@@ -18,16 +19,19 @@ References:
 
 import logging
 import math
-from typing import Dict, List, Optional, Tuple
+from typing import Optional, Tuple
 
 import numpy as np
 
 from mmeq.analysis.dam_risk import load_dams_df
+from mmeq.analysis.finite_fault import load_fsp_subfaults
+from mmeq.analysis.okada import compute_okada_coulomb_dcfs
 
 logger = logging.getLogger(__name__)
 
 MU_EL = 30e9
 FRICTION_COEFF = 0.4
+RECEIVER_DEPTH_KM = 7.5
 # Triggered/shadow classification threshold: |dCFS| >= 0.01 MPa (0.1 bar), the
 # standard static-triggering threshold (King et al. 1994; Stein 1999). The
 # previous +/-0.001 MPa sat inside tidal-stress noise (spec 006).
@@ -199,23 +203,29 @@ def _patch_coulomb_stress(
     return dcfs
 
 
-def compute_coulomb_at_points(
-    obs_lats, obs_lons, segments=None, receiver_strike=None
-):
-    """
-    Compute Coulomb stress change at observation points from the rupture.
+def _resolve_method(segments, method: Optional[str]) -> str:
+    """Resolve effective Coulomb method ('okada_fsp' or 'point_source')."""
+    if method is None:
+        return "point_source" if segments is not None else "okada_fsp"
+    if method not in ("okada_fsp", "point_source"):
+        raise ValueError(
+            f"Unknown Coulomb method {method!r}; expected 'okada_fsp' or 'point_source'."
+        )
+    return method
 
-    Divides each fault segment into patches and sums the point-source
-    double-couple stress contributions from each patch.
 
-    Returns array of ΔCFS values in MPa.
-    """
+def _compute_coulomb_point_source(
+    obs_lats: np.ndarray,
+    obs_lons: np.ndarray,
+    segments=None,
+) -> np.ndarray:
+    """Legacy point-source double-couple summation over fault segments (MPa)."""
     if segments is None:
         segments = build_rupture_segments()
 
-    obs_lats = np.asarray(obs_lats, dtype=float)
-    obs_lons = np.asarray(obs_lons, dtype=float)
     n = len(obs_lats)
+    if n == 0:
+        return np.zeros(0, dtype=float)
 
     origin_lat = np.mean([s["center_lat"] for s in segments])
     origin_lon = np.mean([s["center_lon"] for s in segments])
@@ -266,18 +276,126 @@ def compute_coulomb_at_points(
                         patch_moment, d_along,
                     )
 
-    dcfs_mpa = dcfs / 1e6
+    return dcfs / 1e6
 
-    logger.info(
-        f"Coulomb stress: min={dcfs_mpa.min():.4f}, max={dcfs_mpa.max():.4f}, "
-        f"mean={dcfs_mpa.mean():.4f} MPa"
+
+def _compute_coulomb_at_points_with_method(
+    obs_lats,
+    obs_lons,
+    segments=None,
+    receiver_strike=None,
+    method: Optional[str] = None,
+    receiver_depth_km: float = RECEIVER_DEPTH_KM,
+) -> Tuple[np.ndarray, str]:
+    """Compute dCFS (MPa) and return ``(dcfs_mpa, effective_method)``."""
+    obs_lats = np.asarray(obs_lats, dtype=float)
+    obs_lons = np.asarray(obs_lons, dtype=float)
+    eff_method = _resolve_method(segments, method)
+
+    if eff_method == "okada_fsp":
+        try:
+            subfaults = load_fsp_subfaults()
+        except FileNotFoundError:
+            logger.warning(
+                "USGS FSP finite-fault file not found; falling back to point_source Coulomb model."
+            )
+            eff_method = "point_source"
+        else:
+            if not subfaults:
+                logger.warning(
+                    "USGS FSP finite-fault file contains no subfaults; falling back to point_source."
+                )
+                eff_method = "point_source"
+            else:
+                origin_lat = float(np.mean([sf["center_lat"] for sf in subfaults]))
+                origin_lon = float(np.mean([sf["center_lon"] for sf in subfaults]))
+                cos_lat = math.cos(math.radians(origin_lat)) * 111000.0
+
+                patches = [
+                    {
+                        "x_e_m": (sf["center_lon"] - origin_lon) * cos_lat,
+                        "y_n_m": (sf["center_lat"] - origin_lat) * 111000.0,
+                        "center_depth_m": sf["center_depth_km"] * 1000.0,
+                        "length_m": sf["length_km"] * 1000.0,
+                        "width_m": sf["width_km"] * 1000.0,
+                        "strike_deg": sf["strike_deg"],
+                        "dip_deg": sf["dip_deg"],
+                        "rake_deg": sf["rake_deg"],
+                        "slip_m": sf["slip_m"],
+                    }
+                    for sf in subfaults
+                ]
+                obs_e_m = (obs_lons - origin_lon) * cos_lat
+                obs_n_m = (obs_lats - origin_lat) * 111000.0
+                receiver_strike_deg = 355.0 if receiver_strike is None else float(receiver_strike)
+
+                dcfs_mpa = compute_okada_coulomb_dcfs(
+                    obs_e_m,
+                    obs_n_m,
+                    float(receiver_depth_km) * 1000.0,
+                    patches,
+                    receiver_strike_deg=receiver_strike_deg,
+                    receiver_dip_deg=82.0,
+                    receiver_rake_deg=180.0,
+                    mu_pa=MU_EL,
+                    lam_pa=MU_EL,
+                    friction=FRICTION_COEFF,
+                )
+                if dcfs_mpa.size:
+                    logger.info(
+                        f"Coulomb stress ({eff_method}, z={receiver_depth_km:.1f}km): "
+                        f"min={dcfs_mpa.min():.4f}, max={dcfs_mpa.max():.4f}, "
+                        f"mean={dcfs_mpa.mean():.4f} MPa"
+                    )
+                return dcfs_mpa, eff_method
+
+    dcfs_mpa = _compute_coulomb_point_source(obs_lats, obs_lons, segments=segments)
+    if dcfs_mpa.size:
+        logger.info(
+            f"Coulomb stress ({eff_method}): min={dcfs_mpa.min():.4f}, max={dcfs_mpa.max():.4f}, "
+            f"mean={dcfs_mpa.mean():.4f} MPa"
+        )
+    return dcfs_mpa, eff_method
+
+
+def compute_coulomb_at_points(
+    obs_lats,
+    obs_lons,
+    segments=None,
+    receiver_strike=None,
+    method: Optional[str] = None,
+    receiver_depth_km: float = RECEIVER_DEPTH_KM,
+):
+    """
+    Compute Coulomb stress change at observation points from the rupture.
+
+    Uses the Okada (1992) rectangular finite-fault ``dc3d`` solver with the
+    USGS ``complete_inversion.fsp`` subfaults by default (``method="okada_fsp"``),
+    or the legacy point-source double-couple summation when
+    ``method="point_source"`` or explicit ``segments`` are provided.
+
+    Returns array of ΔCFS values in MPa.
+    """
+    dcfs_mpa, _ = _compute_coulomb_at_points_with_method(
+        obs_lats,
+        obs_lons,
+        segments=segments,
+        receiver_strike=receiver_strike,
+        method=method,
+        receiver_depth_km=receiver_depth_km,
     )
     return dcfs_mpa
 
 
 def compute_coulomb_grid(
-    lat_min=16.0, lat_max=27.0, lon_min=93.5, lon_max=100.0,
-    resolution=0.5, segments=None,
+    lat_min=16.0,
+    lat_max=27.0,
+    lon_min=93.5,
+    lon_max=100.0,
+    resolution=0.5,
+    segments=None,
+    method: Optional[str] = None,
+    receiver_depth_km: float = RECEIVER_DEPTH_KM,
 ):
     """
     Compute Coulomb stress change on a regular grid for visualization.
@@ -291,17 +409,28 @@ def compute_coulomb_grid(
     flat_lats = grid_lats.flatten()
     flat_lons = grid_lons.flatten()
 
-    dcfs = compute_coulomb_at_points(flat_lats, flat_lons, segments=segments)
+    dcfs = compute_coulomb_at_points(
+        flat_lats,
+        flat_lons,
+        segments=segments,
+        method=method,
+        receiver_depth_km=receiver_depth_km,
+    )
 
     dcfs_grid = dcfs.reshape(grid_lats.shape)
     return grid_lats, grid_lons, dcfs_grid
 
 
-def compute_coulomb_at_dams(segments=None):
+def compute_coulomb_at_dams(
+    segments=None,
+    method: Optional[str] = None,
+    receiver_depth_km: float = RECEIVER_DEPTH_KM,
+):
     """
     Compute Coulomb stress change at all dam locations.
 
-    Returns list of dicts with dam name, lat, lon, dcfs_mpa.
+    Returns list of dicts with dam name, lat, lon, dcfs_mpa, stress_regime,
+    model, and receiver_depth_km.
     """
     dams_df = load_dams_df()
     if dams_df is None:
@@ -324,7 +453,13 @@ def compute_coulomb_at_dams(segments=None):
     obs_lats = np.array([d["lat"] for d in dams])
     obs_lons = np.array([d["lon"] for d in dams])
 
-    dcfs = compute_coulomb_at_points(obs_lats, obs_lons, segments=segments)
+    dcfs, eff_method = _compute_coulomb_at_points_with_method(
+        obs_lats,
+        obs_lons,
+        segments=segments,
+        method=method,
+        receiver_depth_km=receiver_depth_km,
+    )
 
     results = []
     for i, dam in enumerate(dams):
@@ -343,13 +478,15 @@ def compute_coulomb_at_dams(segments=None):
             "type": dam["type"],
             "dcfs_mpa": round(dcfs_val, 6),
             "stress_regime": regime,
+            "model": eff_method,
+            "receiver_depth_km": float(receiver_depth_km),
         })
 
     n_triggered = sum(1 for r in results if r["stress_regime"] == "Triggered")
     n_shadow = sum(1 for r in results if r["stress_regime"] == "Shadow")
     n_neutral = sum(1 for r in results if r["stress_regime"] == "Neutral")
     logger.info(
-        f"Dam stress: {n_triggered} triggered, {n_shadow} shadow, {n_neutral} neutral"
+        f"Dam stress ({eff_method}): {n_triggered} triggered, {n_shadow} shadow, {n_neutral} neutral"
     )
 
     return results

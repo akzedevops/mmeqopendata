@@ -59,3 +59,4 @@ new spec from `TEMPLATE.md`, then drive steps 2–5 until every acceptance crite
 | [016](016-sequence-integrity.md) | Audit magnitude completeness and aftershock forecasts | Done |
 | [017](017-hazard-integrity.md) | Check hazard calculations and source assumptions | Done |
 | [018](018-publication-integrity.md) | Synchronize the scientific correction | Done |
+| [019](019-platform-and-model-upgrades.md) | Platform, catalog completeness, depth-stratified PSHA, and 3D Okada Coulomb upgrades | Done |

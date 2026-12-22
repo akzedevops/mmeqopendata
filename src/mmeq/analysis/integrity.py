@@ -199,18 +199,40 @@ def write_diagnostics(catalog, risk, output):
     for name in ("Meikhtila", "Kun Chaung", "Ta Nai Hka"):
         site = risk.loc[risk.name == name].iloc[0]
         row = {"name": name}
-        for key, sources, vs, sigma in (
-            ("baseline", dec, site.vs30, config.GMPE_SIGMA_LN),
-            ("omit_depth_ge_70km", shallow, site.vs30, config.GMPE_SIGMA_LN),
-            ("rock_760", dec, 760, config.GMPE_SIGMA_LN),
-            ("sigma_minus_20pct", dec, site.vs30, config.GMPE_SIGMA_LN * 0.8),
-            ("sigma_plus_20pct", dec, site.vs30, config.GMPE_SIGMA_LN * 1.2),
+        for key, sources, vs, sigma, stratified in (
+            ("baseline", dec, site.vs30, config.GMPE_SIGMA_LN, True),
+            ("legacy_single_crustal_gmpe", dec, site.vs30, config.GMPE_SIGMA_LN, False),
+            ("omit_depth_ge_70km", shallow, site.vs30, config.GMPE_SIGMA_LN, True),
+            ("rock_760", dec, 760, config.GMPE_SIGMA_LN, True),
+            ("sigma_minus_20pct", dec, site.vs30, config.GMPE_SIGMA_LN * 0.8, True),
+            ("sigma_plus_20pct", dec, site.vs30, config.GMPE_SIGMA_LN * 1.2, True),
         ):
             curve = compute_hazard_curve(
-                site.latitude, site.longitude, vs, sources, b, mc, years, sigma_ln=sigma
+                site.latitude,
+                site.longitude,
+                vs,
+                sources,
+                b,
+                mc,
+                years,
+                sigma_ln=sigma,
+                depth_stratified=stratified,
             )
             row[key] = pga_at_475(curve)
         comparisons.append(row)
+    from mmeq.analysis.coulomb import compute_coulomb_at_dams
+    from mmeq.analysis.seismology import find_cross_network_duplicates
+
+    dup_pairs = find_cross_network_duplicates(catalog)
+    coulomb_models = {}
+    for model_name in ("okada_fsp", "point_source"):
+        model_rows = compute_coulomb_at_dams(method=model_name)
+        counts = Counter(r["stress_regime"] for r in model_rows)
+        coulomb_models[model_name] = {
+            "triggered": int(counts.get("Triggered", 0)),
+            "shadow": int(counts.get("Shadow", 0)),
+            "neutral": int(counts.get("Neutral", 0)),
+        }
     fixed = decluster_catalog(catalog, window_days=30, distance_km=100)
     checks = {
         "method": "Retrospective day-30 fit, nested evaluation windows, final rupture and revised data",
@@ -225,8 +247,15 @@ def write_diagnostics(catalog, risk, output):
             for name, frame in [("raw", catalog), ("GK_forward", dec), ("fixed_100km_30d", fixed)]
         },
         "sources_above_mc": int((dec.mag >= mc).sum()),
+        "sources_depth_ge_50km": int(((dec.mag >= mc) & (dec.depth >= config.INTRASLAB_DEPTH_KM)).sum()),
         "sources_depth_ge_70km": int(((dec.mag >= mc) & (dec.depth >= 70)).sum()),
         "sensitivity_pga_475_g": comparisons,
+        "cross_network_duplicates": {
+            "count": len(dup_pairs),
+            "cross_network_count": sum(1 for p in dup_pairs if p["cross_network"]),
+            "pairs": dup_pairs,
+        },
+        "coulomb_models": coulomb_models,
     }
     Path(output).write_text(json.dumps(checks, indent=2, allow_nan=False) + "\n", encoding="utf8")
     return checks

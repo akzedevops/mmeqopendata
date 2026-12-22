@@ -30,7 +30,9 @@
       "township": "Mongton",
       "nearest_city": "Hway Ngar Kyar",
       "place_type": "village",
-      "distance_km": 4.5
+      "distance_km": 4.5,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 17.984,
@@ -62,7 +64,9 @@
       "township": "Hpapun",
       "nearest_city": "Dayt Law Pu",
       "place_type": "village",
-      "distance_km": 6.6
+      "distance_km": 6.6,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 20.33,
@@ -94,7 +98,9 @@
       "township": "Ann",
       "nearest_city": "Lone Ton",
       "place_type": "village",
-      "distance_km": 18.9
+      "distance_km": 18.9,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 23.912,
@@ -126,7 +132,9 @@
       "township": "Mawlaik",
       "nearest_city": "Shwe Lin Ta",
       "place_type": "village",
-      "distance_km": 6.6
+      "distance_km": 6.6,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 21.108,
@@ -158,7 +166,9 @@
       "township": "Kunhing",
       "nearest_city": NaN,
       "place_type": "village",
-      "distance_km": 5.9
+      "distance_km": 5.9,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 23.67,
@@ -190,7 +200,9 @@
       "township": "Mawlaik",
       "nearest_city": "Kyoke Thar",
       "place_type": "village",
-      "distance_km": 6.2
+      "distance_km": 6.2,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 22.064,
@@ -222,7 +234,9 @@
       "township": "Matman",
       "nearest_city": "Kawng Lin",
       "place_type": "village",
-      "distance_km": 5.5
+      "distance_km": 5.5,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 20.878,
@@ -254,7 +268,9 @@
       "township": "Tachileik",
       "nearest_city": "Nar Hkar",
       "place_type": "village",
-      "distance_km": 7.9
+      "distance_km": 7.9,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 25.4,
@@ -286,7 +302,9 @@
       "township": "Homalin",
       "nearest_city": "Joedadaa",
       "place_type": "village",
-      "distance_km": 5.5
+      "distance_km": 5.5,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 20.774,
@@ -318,7 +336,9 @@
       "township": "Mongping",
       "nearest_city": "Nawng Hkun",
       "place_type": "village",
-      "distance_km": 8.4
+      "distance_km": 8.4,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 20.508,
@@ -350,7 +370,9 @@
       "township": "Mongton",
       "nearest_city": "Mae Kya Le",
       "place_type": "village",
-      "distance_km": 2.0
+      "distance_km": 2.0,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 21.996,
@@ -382,7 +404,9 @@
       "township": "Pyinoolwin",
       "nearest_city": "လယ်တော",
       "place_type": "village",
-      "distance_km": 3.3
+      "distance_km": 3.3,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 21.221,
@@ -414,7 +438,9 @@
       "township": "Monghpyak",
       "nearest_city": "Nawng Kyant",
       "place_type": "village",
-      "distance_km": 2.8
+      "distance_km": 2.8,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 20.201,
@@ -446,7 +472,9 @@
       "township": "Tatkon",
       "nearest_city": "Nat Mar",
       "place_type": "village",
-      "distance_km": 3.0
+      "distance_km": 3.0,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 26.148,
@@ -478,7 +506,9 @@
       "township": "Hkamti",
       "nearest_city": NaN,
       "place_type": "village",
-      "distance_km": 3.7
+      "distance_km": 3.7,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 22.9477,
@@ -510,7 +540,9 @@
       "township": "Mingin",
       "nearest_city": "Thar Si",
       "place_type": "village",
-      "distance_km": 0.6
+      "distance_km": 0.6,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 20.5,
@@ -542,7 +574,9 @@
       "township": "Minbya",
       "nearest_city": "Pauk",
       "place_type": "village",
-      "distance_km": 12.7
+      "distance_km": 12.7,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 21.71,
@@ -574,7 +608,9 @@
       "township": "Lawksawk",
       "nearest_city": "Taung Hteik",
       "place_type": "village",
-      "distance_km": 3.2
+      "distance_km": 3.2,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 22.6355,
@@ -606,7 +642,43 @@
       "township": "Tabayin",
       "nearest_city": "Bant Bway",
       "place_type": "village",
-      "distance_km": 0.9
+      "distance_km": 0.9,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
+    },
+    {
+      "latitude": 24.4383,
+      "longitude": 94.9928,
+      "depth": 115.32,
+      "mag": 4.3,
+      "magType": "mb",
+      "nst": NaN,
+      "gap": 70.0,
+      "dmin": 0.664,
+      "rms": 0.97,
+      "net": "us",
+      "id": "us70007kw7",
+      "updated": "2020-04-18T22:10:28.040Z",
+      "location": NaN,
+      "place": "95 km E of W?ngjing, India",
+      "country": "MM",
+      "continent": "Asia",
+      "type": "earthquake",
+      "timeAdded": 0,
+      "timestamp": 0,
+      "locationInferred": 1,
+      "state": NaN,
+      "initialPosition": NaN,
+      "time_utc": "2020-01-29 13:43:05",
+      "time_mmt": "2020-01-29 20:13:05",
+      "state_region": "Sagaing",
+      "district": "Mawlaik",
+      "township": "Paungbyin",
+      "nearest_city": "Sat Htaing",
+      "place_type": "village",
+      "distance_km": 2.4,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 20.058,
@@ -638,7 +710,9 @@
       "township": "Langkho",
       "nearest_city": "Pong Lawng",
       "place_type": "village",
-      "distance_km": 13.4
+      "distance_km": 13.4,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 20.085,
@@ -670,7 +744,9 @@
       "township": "Langkho",
       "nearest_city": "Pong Lawng",
       "place_type": "village",
-      "distance_km": 5.8
+      "distance_km": 5.8,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 19.958,
@@ -702,7 +778,9 @@
       "township": "Langkho",
       "nearest_city": "Pong Lawng",
       "place_type": "village",
-      "distance_km": 19.4
+      "distance_km": 19.4,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 18.147,
@@ -734,7 +812,9 @@
       "township": "Kyauktaga",
       "nearest_city": "Chaung Kaw",
       "place_type": "village",
-      "distance_km": 0.8
+      "distance_km": 0.8,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 20.52,
@@ -766,7 +846,9 @@
       "township": "Hsihseng",
       "nearest_city": "Pin Myaing",
       "place_type": "village",
-      "distance_km": 1.0
+      "distance_km": 1.0,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 20.475,
@@ -798,7 +880,9 @@
       "township": "Hsihseng",
       "nearest_city": "Pin Aun (1)",
       "place_type": "village",
-      "distance_km": 1.6
+      "distance_km": 1.6,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 23.5422,
@@ -830,7 +914,9 @@
       "township": "Kalewa",
       "nearest_city": "Nan Za Lein",
       "place_type": "village",
-      "distance_km": 8.1
+      "distance_km": 8.1,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 20.619,
@@ -862,7 +948,9 @@
       "township": "Tachileik",
       "nearest_city": "Nam Tun",
       "place_type": "village",
-      "distance_km": 3.2
+      "distance_km": 3.2,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 19.7919,
@@ -894,7 +982,9 @@
       "township": "Lewe",
       "nearest_city": "Chaung Ma Nge",
       "place_type": "village",
-      "distance_km": 3.1
+      "distance_km": 3.1,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 21.665,
@@ -926,7 +1016,9 @@
       "township": "Pauk",
       "nearest_city": "Yae Khar",
       "place_type": "village",
-      "distance_km": 2.8
+      "distance_km": 2.8,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 18.555,
@@ -958,7 +1050,9 @@
       "township": "Phyu",
       "nearest_city": "Wea Gyi (East)",
       "place_type": "village",
-      "distance_km": 0.3
+      "distance_km": 0.3,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 23.65,
@@ -990,7 +1084,9 @@
       "township": "Tonzang",
       "nearest_city": "Tuitanzang",
       "place_type": "village",
-      "distance_km": 1.0
+      "distance_km": 1.0,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 23.37,
@@ -1022,7 +1118,9 @@
       "township": "Kale",
       "nearest_city": "Kan Thar Yar",
       "place_type": "village",
-      "distance_km": 5.2
+      "distance_km": 5.2,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 15.543,
@@ -1054,7 +1152,9 @@
       "township": "Kyainseikgyi",
       "nearest_city": "Hti Son",
       "place_type": "village",
-      "distance_km": 10.6
+      "distance_km": 10.6,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 24.6561,
@@ -1086,7 +1186,9 @@
       "township": "Homalin",
       "nearest_city": "Oke Kan",
       "place_type": "village",
-      "distance_km": 6.7
+      "distance_km": 6.7,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 20.62,
@@ -1118,7 +1220,9 @@
       "township": "Sidoktaya",
       "nearest_city": "Ye Chaung",
       "place_type": "village",
-      "distance_km": 20.3
+      "distance_km": 20.3,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 23.02,
@@ -1150,7 +1254,9 @@
       "township": "Ye-U",
       "nearest_city": "Gway Tauk Kaing",
       "place_type": "village",
-      "distance_km": 4.6
+      "distance_km": 4.6,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 22.9,
@@ -1182,7 +1288,9 @@
       "township": "Mingin",
       "nearest_city": "Hnin Gyi",
       "place_type": "village",
-      "distance_km": 1.8
+      "distance_km": 1.8,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 17.63,
@@ -1214,7 +1322,9 @@
       "township": NaN,
       "nearest_city": "Laung Kyoe",
       "place_type": "village",
-      "distance_km": 24.4
+      "distance_km": 24.4,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 20.388,
@@ -1246,7 +1356,9 @@
       "township": "Mongpan",
       "nearest_city": "Nawng Tawng",
       "place_type": "village",
-      "distance_km": 7.2
+      "distance_km": 7.2,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 21.7,
@@ -1278,7 +1390,9 @@
       "township": "Matupi",
       "nearest_city": "Htar Saing",
       "place_type": "village",
-      "distance_km": 3.6
+      "distance_km": 3.6,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 25.28,
@@ -1310,7 +1424,9 @@
       "township": "Lay Shi",
       "nearest_city": "Thaya",
       "place_type": "village",
-      "distance_km": 5.2
+      "distance_km": 5.2,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 22.94,
@@ -1342,7 +1458,9 @@
       "township": "Thantlang",
       "nearest_city": "Tahtlang",
       "place_type": "village",
-      "distance_km": 4.5
+      "distance_km": 4.5,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 19.286,
@@ -1374,7 +1492,9 @@
       "township": "Thandaunggyi",
       "nearest_city": "Ka Saw Pa Lo (Upper)",
       "place_type": "village",
-      "distance_km": 0.4
+      "distance_km": 0.4,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 24.406,
@@ -1406,7 +1526,9 @@
       "township": "Momauk",
       "nearest_city": "Ton Huong",
       "place_type": "village",
-      "distance_km": 3.5
+      "distance_km": 3.5,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 23.9,
@@ -1438,7 +1560,9 @@
       "township": "Tamu",
       "nearest_city": "Min Tha Mee",
       "place_type": "village",
-      "distance_km": 3.8
+      "distance_km": 3.8,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 25.5,
@@ -1470,7 +1594,9 @@
       "township": "Myitkyina",
       "nearest_city": "Gant Gaw Myaing",
       "place_type": "village",
-      "distance_km": 1.2
+      "distance_km": 1.2,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 25.52,
@@ -1502,7 +1628,9 @@
       "township": "Hpakant",
       "nearest_city": "Loi Hseng",
       "place_type": "village",
-      "distance_km": 9.9
+      "distance_km": 9.9,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 24.4,
@@ -1534,7 +1662,9 @@
       "township": "Tamu",
       "nearest_city": "Wet Shu",
       "place_type": "village",
-      "distance_km": 3.5
+      "distance_km": 3.5,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 20.256,
@@ -1566,7 +1696,9 @@
       "township": "Mongpan",
       "nearest_city": "Nawng Lum",
       "place_type": "village",
-      "distance_km": 6.1
+      "distance_km": 6.1,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 18.326,
@@ -1598,7 +1730,9 @@
       "township": "Phyu",
       "nearest_city": "Nga Bat Aing",
       "place_type": "village",
-      "distance_km": 1.9
+      "distance_km": 1.9,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 21.215,
@@ -1630,7 +1764,9 @@
       "township": "Mongping",
       "nearest_city": "Ping Long",
       "place_type": "village",
-      "distance_km": 1.9
+      "distance_km": 1.9,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 20.293,
@@ -1662,7 +1798,9 @@
       "township": "Mawkmai",
       "nearest_city": "Kan Len",
       "place_type": "village",
-      "distance_km": 4.0
+      "distance_km": 4.0,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 20.37,
@@ -1694,7 +1832,9 @@
       "township": "Ann",
       "nearest_city": "Ma Htein (West)",
       "place_type": "village",
-      "distance_km": 20.5
+      "distance_km": 20.5,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 20.62,
@@ -1726,7 +1866,9 @@
       "township": "Tachileik",
       "nearest_city": "Nam Tun",
       "place_type": "village",
-      "distance_km": 4.7
+      "distance_km": 4.7,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 24.19,
@@ -1758,7 +1900,9 @@
       "township": "Paungbyin",
       "nearest_city": "Man Li",
       "place_type": "village",
-      "distance_km": 0.4
+      "distance_km": 0.4,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 17.64,
@@ -1790,7 +1934,9 @@
       "township": NaN,
       "nearest_city": "Laung Kyoe",
       "place_type": "village",
-      "distance_km": 24.1
+      "distance_km": 24.1,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 24.52,
@@ -1822,7 +1968,9 @@
       "township": "Mohnyin",
       "nearest_city": "Pay Kone",
       "place_type": "village",
-      "distance_km": 6.0
+      "distance_km": 6.0,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 25.85,
@@ -1854,7 +2002,9 @@
       "township": "Hpakant",
       "nearest_city": "Ban Kauk",
       "place_type": "village",
-      "distance_km": 12.6
+      "distance_km": 12.6,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 23.236,
@@ -1886,7 +2036,9 @@
       "township": "Thabeikkyin",
       "nearest_city": "Thee Kone",
       "place_type": "village",
-      "distance_km": 5.8
+      "distance_km": 5.8,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 20.583,
@@ -1918,7 +2070,9 @@
       "township": "Mongnai",
       "nearest_city": "Wan Nar",
       "place_type": "village",
-      "distance_km": 3.6
+      "distance_km": 3.6,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 17.594,
@@ -1950,7 +2104,9 @@
       "township": "Waw",
       "nearest_city": "Kyon Eik Ka Pin",
       "place_type": "village",
-      "distance_km": 5.7
+      "distance_km": 5.7,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 20.302,
@@ -1982,7 +2138,9 @@
       "township": "Langkho",
       "nearest_city": "Nar Lin",
       "place_type": "village",
-      "distance_km": 7.2
+      "distance_km": 7.2,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 20.829,
@@ -2014,7 +2172,9 @@
       "township": "Monghpyak",
       "nearest_city": "Nam Hkam Taung",
       "place_type": "village",
-      "distance_km": 2.4
+      "distance_km": 2.4,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 19.217,
@@ -2046,7 +2206,9 @@
       "township": "Aunglan",
       "nearest_city": "Ni Pa Taung",
       "place_type": "village",
-      "distance_km": 8.6
+      "distance_km": 8.6,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 20.657,
@@ -2078,7 +2240,9 @@
       "township": "Mongton",
       "nearest_city": "Mae Lwe (2)",
       "place_type": "village",
-      "distance_km": 8.1
+      "distance_km": 8.1,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 23.2,
@@ -2110,7 +2274,9 @@
       "township": "Kalewa",
       "nearest_city": "Kalewa",
       "place_type": "town",
-      "distance_km": 0.2
+      "distance_km": 0.2,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 20.104,
@@ -2142,7 +2308,9 @@
       "township": "Langkho",
       "nearest_city": "San Pu",
       "place_type": "village",
-      "distance_km": 7.0
+      "distance_km": 7.0,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 21.564,
@@ -2174,7 +2342,9 @@
       "township": "Kyethi",
       "nearest_city": "Long Lein",
       "place_type": "village",
-      "distance_km": 5.3
+      "distance_km": 5.3,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 18.586,
@@ -2206,7 +2376,9 @@
       "township": "Phyu",
       "nearest_city": "Pauk Taw Village",
       "place_type": "village",
-      "distance_km": 22.0
+      "distance_km": 22.0,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 18.02,
@@ -2238,7 +2410,9 @@
       "township": "Letpadan",
       "nearest_city": "Se",
       "place_type": "village",
-      "distance_km": 17.6
+      "distance_km": 17.6,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 21.011,
@@ -2270,7 +2444,9 @@
       "township": "Hopong",
       "nearest_city": "Nar Ngai (Nar Ngin)",
       "place_type": "village",
-      "distance_km": 2.7
+      "distance_km": 2.7,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 25.5807,
@@ -2302,7 +2478,43 @@
       "township": "Myitkyina",
       "nearest_city": NaN,
       "place_type": "town",
-      "distance_km": 10.1
+      "distance_km": 10.1,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
+    },
+    {
+      "latitude": 25.0857,
+      "longitude": 95.0671,
+      "depth": 101.49,
+      "mag": 4.5,
+      "magType": "mb",
+      "nst": NaN,
+      "gap": 61.0,
+      "dmin": 1.101,
+      "rms": 0.54,
+      "net": "us",
+      "id": "us70008hem",
+      "updated": "2020-06-06T20:54:09.040Z",
+      "location": NaN,
+      "place": "86 km SE of Phek, India",
+      "country": "MM",
+      "continent": "Asia",
+      "type": "earthquake",
+      "timeAdded": 0,
+      "timestamp": 0,
+      "locationInferred": 1,
+      "state": NaN,
+      "initialPosition": NaN,
+      "time_utc": "2020-03-23 08:08:12",
+      "time_mmt": "2020-03-23 14:38:12",
+      "state_region": "Sagaing",
+      "district": "Hkamti",
+      "township": "Homalin",
+      "nearest_city": "Pa Daung",
+      "place_type": "village",
+      "distance_km": 1.8,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 24.927,
@@ -2334,7 +2546,9 @@
       "township": "Homalin",
       "nearest_city": "Moe Tay",
       "place_type": "village",
-      "distance_km": 9.8
+      "distance_km": 9.8,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 24.6764,
@@ -2366,7 +2580,9 @@
       "township": "Homalin",
       "nearest_city": "Nan Pat Kar",
       "place_type": "village",
-      "distance_km": 2.6
+      "distance_km": 2.6,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 24.5,
@@ -2398,7 +2614,9 @@
       "township": "Tamu",
       "nearest_city": "Moe Lin",
       "place_type": "village",
-      "distance_km": 0.6
+      "distance_km": 0.6,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 21.955,
@@ -2430,7 +2648,9 @@
       "township": "Matman",
       "nearest_city": "Kun Hawng Gyi",
       "place_type": "village",
-      "distance_km": 1.0
+      "distance_km": 1.0,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 22.39,
@@ -2462,7 +2682,9 @@
       "township": "Mongyai",
       "nearest_city": "Kone Hsar",
       "place_type": "village",
-      "distance_km": 0.7
+      "distance_km": 0.7,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 19.688,
@@ -2494,7 +2716,9 @@
       "township": "Langkho",
       "nearest_city": "Mong Mah",
       "place_type": "village",
-      "distance_km": 4.1
+      "distance_km": 4.1,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 20.555,
@@ -2526,7 +2750,9 @@
       "township": "Tachileik",
       "nearest_city": "Ping Hu",
       "place_type": "village",
-      "distance_km": 1.9
+      "distance_km": 1.9,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 20.566,
@@ -2558,7 +2784,9 @@
       "township": "Tachileik",
       "nearest_city": "Hsa Lar Wan Mai",
       "place_type": "village",
-      "distance_km": 3.9
+      "distance_km": 3.9,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 17.862,
@@ -2590,7 +2818,9 @@
       "township": "Daik-U",
       "nearest_city": "Taung Thar",
       "place_type": "village",
-      "distance_km": 2.0
+      "distance_km": 2.0,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 20.294,
@@ -2622,7 +2852,9 @@
       "township": "Mongpan",
       "nearest_city": "Ho Hpai",
       "place_type": "village",
-      "distance_km": 4.1
+      "distance_km": 4.1,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 26.1416,
@@ -2654,7 +2886,9 @@
       "township": "Tanai",
       "nearest_city": NaN,
       "place_type": "village",
-      "distance_km": 8.0
+      "distance_km": 8.0,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 20.06,
@@ -2686,7 +2920,9 @@
       "township": "Langkho",
       "nearest_city": "Pong Lawng",
       "place_type": "village",
-      "distance_km": 8.3
+      "distance_km": 8.3,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 20.074,
@@ -2718,7 +2954,9 @@
       "township": "Mongpan",
       "nearest_city": "Nawng Lum",
       "place_type": "village",
-      "distance_km": 15.0
+      "distance_km": 15.0,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 24.7,
@@ -2750,7 +2988,9 @@
       "township": "Homalin",
       "nearest_city": "Naung San Kyin",
       "place_type": "village",
-      "distance_km": 3.7
+      "distance_km": 3.7,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 16.189,
@@ -2782,7 +3022,9 @@
       "township": NaN,
       "nearest_city": "Ngwe Thaung Yan",
       "place_type": "village",
-      "distance_km": 31.3
+      "distance_km": 31.3,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 22.9,
@@ -2814,7 +3056,9 @@
       "township": "Falam",
       "nearest_city": "Khupleng",
       "place_type": "village",
-      "distance_km": 0.9
+      "distance_km": 0.9,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 19.368,
@@ -2846,7 +3090,9 @@
       "township": "Shadaw",
       "nearest_city": "Saw Lon",
       "place_type": "village",
-      "distance_km": 10.9
+      "distance_km": 10.9,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 20.5448,
@@ -2878,7 +3124,9 @@
       "township": "Minbya",
       "nearest_city": "Kyway Chaung",
       "place_type": "village",
-      "distance_km": 30.2
+      "distance_km": 30.2,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 16.717,
@@ -2910,7 +3158,9 @@
       "township": "Kawkareik",
       "nearest_city": "Tha Kyar",
       "place_type": "village",
-      "distance_km": 2.2
+      "distance_km": 2.2,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 22.7822,
@@ -2942,7 +3192,43 @@
       "township": "Kale",
       "nearest_city": "Aung Thar Yar",
       "place_type": "village",
-      "distance_km": 1.9
+      "distance_km": 1.9,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
+    },
+    {
+      "latitude": 22.7356,
+      "longitude": 94.0722,
+      "depth": 10.0,
+      "mag": 4.5,
+      "magType": "mb",
+      "nst": NaN,
+      "gap": 98.0,
+      "dmin": 0.446,
+      "rms": 0.96,
+      "net": "us",
+      "id": "us60009ap6",
+      "updated": "2020-07-09T14:31:12.040Z",
+      "location": NaN,
+      "place": "45 km ESE of Falam, Myanmar",
+      "country": "MM",
+      "continent": "Asia",
+      "type": "earthquake",
+      "timeAdded": 0,
+      "timestamp": 0,
+      "locationInferred": 1,
+      "state": NaN,
+      "initialPosition": NaN,
+      "time_utc": "2020-04-16 11:53:01",
+      "time_mmt": "2020-04-16 18:23:01",
+      "state_region": "Sagaing",
+      "district": "Kale",
+      "township": "Kale",
+      "nearest_city": "Han Thar Wa Di",
+      "place_type": "village",
+      "distance_km": 1.2,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 20.531,
@@ -2974,7 +3260,9 @@
       "township": "Mongton",
       "nearest_city": "Kya Kyee Lon",
       "place_type": "village",
-      "distance_km": 7.8
+      "distance_km": 7.8,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 19.979,
@@ -3006,7 +3294,9 @@
       "township": "Pekon",
       "nearest_city": "Nar Hee",
       "place_type": "village",
-      "distance_km": 2.5
+      "distance_km": 2.5,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 22.6,
@@ -3038,7 +3328,9 @@
       "township": "Hakha",
       "nearest_city": "Ruan",
       "place_type": "village",
-      "distance_km": 4.3
+      "distance_km": 4.3,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 20.41,
@@ -3070,7 +3362,9 @@
       "township": "Mongpan",
       "nearest_city": "Ton Tit",
       "place_type": "village",
-      "distance_km": 6.5
+      "distance_km": 6.5,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 20.012,
@@ -3102,7 +3396,9 @@
       "township": "Mongton",
       "nearest_city": "Mong Kyut (Wa)",
       "place_type": "village",
-      "distance_km": 14.8
+      "distance_km": 14.8,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 20.223,
@@ -3134,7 +3430,9 @@
       "township": "Langkho",
       "nearest_city": "Nam Hseng",
       "place_type": "village",
-      "distance_km": 2.0
+      "distance_km": 2.0,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 17.311,
@@ -3166,7 +3464,9 @@
       "township": "Yegyi",
       "nearest_city": "Ka Nyin Kwin",
       "place_type": "village",
-      "distance_km": 0.5
+      "distance_km": 0.5,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 19.135,
@@ -3198,7 +3498,9 @@
       "township": "Thandaunggyi",
       "nearest_city": "Shwe Lan Bo",
       "place_type": "village",
-      "distance_km": 2.1
+      "distance_km": 2.1,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 21.5,
@@ -3230,7 +3532,9 @@
       "township": "Pauk",
       "nearest_city": "Moe Kaung",
       "place_type": "village",
-      "distance_km": 2.1
+      "distance_km": 2.1,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 17.0062,
@@ -3262,7 +3566,9 @@
       "township": "Dagon Myothit (East)",
       "nearest_city": "Ah Waing (East)",
       "place_type": "village",
-      "distance_km": 1.2
+      "distance_km": 1.2,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 19.824,
@@ -3294,7 +3600,9 @@
       "township": "Mawkmai",
       "nearest_city": "Nar Aum",
       "place_type": "village",
-      "distance_km": 6.0
+      "distance_km": 6.0,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 20.782,
@@ -3326,7 +3634,9 @@
       "township": "Mongping",
       "nearest_city": "Hway Ping Sang",
       "place_type": "village",
-      "distance_km": 4.9
+      "distance_km": 4.9,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 15.952,
@@ -3358,7 +3668,9 @@
       "township": "Kyainseikgyi",
       "nearest_city": "Win Yaw Seik Gyi",
       "place_type": "village",
-      "distance_km": 1.9
+      "distance_km": 1.9,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 23.99,
@@ -3390,7 +3702,9 @@
       "township": "Wuntho",
       "nearest_city": "Maw Khar",
       "place_type": "village",
-      "distance_km": 1.1
+      "distance_km": 1.1,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 19.219,
@@ -3422,7 +3736,9 @@
       "township": "Yedashe",
       "nearest_city": "Seik Sin",
       "place_type": "village",
-      "distance_km": 12.7
+      "distance_km": 12.7,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 15.79,
@@ -3454,7 +3770,9 @@
       "township": "Thanbyuzayat",
       "nearest_city": "Zee Hnit Pin",
       "place_type": "village",
-      "distance_km": 1.6
+      "distance_km": 1.6,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 21.158,
@@ -3486,7 +3804,9 @@
       "township": "Laihka",
       "nearest_city": NaN,
       "place_type": "village",
-      "distance_km": 6.3
+      "distance_km": 6.3,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 25.9,
@@ -3518,7 +3838,9 @@
       "township": "Hkamti",
       "nearest_city": "Kha Maung",
       "place_type": "village",
-      "distance_km": 1.1
+      "distance_km": 1.1,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 20.248,
@@ -3550,7 +3872,9 @@
       "township": "Mongpan",
       "nearest_city": "Nawng Lum",
       "place_type": "village",
-      "distance_km": 4.7
+      "distance_km": 4.7,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 20.085,
@@ -3582,7 +3906,9 @@
       "township": "Langkho",
       "nearest_city": "Ti Long",
       "place_type": "village",
-      "distance_km": 11.2
+      "distance_km": 11.2,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 21.584,
@@ -3614,7 +3940,9 @@
       "township": "Mongping",
       "nearest_city": "Ho Ton",
       "place_type": "village",
-      "distance_km": 2.2
+      "distance_km": 2.2,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 16.798,
@@ -3646,7 +3974,9 @@
       "township": "Myawaddy",
       "nearest_city": "Hti Char Yar",
       "place_type": "village",
-      "distance_km": 4.4
+      "distance_km": 4.4,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 17.806,
@@ -3678,7 +4008,9 @@
       "township": "Hpapun",
       "nearest_city": "Ta Hpaw Hpar",
       "place_type": "village",
-      "distance_km": 4.4
+      "distance_km": 4.4,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 21.417,
@@ -3710,7 +4042,9 @@
       "township": "Mongping",
       "nearest_city": "Hway Hin",
       "place_type": "village",
-      "distance_km": 1.5
+      "distance_km": 1.5,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 24.2,
@@ -3742,7 +4076,9 @@
       "township": "Tamu",
       "nearest_city": "Yae Nan",
       "place_type": "village",
-      "distance_km": 3.1
+      "distance_km": 3.1,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 21.03,
@@ -3774,7 +4110,43 @@
       "township": "Seikphyu",
       "nearest_city": "Nyaung Ni Chaung",
       "place_type": "village",
-      "distance_km": 2.2
+      "distance_km": 2.2,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
+    },
+    {
+      "latitude": 16.6415,
+      "longitude": 94.4169,
+      "depth": 10.0,
+      "mag": 4.1,
+      "magType": "mb",
+      "nst": NaN,
+      "gap": 145.0,
+      "dmin": 4.68,
+      "rms": 0.33,
+      "net": "us",
+      "id": "us70009fei",
+      "updated": "2020-07-29T22:14:10.040Z",
+      "location": NaN,
+      "place": "36 km WSW of Pathein, Myanmar",
+      "country": "MM",
+      "continent": "Asia",
+      "type": "earthquake",
+      "timeAdded": 0,
+      "timestamp": 0,
+      "locationInferred": 1,
+      "state": NaN,
+      "initialPosition": NaN,
+      "time_utc": "2020-05-06 11:26:52",
+      "time_mmt": "2020-05-06 17:56:52",
+      "state_region": "Ayeyarwady",
+      "district": "Pathein",
+      "township": "Ngapudaw",
+      "nearest_city": "Than Pat Kwin",
+      "place_type": "village",
+      "distance_km": 4.3,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 23.6,
@@ -3806,7 +4178,9 @@
       "township": "Mawlaik",
       "nearest_city": "Mawlaik",
       "place_type": "town",
-      "distance_km": 12.5
+      "distance_km": 12.5,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 21.188,
@@ -3838,7 +4212,9 @@
       "township": "Kengtung",
       "nearest_city": "Hpar Tay Aye",
       "place_type": "village",
-      "distance_km": 4.9
+      "distance_km": 4.9,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 20.421,
@@ -3870,7 +4246,9 @@
       "township": "Yamethin",
       "nearest_city": "In Taw Lay",
       "place_type": "village",
-      "distance_km": 0.3
+      "distance_km": 0.3,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 20.985,
@@ -3902,7 +4280,9 @@
       "township": "Thazi",
       "nearest_city": "Se Gyi",
       "place_type": "village",
-      "distance_km": 1.9
+      "distance_km": 1.9,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 20.366,
@@ -3934,7 +4314,9 @@
       "township": "Yamethin",
       "nearest_city": "Thar Yar Kone",
       "place_type": "village",
-      "distance_km": 1.8
+      "distance_km": 1.8,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 20.32,
@@ -3966,7 +4348,9 @@
       "township": "Yamethin",
       "nearest_city": "Inn Paung (South)",
       "place_type": "village",
-      "distance_km": 2.7
+      "distance_km": 2.7,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 20.4628,
@@ -3998,7 +4382,43 @@
       "township": "Yamethin",
       "nearest_city": "Nay Pu Kone",
       "place_type": "village",
-      "distance_km": 0.8
+      "distance_km": 0.8,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
+    },
+    {
+      "latitude": 16.8761,
+      "longitude": 94.6443,
+      "depth": 10.0,
+      "mag": 4.0,
+      "magType": "mb",
+      "nst": NaN,
+      "gap": 128.0,
+      "dmin": 4.389,
+      "rms": 0.63,
+      "net": "us",
+      "id": "us70009nhw",
+      "updated": "2020-08-02T00:28:58.040Z",
+      "location": NaN,
+      "place": "14 km NW of Pathein, Myanmar",
+      "country": "MM",
+      "continent": "Asia",
+      "type": "earthquake",
+      "timeAdded": 0,
+      "timestamp": 0,
+      "locationInferred": 1,
+      "state": NaN,
+      "initialPosition": NaN,
+      "time_utc": "2020-05-18 07:02:22",
+      "time_mmt": "2020-05-18 13:32:22",
+      "state_region": "Ayeyarwady",
+      "district": "Pathein",
+      "township": "Pathein",
+      "nearest_city": "Pan Taw Gyi",
+      "place_type": "village",
+      "distance_km": 0.6,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 21.361,
@@ -4030,7 +4450,9 @@
       "township": "Kengtung",
       "nearest_city": "Nawng La",
       "place_type": "village",
-      "distance_km": 0.6
+      "distance_km": 0.6,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 23.9,
@@ -4062,7 +4484,9 @@
       "township": "Tamu",
       "nearest_city": "Min Tha Mee",
       "place_type": "village",
-      "distance_km": 3.8
+      "distance_km": 3.8,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 20.684,
@@ -4094,7 +4518,9 @@
       "township": "Monghsat",
       "nearest_city": "Pu Nar Hkar",
       "place_type": "village",
-      "distance_km": 1.5
+      "distance_km": 1.5,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 20.003,
@@ -4126,7 +4552,9 @@
       "township": "Langkho",
       "nearest_city": "Wan Sa Lawng",
       "place_type": "village",
-      "distance_km": 7.1
+      "distance_km": 7.1,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 20.403,
@@ -4158,7 +4586,9 @@
       "township": "Langkho",
       "nearest_city": "Nawng Long",
       "place_type": "village",
-      "distance_km": 1.0
+      "distance_km": 1.0,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 13.258,
@@ -4190,7 +4620,9 @@
       "township": "Palaw",
       "nearest_city": "Tha Pyu Pyin",
       "place_type": "village",
-      "distance_km": 11.3
+      "distance_km": 11.3,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 20.016,
@@ -4222,7 +4654,9 @@
       "township": "Langkho",
       "nearest_city": "Nawng Lum",
       "place_type": "village",
-      "distance_km": 21.5
+      "distance_km": 21.5,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 25.0,
@@ -4254,7 +4688,9 @@
       "township": "Homalin",
       "nearest_city": "Maw Khon",
       "place_type": "village",
-      "distance_km": 1.9
+      "distance_km": 1.9,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 24.84,
@@ -4286,7 +4722,9 @@
       "township": "Homalin",
       "nearest_city": "Naung Taw",
       "place_type": "village",
-      "distance_km": 1.4
+      "distance_km": 1.4,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 20.649,
@@ -4318,7 +4756,9 @@
       "township": "Tachileik",
       "nearest_city": "Nam Tun",
       "place_type": "village",
-      "distance_km": 4.9
+      "distance_km": 4.9,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 15.77,
@@ -4350,7 +4790,9 @@
       "township": "Thanbyuzayat",
       "nearest_city": "Lin Ma Thar",
       "place_type": "village",
-      "distance_km": 1.7
+      "distance_km": 1.7,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 23.6,
@@ -4382,7 +4824,9 @@
       "township": "Tonzang",
       "nearest_city": "Tuigel",
       "place_type": "village",
-      "distance_km": 3.8
+      "distance_km": 3.8,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 20.486,
@@ -4414,7 +4858,9 @@
       "township": "Salin",
       "nearest_city": "Chaung Son",
       "place_type": "village",
-      "distance_km": 4.7
+      "distance_km": 4.7,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 20.847,
@@ -4446,7 +4892,9 @@
       "township": "Nansang",
       "nearest_city": "Wan Nawng",
       "place_type": "village",
-      "distance_km": 2.4
+      "distance_km": 2.4,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 20.29,
@@ -4478,7 +4926,9 @@
       "township": "Mongpan",
       "nearest_city": "Nam Ting",
       "place_type": "village",
-      "distance_km": 2.3
+      "distance_km": 2.3,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 21.086,
@@ -4510,7 +4960,9 @@
       "township": "Nansang",
       "nearest_city": "နမ့်မောင်း",
       "place_type": "village",
-      "distance_km": 4.6
+      "distance_km": 4.6,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 21.466,
@@ -4542,7 +4994,9 @@
       "township": "Kyethi",
       "nearest_city": "Mong Lin Ywar Ma",
       "place_type": "village",
-      "distance_km": 3.0
+      "distance_km": 3.0,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 18.235,
@@ -4574,7 +5028,9 @@
       "township": "Kyauktaga",
       "nearest_city": "Sar Byin Village",
       "place_type": "village",
-      "distance_km": 7.8
+      "distance_km": 7.8,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 20.326,
@@ -4606,7 +5062,9 @@
       "township": "Yamethin",
       "nearest_city": "Kyauk Yoke Gyi",
       "place_type": "village",
-      "distance_km": 0.6
+      "distance_km": 0.6,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 19.614,
@@ -4638,7 +5096,9 @@
       "township": "Minhla",
       "nearest_city": "Pin Ga",
       "place_type": "village",
-      "distance_km": 2.0
+      "distance_km": 2.0,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 13.249,
@@ -4670,7 +5130,9 @@
       "township": "Palaw",
       "nearest_city": "Mar Gon Mar",
       "place_type": "village",
-      "distance_km": 6.4
+      "distance_km": 6.4,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 23.2,
@@ -4702,7 +5164,9 @@
       "township": "Tedim",
       "nearest_city": "Suahlim",
       "place_type": "village",
-      "distance_km": 1.0
+      "distance_km": 1.0,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 23.191,
@@ -4734,7 +5198,9 @@
       "township": "Tedim",
       "nearest_city": "Ngalzang",
       "place_type": "village",
-      "distance_km": 1.9
+      "distance_km": 1.9,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 25.1,
@@ -4766,7 +5232,9 @@
       "township": "Lay Shi",
       "nearest_city": "Gwayt Gyi",
       "place_type": "village",
-      "distance_km": 8.5
+      "distance_km": 8.5,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 20.274,
@@ -4798,7 +5266,9 @@
       "township": "Mongpan",
       "nearest_city": "Maik Kun",
       "place_type": "village",
-      "distance_km": 3.6
+      "distance_km": 3.6,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 23.7804,
@@ -4830,7 +5300,9 @@
       "township": "Kutkai",
       "nearest_city": "Nawng Hseng",
       "place_type": "village",
-      "distance_km": 0.5
+      "distance_km": 0.5,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 24.7,
@@ -4862,7 +5334,9 @@
       "township": "Mohnyin",
       "nearest_city": "Thar Yar Kone",
       "place_type": "village",
-      "distance_km": 2.8
+      "distance_km": 2.8,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 20.455,
@@ -4894,7 +5368,9 @@
       "township": "Monghsat",
       "nearest_city": "Mae Aw",
       "place_type": "village",
-      "distance_km": 0.2
+      "distance_km": 0.2,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 21.373,
@@ -4926,7 +5402,9 @@
       "township": "Kengtung",
       "nearest_city": "Win Bo",
       "place_type": "village",
-      "distance_km": 3.1
+      "distance_km": 3.1,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 20.234,
@@ -4958,7 +5436,9 @@
       "township": "Monghsat",
       "nearest_city": "南阳乡",
       "place_type": "village",
-      "distance_km": 3.2
+      "distance_km": 3.2,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 20.237,
@@ -4990,7 +5470,9 @@
       "township": "Mongpan",
       "nearest_city": "Ho Hpai",
       "place_type": "village",
-      "distance_km": 11.3
+      "distance_km": 11.3,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 23.566,
@@ -5022,7 +5504,9 @@
       "township": "Kutkai",
       "nearest_city": "Nam Hpein",
       "place_type": "village",
-      "distance_km": 1.2
+      "distance_km": 1.2,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 20.754,
@@ -5054,7 +5538,43 @@
       "township": "Mongping",
       "nearest_city": "Shee Hka",
       "place_type": "village",
-      "distance_km": 6.2
+      "distance_km": 6.2,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
+    },
+    {
+      "latitude": 22.7767,
+      "longitude": 94.6,
+      "depth": 100.69,
+      "mag": 4.2,
+      "magType": "mb",
+      "nst": NaN,
+      "gap": 144.0,
+      "dmin": 0.933,
+      "rms": 0.81,
+      "net": "us",
+      "id": "us6000aawn",
+      "updated": "2020-08-18T17:59:06.040Z",
+      "location": NaN,
+      "place": "92 km NW of Monywa, Myanmar",
+      "country": "MM",
+      "continent": "Asia",
+      "type": "earthquake",
+      "timeAdded": 0,
+      "timestamp": 0,
+      "locationInferred": 1,
+      "state": NaN,
+      "initialPosition": NaN,
+      "time_utc": "2020-06-08 12:21:20",
+      "time_mmt": "2020-06-08 18:51:20",
+      "state_region": "Sagaing",
+      "district": "Kale",
+      "township": "Mingin",
+      "nearest_city": "Ma Hu",
+      "place_type": "village",
+      "distance_km": 4.3,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 20.248,
@@ -5086,7 +5606,9 @@
       "township": "Mongpan",
       "nearest_city": "Wun Hkaing",
       "place_type": "village",
-      "distance_km": 5.4
+      "distance_km": 5.4,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 18.232,
@@ -5118,7 +5640,9 @@
       "township": "Okpho",
       "nearest_city": "Ywar Thar Kone",
       "place_type": "village",
-      "distance_km": 23.1
+      "distance_km": 23.1,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 24.7,
@@ -5150,7 +5674,9 @@
       "township": "Homalin",
       "nearest_city": "Yar Za",
       "place_type": "village",
-      "distance_km": 1.3
+      "distance_km": 1.3,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 18.328,
@@ -5182,7 +5708,9 @@
       "township": "Kyauktaga",
       "nearest_city": "Mi Chaung Aing",
       "place_type": "village",
-      "distance_km": 4.4
+      "distance_km": 4.4,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 20.303,
@@ -5214,7 +5742,9 @@
       "township": "Mongpan",
       "nearest_city": "Nam Ting",
       "place_type": "village",
-      "distance_km": 0.6
+      "distance_km": 0.6,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 15.045,
@@ -5246,7 +5776,9 @@
       "township": NaN,
       "nearest_city": "Ta Yoke Htauk",
       "place_type": "village",
-      "distance_km": 19.6
+      "distance_km": 19.6,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 20.221,
@@ -5278,7 +5810,9 @@
       "township": "Mongpan",
       "nearest_city": "Ho Hpai",
       "place_type": "village",
-      "distance_km": 12.5
+      "distance_km": 12.5,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 26.67,
@@ -5310,7 +5844,9 @@
       "township": "Sumprabum",
       "nearest_city": NaN,
       "place_type": "village",
-      "distance_km": 36.3
+      "distance_km": 36.3,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 23.31,
@@ -5342,7 +5878,9 @@
       "township": "Tedim",
       "nearest_city": "Tuisau",
       "place_type": "village",
-      "distance_km": 1.4
+      "distance_km": 1.4,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 20.316,
@@ -5374,7 +5912,9 @@
       "township": "Mongpan",
       "nearest_city": "Mong Hawng",
       "place_type": "village",
-      "distance_km": 0.6
+      "distance_km": 0.6,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 23.0449,
@@ -5406,7 +5946,9 @@
       "township": "Falam",
       "nearest_city": "Kawlfang",
       "place_type": "village",
-      "distance_km": 0.5
+      "distance_km": 0.5,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 20.405,
@@ -5438,7 +5980,9 @@
       "township": "Mongpan",
       "nearest_city": "Nar Law",
       "place_type": "village",
-      "distance_km": 10.9
+      "distance_km": 10.9,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 20.27,
@@ -5470,7 +6014,9 @@
       "township": "Langkho",
       "nearest_city": "Nar Lin",
       "place_type": "village",
-      "distance_km": 4.5
+      "distance_km": 4.5,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 24.4463,
@@ -5502,7 +6048,9 @@
       "township": "Homalin",
       "nearest_city": "Nan Tat",
       "place_type": "village",
-      "distance_km": 1.5
+      "distance_km": 1.5,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 18.96,
@@ -5534,7 +6082,9 @@
       "township": "Toungup",
       "nearest_city": "Myay Ni Taung",
       "place_type": "village",
-      "distance_km": 2.2
+      "distance_km": 2.2,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 20.233,
@@ -5566,7 +6116,9 @@
       "township": "Mongton",
       "nearest_city": "Hway Ngar Kyar",
       "place_type": "village",
-      "distance_km": 7.5
+      "distance_km": 7.5,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 22.48,
@@ -5598,7 +6150,9 @@
       "township": "Kani",
       "nearest_city": "Ku Seik",
       "place_type": "village",
-      "distance_km": 5.1
+      "distance_km": 5.1,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 17.908,
@@ -5630,7 +6184,9 @@
       "township": "Hpapun",
       "nearest_city": "Mar Mu Doe",
       "place_type": "village",
-      "distance_km": 4.2
+      "distance_km": 4.2,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 20.513,
@@ -5662,7 +6218,43 @@
       "township": "Mongnai",
       "nearest_city": "Ton Tit",
       "place_type": "village",
-      "distance_km": 17.6
+      "distance_km": 17.6,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
+    },
+    {
+      "latitude": 21.9396,
+      "longitude": 94.9061,
+      "depth": 122.4,
+      "mag": 4.2,
+      "magType": "mb",
+      "nst": NaN,
+      "gap": 88.0,
+      "dmin": 1.397,
+      "rms": 0.9,
+      "net": "us",
+      "id": "us7000ac71",
+      "updated": "2020-08-30T00:01:21.040Z",
+      "location": NaN,
+      "place": "30 km SW of Monywa, Myanmar",
+      "country": "MM",
+      "continent": "Asia",
+      "type": "earthquake",
+      "timeAdded": 0,
+      "timestamp": 0,
+      "locationInferred": 1,
+      "state": NaN,
+      "initialPosition": NaN,
+      "time_utc": "2020-06-21 10:10:13",
+      "time_mmt": "2020-06-21 16:40:13",
+      "state_region": "Sagaing",
+      "district": "Yinmarbin",
+      "township": "Salingyi",
+      "nearest_city": "Aye Kone",
+      "place_type": "village",
+      "distance_km": 1.7,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 21.063,
@@ -5694,7 +6286,9 @@
       "township": "Kunhing",
       "nearest_city": NaN,
       "place_type": "village",
-      "distance_km": 6.9
+      "distance_km": 6.9,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 20.649,
@@ -5726,7 +6320,9 @@
       "township": "Tachileik",
       "nearest_city": "Ahr Ye",
       "place_type": "village",
-      "distance_km": 2.8
+      "distance_km": 2.8,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 22.89,
@@ -5758,7 +6354,9 @@
       "township": "Falam",
       "nearest_city": NaN,
       "place_type": "village",
-      "distance_km": 1.7
+      "distance_km": 1.7,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 20.641,
@@ -5790,7 +6388,9 @@
       "township": "Tachileik",
       "nearest_city": "Ahr Ye",
       "place_type": "village",
-      "distance_km": 1.9
+      "distance_km": 1.9,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 13.375,
@@ -5822,7 +6422,9 @@
       "township": NaN,
       "nearest_city": NaN,
       "place_type": "village",
-      "distance_km": 59.2
+      "distance_km": 59.2,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 23.47,
@@ -5854,7 +6456,9 @@
       "township": "Kale",
       "nearest_city": "Nan Kyin Saung",
       "place_type": "village",
-      "distance_km": 2.1
+      "distance_km": 2.1,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 15.2,
@@ -5886,7 +6490,9 @@
       "township": "Ye",
       "nearest_city": "Hpa Lan",
       "place_type": "village",
-      "distance_km": 2.1
+      "distance_km": 2.1,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 15.187,
@@ -5918,7 +6524,9 @@
       "township": NaN,
       "nearest_city": "Aung Hlaing",
       "place_type": "village",
-      "distance_km": 106.3
+      "distance_km": 106.3,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 15.1,
@@ -5950,7 +6558,9 @@
       "township": NaN,
       "nearest_city": "Min Ga Lar Thaung Tan",
       "place_type": "village",
-      "distance_km": 93.1
+      "distance_km": 93.1,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 19.858,
@@ -5982,7 +6592,9 @@
       "township": "Langkho",
       "nearest_city": "Kone Ti Vi",
       "place_type": "village",
-      "distance_km": 8.5
+      "distance_km": 8.5,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 15.361,
@@ -6014,7 +6626,9 @@
       "township": NaN,
       "nearest_city": "Ban Dar Pin",
       "place_type": "village",
-      "distance_km": 108.0
+      "distance_km": 108.0,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 20.82,
@@ -6046,7 +6660,43 @@
       "township": "Sidoktaya",
       "nearest_city": "Pin Chaung",
       "place_type": "village",
-      "distance_km": 3.0
+      "distance_km": 3.0,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
+    },
+    {
+      "latitude": 24.6766,
+      "longitude": 94.5933,
+      "depth": 57.96,
+      "mag": 4.4,
+      "magType": "mb",
+      "nst": NaN,
+      "gap": 68.0,
+      "dmin": 0.519,
+      "rms": 0.86,
+      "net": "us",
+      "id": "us7000adgj",
+      "updated": "2020-09-05T17:35:28.040Z",
+      "location": NaN,
+      "place": "54 km E of W?ngjing, India",
+      "country": "MM",
+      "continent": "Asia",
+      "type": "earthquake",
+      "timeAdded": 0,
+      "timestamp": 0,
+      "locationInferred": 1,
+      "state": NaN,
+      "initialPosition": NaN,
+      "time_utc": "2020-06-28 05:54:36",
+      "time_mmt": "2020-06-28 12:24:36",
+      "state_region": "Sagaing",
+      "district": "Tamu",
+      "township": "Tamu",
+      "nearest_city": "U Aung Zay Ya",
+      "place_type": "village",
+      "distance_km": 2.5,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 18.559,
@@ -6078,7 +6728,9 @@
       "township": "Mese",
       "nearest_city": "Ho Gyit",
       "place_type": "village",
-      "distance_km": 7.3
+      "distance_km": 7.3,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 20.408,
@@ -6110,7 +6762,43 @@
       "township": "Langkho",
       "nearest_city": "Pang Pawng",
       "place_type": "village",
-      "distance_km": 1.6
+      "distance_km": 1.6,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
+    },
+    {
+      "latitude": 23.2815,
+      "longitude": 93.3716,
+      "depth": 10.0,
+      "mag": 4.6,
+      "magType": "mb",
+      "nst": NaN,
+      "gap": 60.0,
+      "dmin": 0.67,
+      "rms": 0.78,
+      "net": "us",
+      "id": "us7000ah74",
+      "updated": "2020-09-11T22:13:59.040Z",
+      "location": NaN,
+      "place": "27 km ESE of Khawhai, India",
+      "country": "MM",
+      "continent": "Asia",
+      "type": "earthquake",
+      "timeAdded": 0,
+      "timestamp": 0,
+      "locationInferred": 1,
+      "state": NaN,
+      "initialPosition": NaN,
+      "time_utc": "2020-07-03 09:05:43",
+      "time_mmt": "2020-07-03 15:35:43",
+      "state_region": "Chin",
+      "district": "Falam",
+      "township": "Falam",
+      "nearest_city": "Khuathlir",
+      "place_type": "village",
+      "distance_km": 2.0,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 15.755,
@@ -6142,7 +6830,9 @@
       "township": "Kyainseikgyi",
       "nearest_city": "Yet Hpaw",
       "place_type": "village",
-      "distance_km": 2.6
+      "distance_km": 2.6,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 16.741,
@@ -6174,7 +6864,9 @@
       "township": "Myawaddy",
       "nearest_city": "Hti Char Yar",
       "place_type": "village",
-      "distance_km": 3.2
+      "distance_km": 3.2,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 20.569,
@@ -6206,7 +6898,9 @@
       "township": "Mongnai",
       "nearest_city": "Ho Hpai",
       "place_type": "village",
-      "distance_km": 5.2
+      "distance_km": 5.2,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 18.582,
@@ -6238,7 +6932,43 @@
       "township": "Nattalin",
       "nearest_city": "Pyin Pon",
       "place_type": "village",
-      "distance_km": 4.8
+      "distance_km": 4.8,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
+    },
+    {
+      "latitude": 23.0831,
+      "longitude": 93.3665,
+      "depth": 10.0,
+      "mag": 4.6,
+      "magType": "mb",
+      "nst": NaN,
+      "gap": 40.0,
+      "dmin": 0.488,
+      "rms": 0.43,
+      "net": "us",
+      "id": "us7000akmn",
+      "updated": "2020-09-19T20:58:00.040Z",
+      "location": NaN,
+      "place": "31 km E of North Vanlaiphai, India",
+      "country": "MM",
+      "continent": "Asia",
+      "type": "earthquake",
+      "timeAdded": 0,
+      "timestamp": 0,
+      "locationInferred": 1,
+      "state": NaN,
+      "initialPosition": NaN,
+      "time_utc": "2020-07-09 08:58:12",
+      "time_mmt": "2020-07-09 15:28:12",
+      "state_region": "Chin",
+      "district": "Falam",
+      "township": "Falam",
+      "nearest_city": "Selawn",
+      "place_type": "village",
+      "distance_km": 2.5,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 17.926,
@@ -6270,7 +7000,9 @@
       "township": "Hpapun",
       "nearest_city": "Bwar Doe",
       "place_type": "village",
-      "distance_km": 5.5
+      "distance_km": 5.5,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 22.979,
@@ -6302,7 +7034,9 @@
       "township": "Taze",
       "nearest_city": "Ma Daing Kyin",
       "place_type": "village",
-      "distance_km": 1.6
+      "distance_km": 1.6,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 18.778,
@@ -6334,7 +7068,9 @@
       "township": "Mese",
       "nearest_city": "Nan Pin Lein",
       "place_type": "village",
-      "distance_km": 7.4
+      "distance_km": 7.4,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 24.1854,
@@ -6366,7 +7102,9 @@
       "township": "Tamu",
       "nearest_city": "Yae Nan",
       "place_type": "village",
-      "distance_km": 8.0
+      "distance_km": 8.0,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 19.371,
@@ -6398,7 +7136,9 @@
       "township": "Aunglan",
       "nearest_city": "Shwe Pan Taw Lay",
       "place_type": "village",
-      "distance_km": 2.2
+      "distance_km": 2.2,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 20.945,
@@ -6430,7 +7170,9 @@
       "township": "Monghpyak",
       "nearest_city": "Nar Hpet (1)",
       "place_type": "village",
-      "distance_km": 4.1
+      "distance_km": 4.1,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 23.32,
@@ -6462,7 +7204,9 @@
       "township": "Kalewa",
       "nearest_city": "Ohn Pin Su",
       "place_type": "village",
-      "distance_km": 1.3
+      "distance_km": 1.3,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 20.601,
@@ -6494,7 +7238,9 @@
       "township": "Tachileik",
       "nearest_city": "Kya Thar",
       "place_type": "village",
-      "distance_km": 3.0
+      "distance_km": 3.0,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 21.059,
@@ -6526,7 +7272,9 @@
       "township": "Kyaukpadaung",
       "nearest_city": "Saing Gaung",
       "place_type": "village",
-      "distance_km": 0.8
+      "distance_km": 0.8,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 24.65,
@@ -6558,7 +7306,9 @@
       "township": "Homalin",
       "nearest_city": "Bon Si",
       "place_type": "village",
-      "distance_km": 3.1
+      "distance_km": 3.1,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 24.0034,
@@ -6590,7 +7340,9 @@
       "township": "Mabein",
       "nearest_city": "U Yin Pu",
       "place_type": "village",
-      "distance_km": 4.1
+      "distance_km": 4.1,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 20.303,
@@ -6622,7 +7374,9 @@
       "township": "Mongpan",
       "nearest_city": "Nawng Hee",
       "place_type": "village",
-      "distance_km": 1.1
+      "distance_km": 1.1,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 24.14,
@@ -6654,7 +7408,9 @@
       "township": "Paungbyin",
       "nearest_city": "Ka Yar",
       "place_type": "village",
-      "distance_km": 1.0
+      "distance_km": 1.0,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 11.617,
@@ -6686,7 +7442,43 @@
       "township": NaN,
       "nearest_city": "Langaan",
       "place_type": "village",
-      "distance_km": 69.5
+      "distance_km": 69.5,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
+    },
+    {
+      "latitude": 23.1172,
+      "longitude": 93.3785,
+      "depth": 10.0,
+      "mag": 4.4,
+      "magType": "mb",
+      "nst": NaN,
+      "gap": 91.0,
+      "dmin": 0.514,
+      "rms": 0.41,
+      "net": "us",
+      "id": "us7000aq8x",
+      "updated": "2020-09-26T16:58:34.040Z",
+      "location": NaN,
+      "place": "32 km E of North Vanlaiphai, India",
+      "country": "MM",
+      "continent": "Asia",
+      "type": "earthquake",
+      "timeAdded": 0,
+      "timestamp": 0,
+      "locationInferred": 1,
+      "state": NaN,
+      "initialPosition": NaN,
+      "time_utc": "2020-07-17 10:26:38",
+      "time_mmt": "2020-07-17 16:56:38",
+      "state_region": "Chin",
+      "district": "Falam",
+      "township": "Falam",
+      "nearest_city": "Leilet",
+      "place_type": "village",
+      "distance_km": 0.4,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 23.31,
@@ -6718,7 +7510,9 @@
       "township": "Falam",
       "nearest_city": "Hmunluah",
       "place_type": "village",
-      "distance_km": 3.3
+      "distance_km": 3.3,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 21.8,
@@ -6750,7 +7544,9 @@
       "township": "Lawksawk",
       "nearest_city": "Hseng Hkawng",
       "place_type": "village",
-      "distance_km": 9.4
+      "distance_km": 9.4,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 21.33,
@@ -6782,7 +7578,9 @@
       "township": "Taungtha",
       "nearest_city": "Bein Nwe Kone",
       "place_type": "village",
-      "distance_km": 0.8
+      "distance_km": 0.8,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 21.2902,
@@ -6814,7 +7612,9 @@
       "township": "Taungtha",
       "nearest_city": "Kyauk Hpu",
       "place_type": "village",
-      "distance_km": 0.9
+      "distance_km": 0.9,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 24.98,
@@ -6846,7 +7646,9 @@
       "township": NaN,
       "nearest_city": "Gambal",
       "place_type": "village",
-      "distance_km": 8.0
+      "distance_km": 8.0,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 21.114,
@@ -6878,7 +7680,9 @@
       "township": "Monghpyak",
       "nearest_city": "Nam Ke",
       "place_type": "village",
-      "distance_km": 1.5
+      "distance_km": 1.5,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 24.69,
@@ -6910,7 +7714,9 @@
       "township": "Homalin",
       "nearest_city": "Zee Taw",
       "place_type": "village",
-      "distance_km": 3.4
+      "distance_km": 3.4,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 23.27,
@@ -6942,7 +7748,9 @@
       "township": "Tedim",
       "nearest_city": "Suangzang",
       "place_type": "village",
-      "distance_km": 3.4
+      "distance_km": 3.4,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 23.0401,
@@ -6974,7 +7782,9 @@
       "township": "Mingin",
       "nearest_city": "Ywar Ba",
       "place_type": "village",
-      "distance_km": 3.2
+      "distance_km": 3.2,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 25.09,
@@ -7006,7 +7816,9 @@
       "township": "Homalin",
       "nearest_city": "Nwe Naing",
       "place_type": "village",
-      "distance_km": 0.9
+      "distance_km": 0.9,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 24.56,
@@ -7038,7 +7850,9 @@
       "township": "Tamu",
       "nearest_city": "Tha Nan (San Pya)",
       "place_type": "village",
-      "distance_km": 3.8
+      "distance_km": 3.8,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 20.158,
@@ -7070,7 +7884,9 @@
       "township": "Mongpan",
       "nearest_city": "Nawng Lum",
       "place_type": "village",
-      "distance_km": 12.3
+      "distance_km": 12.3,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 20.8711,
@@ -7102,7 +7918,9 @@
       "township": "Nyaung-U",
       "nearest_city": "San Kan",
       "place_type": "village",
-      "distance_km": 1.6
+      "distance_km": 1.6,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 20.725,
@@ -7134,7 +7952,9 @@
       "township": "Kalaw",
       "nearest_city": "Heho",
       "place_type": "town",
-      "distance_km": 0.4
+      "distance_km": 0.4,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 20.761,
@@ -7166,7 +7986,9 @@
       "township": "Kalaw",
       "nearest_city": "Kan Htaunt",
       "place_type": "village",
-      "distance_km": 1.2
+      "distance_km": 1.2,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 17.003,
@@ -7198,7 +8020,9 @@
       "township": "Hlegu",
       "nearest_city": "Shwe Taung Pan",
       "place_type": "village",
-      "distance_km": 1.4
+      "distance_km": 1.4,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 20.588,
@@ -7230,7 +8054,9 @@
       "township": "Tachileik",
       "nearest_city": "Kya Hkar Bo",
       "place_type": "village",
-      "distance_km": 4.1
+      "distance_km": 4.1,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 15.512,
@@ -7262,7 +8088,9 @@
       "township": NaN,
       "nearest_city": "Oke Aw Lan",
       "place_type": "village",
-      "distance_km": 97.7
+      "distance_km": 97.7,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 20.642,
@@ -7294,7 +8122,9 @@
       "township": "Mongnai",
       "nearest_city": "Nawng Tawng",
       "place_type": "village",
-      "distance_km": 6.5
+      "distance_km": 6.5,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 20.841,
@@ -7326,7 +8156,9 @@
       "township": "Mongnai",
       "nearest_city": NaN,
       "place_type": "village",
-      "distance_km": 7.1
+      "distance_km": 7.1,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 20.441,
@@ -7358,7 +8190,9 @@
       "township": "Mongnai",
       "nearest_city": "Wan Hay",
       "place_type": "village",
-      "distance_km": 3.2
+      "distance_km": 3.2,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 20.735,
@@ -7390,7 +8224,9 @@
       "township": "Mongnai",
       "nearest_city": NaN,
       "place_type": "village",
-      "distance_km": 1.9
+      "distance_km": 1.9,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 20.517,
@@ -7422,7 +8258,9 @@
       "township": "Mongton",
       "nearest_city": "Pi Tar Nwet (1)",
       "place_type": "village",
-      "distance_km": 4.2
+      "distance_km": 4.2,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 20.468,
@@ -7454,7 +8292,9 @@
       "township": "Mongpan",
       "nearest_city": "Long Kyein",
       "place_type": "village",
-      "distance_km": 15.8
+      "distance_km": 15.8,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 20.183,
@@ -7486,7 +8326,9 @@
       "township": "Mongton",
       "nearest_city": "Ho Par See (Yae Htwet)",
       "place_type": "village",
-      "distance_km": 22.1
+      "distance_km": 22.1,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 20.621,
@@ -7518,7 +8360,9 @@
       "township": "Tachileik",
       "nearest_city": "Maw Shwe",
       "place_type": "village",
-      "distance_km": 1.1
+      "distance_km": 1.1,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 20.171,
@@ -7550,7 +8394,9 @@
       "township": "Langkho",
       "nearest_city": "Ti Nyu",
       "place_type": "village",
-      "distance_km": 5.8
+      "distance_km": 5.8,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 20.685,
@@ -7582,7 +8428,9 @@
       "township": "Tachileik",
       "nearest_city": "Yan Kin",
       "place_type": "village",
-      "distance_km": 0.4
+      "distance_km": 0.4,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 24.576,
@@ -7614,7 +8462,9 @@
       "township": "Homalin",
       "nearest_city": "Nan Par Hoke",
       "place_type": "village",
-      "distance_km": 8.4
+      "distance_km": 8.4,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 20.692,
@@ -7646,7 +8496,9 @@
       "township": "Chauk",
       "nearest_city": "Wun Lo",
       "place_type": "village",
-      "distance_km": 1.1
+      "distance_km": 1.1,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 20.683,
@@ -7678,7 +8530,9 @@
       "township": "Mongnai",
       "nearest_city": NaN,
       "place_type": "village",
-      "distance_km": 11.3
+      "distance_km": 11.3,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 22.9,
@@ -7710,7 +8564,9 @@
       "township": NaN,
       "nearest_city": "Leite",
       "place_type": "village",
-      "distance_km": 6.0
+      "distance_km": 6.0,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 24.57,
@@ -7742,7 +8598,9 @@
       "township": "Paungbyin",
       "nearest_city": "Tu Thi Tar",
       "place_type": "village",
-      "distance_km": 1.7
+      "distance_km": 1.7,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 19.462,
@@ -7774,7 +8632,9 @@
       "township": "Pekon",
       "nearest_city": "Thar Auk",
       "place_type": "village",
-      "distance_km": 1.3
+      "distance_km": 1.3,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 20.056,
@@ -7806,7 +8666,9 @@
       "township": "Mawkmai",
       "nearest_city": "Hsawng Kye",
       "place_type": "village",
-      "distance_km": 10.3
+      "distance_km": 10.3,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 19.024,
@@ -7838,7 +8700,9 @@
       "township": "Bawlake",
       "nearest_city": "Ho Tar",
       "place_type": "village",
-      "distance_km": 16.5
+      "distance_km": 16.5,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 19.795,
@@ -7870,7 +8734,9 @@
       "township": "Lewe",
       "nearest_city": "Doe Nwe Lay",
       "place_type": "village",
-      "distance_km": 1.5
+      "distance_km": 1.5,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 21.109,
@@ -7902,7 +8768,9 @@
       "township": "Kengtung",
       "nearest_city": "Nang Pauk",
       "place_type": "village",
-      "distance_km": 4.5
+      "distance_km": 4.5,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 18.614,
@@ -7934,7 +8802,9 @@
       "township": "Oktwin",
       "nearest_city": "Nyaung Chay Htauk",
       "place_type": "village",
-      "distance_km": 0.4
+      "distance_km": 0.4,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 20.759,
@@ -7966,7 +8836,9 @@
       "township": "Nansang",
       "nearest_city": "Loi Aing",
       "place_type": "village",
-      "distance_km": 6.2
+      "distance_km": 6.2,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 22.98,
@@ -7998,7 +8870,9 @@
       "township": "Kale",
       "nearest_city": "Har Khar",
       "place_type": "village",
-      "distance_km": 1.5
+      "distance_km": 1.5,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 26.12,
@@ -8030,7 +8904,9 @@
       "township": "Hkamti",
       "nearest_city": "Hat Ti",
       "place_type": "village",
-      "distance_km": 1.2
+      "distance_km": 1.2,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 25.2722,
@@ -8062,7 +8938,9 @@
       "township": "Waingmaw",
       "nearest_city": "San Pai",
       "place_type": "village",
-      "distance_km": 7.3
+      "distance_km": 7.3,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 20.62,
@@ -8094,7 +8972,9 @@
       "township": "Mongnai",
       "nearest_city": "Wan Nar",
       "place_type": "village",
-      "distance_km": 7.7
+      "distance_km": 7.7,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 23.186,
@@ -8126,7 +9006,9 @@
       "township": "Hopang",
       "nearest_city": "Pang Hkaw",
       "place_type": "village",
-      "distance_km": 6.4
+      "distance_km": 6.4,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 18.413,
@@ -8158,7 +9040,9 @@
       "township": "Kyauktaga",
       "nearest_city": "Sar Byin Village",
       "place_type": "village",
-      "distance_km": 19.8
+      "distance_km": 19.8,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 18.061,
@@ -8190,7 +9074,9 @@
       "township": "Myanaung",
       "nearest_city": "Kone Ma Gyi",
       "place_type": "village",
-      "distance_km": 1.1
+      "distance_km": 1.1,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 23.0,
@@ -8222,7 +9108,9 @@
       "township": "Thantlang",
       "nearest_city": "Zaangtlang B",
       "place_type": "village",
-      "distance_km": 3.7
+      "distance_km": 3.7,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 19.747,
@@ -8254,7 +9142,9 @@
       "township": "Langkho",
       "nearest_city": "Ho-mong",
       "place_type": "town",
-      "distance_km": 6.2
+      "distance_km": 6.2,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 15.46,
@@ -8286,7 +9176,9 @@
       "township": "Kyainseikgyi",
       "nearest_city": "Ah Pa Lon",
       "place_type": "village",
-      "distance_km": 3.6
+      "distance_km": 3.6,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 24.8788,
@@ -8318,7 +9210,9 @@
       "township": "Homalin",
       "nearest_city": "Laung Hpaung",
       "place_type": "village",
-      "distance_km": 3.8
+      "distance_km": 3.8,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 26.37,
@@ -8350,7 +9244,43 @@
       "township": "Tanai",
       "nearest_city": NaN,
       "place_type": "village",
-      "distance_km": 3.2
+      "distance_km": 3.2,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
+    },
+    {
+      "latitude": 22.278,
+      "longitude": 95.016,
+      "depth": 76.13,
+      "mag": 4.3,
+      "magType": "mb",
+      "nst": NaN,
+      "gap": 151.0,
+      "dmin": 1.359,
+      "rms": 0.82,
+      "net": "us",
+      "id": "us7000bhu5",
+      "updated": "2020-11-07T18:48:52.040Z",
+      "location": NaN,
+      "place": "22 km NNW of Monywa, Myanmar",
+      "country": "MM",
+      "continent": "Asia",
+      "type": "earthquake",
+      "timeAdded": 0,
+      "timestamp": 0,
+      "locationInferred": 1,
+      "state": NaN,
+      "initialPosition": NaN,
+      "time_utc": "2020-09-01 06:39:06",
+      "time_mmt": "2020-09-01 13:09:06",
+      "state_region": "Sagaing",
+      "district": "Yinmarbin",
+      "township": "Kani",
+      "nearest_city": "Nat Lar Poet Taung",
+      "place_type": "village",
+      "distance_km": 0.5,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 24.4949,
@@ -8382,7 +9312,9 @@
       "township": "Tamu",
       "nearest_city": "Tone Kyaw",
       "place_type": "village",
-      "distance_km": 1.6
+      "distance_km": 1.6,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 21.267,
@@ -8414,7 +9346,9 @@
       "township": "Kengtung",
       "nearest_city": "Pang Yawng",
       "place_type": "village",
-      "distance_km": 1.5
+      "distance_km": 1.5,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 26.47,
@@ -8446,7 +9380,9 @@
       "township": "Hkamti",
       "nearest_city": "Hansin",
       "place_type": "village",
-      "distance_km": 7.7
+      "distance_km": 7.7,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 21.94,
@@ -8478,7 +9414,9 @@
       "township": "Gangaw",
       "nearest_city": "ရွှေပင်",
       "place_type": "village",
-      "distance_km": 1.8
+      "distance_km": 1.8,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 16.554,
@@ -8510,7 +9448,9 @@
       "township": "Myawaddy",
       "nearest_city": "Ah Htet Kwin Ka Lay",
       "place_type": "village",
-      "distance_km": 6.6
+      "distance_km": 6.6,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 21.603,
@@ -8542,7 +9482,9 @@
       "township": "Mongyawng",
       "nearest_city": "Hpar Lawng",
       "place_type": "village",
-      "distance_km": 0.6
+      "distance_km": 0.6,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 23.9908,
@@ -8574,7 +9516,9 @@
       "township": "Paungbyin",
       "nearest_city": "Tun Nein",
       "place_type": "village",
-      "distance_km": 2.7
+      "distance_km": 2.7,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 24.77,
@@ -8606,7 +9550,9 @@
       "township": "Mohnyin",
       "nearest_city": "Khaung Tone Si",
       "place_type": "village",
-      "distance_km": 12.3
+      "distance_km": 12.3,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 16.58,
@@ -8638,7 +9584,9 @@
       "township": "Myawaddy",
       "nearest_city": "Ya Thayt Gu",
       "place_type": "village",
-      "distance_km": 1.2
+      "distance_km": 1.2,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 20.451,
@@ -8670,7 +9618,9 @@
       "township": "Langkho",
       "nearest_city": "Pang Pawng",
       "place_type": "village",
-      "distance_km": 6.7
+      "distance_km": 6.7,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 15.765,
@@ -8702,7 +9652,9 @@
       "township": NaN,
       "nearest_city": "Oke Aw Lan",
       "place_type": "village",
-      "distance_km": 69.7
+      "distance_km": 69.7,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 16.061,
@@ -8734,7 +9686,9 @@
       "township": NaN,
       "nearest_city": "Htan Chauk Pin",
       "place_type": "village",
-      "distance_km": 51.0
+      "distance_km": 51.0,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 20.058,
@@ -8766,7 +9720,9 @@
       "township": "Mongpan",
       "nearest_city": "Mong Hta",
       "place_type": "village",
-      "distance_km": 24.2
+      "distance_km": 24.2,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 18.197,
@@ -8798,7 +9754,9 @@
       "township": "Kyaukkyi",
       "nearest_city": "Baw Ka Htar",
       "place_type": "village",
-      "distance_km": 3.2
+      "distance_km": 3.2,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 25.38,
@@ -8830,7 +9788,9 @@
       "township": "Homalin",
       "nearest_city": "Tawai",
       "place_type": "village",
-      "distance_km": 3.9
+      "distance_km": 3.9,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 20.195,
@@ -8862,7 +9822,9 @@
       "township": "Monghsat",
       "nearest_city": "Hway Hket",
       "place_type": "village",
-      "distance_km": 4.3
+      "distance_km": 4.3,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 23.41,
@@ -8894,7 +9856,9 @@
       "township": "Kalewa",
       "nearest_city": "Hin Tin",
       "place_type": "village",
-      "distance_km": 3.8
+      "distance_km": 3.8,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 16.571,
@@ -8926,7 +9890,9 @@
       "township": "Myawaddy",
       "nearest_city": "Ya Thayt Gu",
       "place_type": "village",
-      "distance_km": 4.2
+      "distance_km": 4.2,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 23.0,
@@ -8958,7 +9924,9 @@
       "township": "Falam",
       "nearest_city": "Thanghluang (Htang Hluang)",
       "place_type": "village",
-      "distance_km": 0.7
+      "distance_km": 0.7,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 20.892,
@@ -8990,7 +9958,9 @@
       "township": "Nansang",
       "nearest_city": "Keng Hkam",
       "place_type": "village",
-      "distance_km": 5.7
+      "distance_km": 5.7,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 24.33,
@@ -9022,7 +9992,9 @@
       "township": "Pinlebu",
       "nearest_city": "Hnone Ton",
       "place_type": "village",
-      "distance_km": 4.0
+      "distance_km": 4.0,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 15.409,
@@ -9054,7 +10026,9 @@
       "township": NaN,
       "nearest_city": "Khat Tar Kyun",
       "place_type": "village",
-      "distance_km": 34.0
+      "distance_km": 34.0,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 20.956,
@@ -9086,7 +10060,9 @@
       "township": "Mongping",
       "nearest_city": "Loi Lat Hsar",
       "place_type": "village",
-      "distance_km": 1.7
+      "distance_km": 1.7,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 20.69,
@@ -9118,7 +10094,9 @@
       "township": "Salin",
       "nearest_city": "Kin Mun Chon",
       "place_type": "village",
-      "distance_km": 2.5
+      "distance_km": 2.5,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 21.072,
@@ -9150,7 +10128,9 @@
       "township": "Laihka",
       "nearest_city": "Nam Ton",
       "place_type": "village",
-      "distance_km": 1.8
+      "distance_km": 1.8,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 20.155,
@@ -9182,7 +10162,43 @@
       "township": "Langkho",
       "nearest_city": "Ti Long",
       "place_type": "village",
-      "distance_km": 3.3
+      "distance_km": 3.3,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
+    },
+    {
+      "latitude": 23.5477,
+      "longitude": 94.4335,
+      "depth": 74.11,
+      "mag": 4.1,
+      "magType": "mb",
+      "nst": NaN,
+      "gap": 130.0,
+      "dmin": 0.689,
+      "rms": 1.02,
+      "net": "us",
+      "id": "us6000c725",
+      "updated": "2020-12-12T22:28:49.040Z",
+      "location": NaN,
+      "place": "10 km SSE of Mawlaik, Myanmar",
+      "country": "MM",
+      "continent": "Asia",
+      "type": "earthquake",
+      "timeAdded": 0,
+      "timestamp": 0,
+      "locationInferred": 1,
+      "state": NaN,
+      "initialPosition": NaN,
+      "time_utc": "2020-10-05 12:08:40",
+      "time_mmt": "2020-10-05 18:38:40",
+      "state_region": "Sagaing",
+      "district": "Mawlaik",
+      "township": "Mawlaik",
+      "nearest_city": "Inn Ta Paung",
+      "place_type": "village",
+      "distance_km": 0.9,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 20.58,
@@ -9214,7 +10230,9 @@
       "township": "Monghsat",
       "nearest_city": "Nar Yang (2)",
       "place_type": "village",
-      "distance_km": 0.4
+      "distance_km": 0.4,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 20.577,
@@ -9246,7 +10264,9 @@
       "township": "Monghsat",
       "nearest_city": "Nar Ma",
       "place_type": "village",
-      "distance_km": 2.1
+      "distance_km": 2.1,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 20.704,
@@ -9278,7 +10298,9 @@
       "township": "Monghsat",
       "nearest_city": "Shu Khin Thar (1)",
       "place_type": "village",
-      "distance_km": 2.9
+      "distance_km": 2.9,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 25.9097,
@@ -9310,7 +10332,9 @@
       "township": "Hpakant",
       "nearest_city": "Lawt Jar",
       "place_type": "village",
-      "distance_km": 14.8
+      "distance_km": 14.8,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 24.62,
@@ -9342,7 +10366,9 @@
       "township": NaN,
       "nearest_city": "Skipe",
       "place_type": "village",
-      "distance_km": 2.4
+      "distance_km": 2.4,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 25.32,
@@ -9374,7 +10400,9 @@
       "township": "Waingmaw",
       "nearest_city": "Nawng Si Paw",
       "place_type": "village",
-      "distance_km": 2.5
+      "distance_km": 2.5,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 27.82,
@@ -9406,7 +10434,9 @@
       "township": "Puta-O",
       "nearest_city": "Ma Li Rein",
       "place_type": "village",
-      "distance_km": 27.8
+      "distance_km": 27.8,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 21.408,
@@ -9438,7 +10468,9 @@
       "township": "Myingyan",
       "nearest_city": "Lint Gyi (South)",
       "place_type": "village",
-      "distance_km": 0.3
+      "distance_km": 0.3,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 25.13,
@@ -9470,7 +10502,9 @@
       "township": "Homalin",
       "nearest_city": "Tee Dat",
       "place_type": "village",
-      "distance_km": 5.6
+      "distance_km": 5.6,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 23.24,
@@ -9502,7 +10536,9 @@
       "township": "Tedim",
       "nearest_city": "Theizang",
       "place_type": "village",
-      "distance_km": 4.4
+      "distance_km": 4.4,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 20.788,
@@ -9534,7 +10570,9 @@
       "township": "Tachileik",
       "nearest_city": "Nar Khon",
       "place_type": "village",
-      "distance_km": 3.2
+      "distance_km": 3.2,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 20.663,
@@ -9566,7 +10604,9 @@
       "township": "Tachileik",
       "nearest_city": "Wan Kawng (Lar Hu)",
       "place_type": "village",
-      "distance_km": 1.6
+      "distance_km": 1.6,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 18.1,
@@ -9598,7 +10638,9 @@
       "township": "Hpapun",
       "nearest_city": "Hto Hpoe Par De",
       "place_type": "village",
-      "distance_km": 4.4
+      "distance_km": 4.4,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 15.329,
@@ -9630,7 +10672,9 @@
       "township": NaN,
       "nearest_city": "Kwin Pauk",
       "place_type": "village",
-      "distance_km": 47.8
+      "distance_km": 47.8,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 20.505,
@@ -9662,7 +10706,9 @@
       "township": "Yamethin",
       "nearest_city": "Chaung Chauk",
       "place_type": "village",
-      "distance_km": 5.9
+      "distance_km": 5.9,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 20.699,
@@ -9694,7 +10740,9 @@
       "township": "Tachileik",
       "nearest_city": "Aung Hlaing Thin (Tar Pong)",
       "place_type": "village",
-      "distance_km": 0.1
+      "distance_km": 0.1,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 19.812,
@@ -9726,7 +10774,9 @@
       "township": "Poke Ba Thi Ri",
       "nearest_city": "Ywar Taw (North)",
       "place_type": "village",
-      "distance_km": 1.2
+      "distance_km": 1.2,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 19.91,
@@ -9758,7 +10808,43 @@
       "township": "Oke Ta Ra Thi Ri",
       "nearest_city": "Zaw Gyi Twin",
       "place_type": "village",
-      "distance_km": 4.7
+      "distance_km": 4.7,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
+    },
+    {
+      "latitude": 27.2257,
+      "longitude": 96.1444,
+      "depth": 57.98,
+      "mag": 4.0,
+      "magType": "mb",
+      "nst": NaN,
+      "gap": 45.0,
+      "dmin": 3.415,
+      "rms": 0.74,
+      "net": "us",
+      "id": "us6000caa9",
+      "updated": "2020-12-29T23:08:05.040Z",
+      "location": NaN,
+      "place": "47 km E of Margherita, India",
+      "country": "MM",
+      "continent": "Asia",
+      "type": "earthquake",
+      "timeAdded": 0,
+      "timestamp": 0,
+      "locationInferred": 1,
+      "state": NaN,
+      "initialPosition": NaN,
+      "time_utc": "2020-10-20 19:55:49",
+      "time_mmt": "2020-10-21 02:25:49",
+      "state_region": "Sagaing",
+      "district": "Hkamti",
+      "township": "Nanyun",
+      "nearest_city": "Thaho (1)",
+      "place_type": "village",
+      "distance_km": 1.4,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 23.31,
@@ -9790,7 +10876,9 @@
       "township": "Tedim",
       "nearest_city": "Lunmual",
       "place_type": "village",
-      "distance_km": 1.1
+      "distance_km": 1.1,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 18.167,
@@ -9822,7 +10910,9 @@
       "township": "Hpapun",
       "nearest_city": "Kyoe Kho Doe",
       "place_type": "village",
-      "distance_km": 10.1
+      "distance_km": 10.1,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 21.722,
@@ -9854,7 +10944,9 @@
       "township": "Monghsu",
       "nearest_city": "Pang Hkan",
       "place_type": "village",
-      "distance_km": 2.3
+      "distance_km": 2.3,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 26.48,
@@ -9886,7 +10978,9 @@
       "township": "Lahe",
       "nearest_city": "Yengchung",
       "place_type": "village",
-      "distance_km": 5.1
+      "distance_km": 5.1,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 20.684,
@@ -9918,7 +11012,9 @@
       "township": "Mongnai",
       "nearest_city": "Nawng Yar Hseng",
       "place_type": "village",
-      "distance_km": 10.5
+      "distance_km": 10.5,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 20.937,
@@ -9950,7 +11046,9 @@
       "township": "Monghpyak",
       "nearest_city": "Mun Kar Kyawng",
       "place_type": "village",
-      "distance_km": 3.1
+      "distance_km": 3.1,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 20.271,
@@ -9982,7 +11080,9 @@
       "township": "Pinlaung",
       "nearest_city": "Mway Pyin Kyawng Nar",
       "place_type": "village",
-      "distance_km": 1.1
+      "distance_km": 1.1,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 20.43,
@@ -10014,7 +11114,9 @@
       "township": "Mongpan",
       "nearest_city": "Nar Law",
       "place_type": "village",
-      "distance_km": 13.6
+      "distance_km": 13.6,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 20.609,
@@ -10046,7 +11148,9 @@
       "township": "Taunggyi",
       "nearest_city": "Mong Long",
       "place_type": "village",
-      "distance_km": 3.0
+      "distance_km": 3.0,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 20.299,
@@ -10078,7 +11182,9 @@
       "township": "Taunggyi",
       "nearest_city": "Hti Tai",
       "place_type": "village",
-      "distance_km": 2.9
+      "distance_km": 2.9,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 20.521,
@@ -10110,7 +11216,9 @@
       "township": "Mongton",
       "nearest_city": "Ae Wa",
       "place_type": "village",
-      "distance_km": 5.6
+      "distance_km": 5.6,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 20.403,
@@ -10142,7 +11250,9 @@
       "township": "Nyaungshwe",
       "nearest_city": "Pa Oht",
       "place_type": "village",
-      "distance_km": 1.3
+      "distance_km": 1.3,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 21.418,
@@ -10174,7 +11284,9 @@
       "township": "Mongyawng",
       "nearest_city": "Wan Long",
       "place_type": "village",
-      "distance_km": 6.9
+      "distance_km": 6.9,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 22.93,
@@ -10206,7 +11318,9 @@
       "township": "Thabeikkyin",
       "nearest_city": "Ka Beit Gyi",
       "place_type": "village",
-      "distance_km": 1.9
+      "distance_km": 1.9,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 23.27,
@@ -10238,7 +11352,9 @@
       "township": "Kalewa",
       "nearest_city": "Thet Kei Kyin",
       "place_type": "village",
-      "distance_km": 7.4
+      "distance_km": 7.4,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 19.41,
@@ -10270,7 +11386,9 @@
       "township": "Aunglan",
       "nearest_city": "Ta La Hpar",
       "place_type": "village",
-      "distance_km": 1.7
+      "distance_km": 1.7,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 21.373,
@@ -10302,7 +11420,9 @@
       "township": "Mongyawng",
       "nearest_city": "အားဆောင် 阿桑",
       "place_type": "village",
-      "distance_km": 3.7
+      "distance_km": 3.7,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 21.93,
@@ -10334,7 +11454,9 @@
       "township": "Kyethi",
       "nearest_city": "Wan Wa Ywar Ma",
       "place_type": "village",
-      "distance_km": 0.4
+      "distance_km": 0.4,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 20.628,
@@ -10366,7 +11488,9 @@
       "township": "Tachileik",
       "nearest_city": "Nar Aun",
       "place_type": "village",
-      "distance_km": 3.0
+      "distance_km": 3.0,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 20.462,
@@ -10398,7 +11522,9 @@
       "township": "Nyaungshwe",
       "nearest_city": "Myaung Son Lel Pyin",
       "place_type": "village",
-      "distance_km": 0.3
+      "distance_km": 0.3,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 20.393,
@@ -10430,7 +11556,9 @@
       "township": "Nyaungshwe",
       "nearest_city": "Pin Hkam",
       "place_type": "village",
-      "distance_km": 1.2
+      "distance_km": 1.2,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 22.622,
@@ -10462,7 +11590,9 @@
       "township": "Singu",
       "nearest_city": "Pyin Chaung",
       "place_type": "village",
-      "distance_km": 5.4
+      "distance_km": 5.4,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 25.2,
@@ -10494,7 +11624,9 @@
       "township": "Lay Shi",
       "nearest_city": "Heinkut",
       "place_type": "village",
-      "distance_km": 4.6
+      "distance_km": 4.6,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 20.667,
@@ -10526,7 +11658,9 @@
       "township": "Nyaungshwe",
       "nearest_city": "Loi Kin",
       "place_type": "village",
-      "distance_km": 2.5
+      "distance_km": 2.5,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 20.352,
@@ -10558,7 +11692,9 @@
       "township": "Nyaungshwe",
       "nearest_city": "Bang Kan",
       "place_type": "village",
-      "distance_km": 0.5
+      "distance_km": 0.5,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 23.6209,
@@ -10590,7 +11726,9 @@
       "township": "Kyunhla",
       "nearest_city": "Khaung Taw",
       "place_type": "village",
-      "distance_km": 1.2
+      "distance_km": 1.2,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 23.85,
@@ -10622,7 +11760,9 @@
       "township": "Mawlaik",
       "nearest_city": "Tha Yet Kone",
       "place_type": "village",
-      "distance_km": 2.3
+      "distance_km": 2.3,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 20.226,
@@ -10654,7 +11794,9 @@
       "township": "Yamethin",
       "nearest_city": "Sat Toe Pauk",
       "place_type": "village",
-      "distance_km": 1.4
+      "distance_km": 1.4,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 25.123,
@@ -10686,7 +11828,9 @@
       "township": "Mohnyin",
       "nearest_city": "Nam Hpawng Sin",
       "place_type": "village",
-      "distance_km": 1.9
+      "distance_km": 1.9,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 20.604,
@@ -10718,7 +11862,9 @@
       "township": "Monghsat",
       "nearest_city": "Pong Tat (2)",
       "place_type": "village",
-      "distance_km": 2.8
+      "distance_km": 2.8,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 16.827,
@@ -10750,7 +11896,9 @@
       "township": "Myawaddy",
       "nearest_city": "Htee Kaw Htaw",
       "place_type": "village",
-      "distance_km": 3.6
+      "distance_km": 3.6,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 20.677,
@@ -10782,7 +11930,43 @@
       "township": "Tachileik",
       "nearest_city": "Yan Kin (2)",
       "place_type": "village",
-      "distance_km": 0.4
+      "distance_km": 0.4,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
+    },
+    {
+      "latitude": 22.7939,
+      "longitude": 94.4538,
+      "depth": 104.48,
+      "mag": 4.5,
+      "magType": "mb",
+      "nst": NaN,
+      "gap": 135.0,
+      "dmin": 0.803,
+      "rms": 0.55,
+      "net": "us",
+      "id": "us7000ceh0",
+      "updated": "2021-01-23T22:25:46.040Z",
+      "location": NaN,
+      "place": "80 km E of Falam, Myanmar",
+      "country": "MM",
+      "continent": "Asia",
+      "type": "earthquake",
+      "timeAdded": 0,
+      "timestamp": 0,
+      "locationInferred": 1,
+      "state": NaN,
+      "initialPosition": NaN,
+      "time_utc": "2020-11-10 04:45:39",
+      "time_mmt": "2020-11-10 11:15:39",
+      "state_region": "Sagaing",
+      "district": "Kale",
+      "township": "Mingin",
+      "nearest_city": "Ku Le (West)",
+      "place_type": "village",
+      "distance_km": 2.7,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 23.88,
@@ -10814,7 +11998,9 @@
       "township": "Mawlaik",
       "nearest_city": "Yu Wa",
       "place_type": "village",
-      "distance_km": 1.7
+      "distance_km": 1.7,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 20.462,
@@ -10846,7 +12032,9 @@
       "township": "Tachileik",
       "nearest_city": "Par Tawng",
       "place_type": "village",
-      "distance_km": 0.7
+      "distance_km": 0.7,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 21.214,
@@ -10878,7 +12066,9 @@
       "township": "Kengtung",
       "nearest_city": "Ho Lat (3)",
       "place_type": "village",
-      "distance_km": 0.4
+      "distance_km": 0.4,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 23.6006,
@@ -10910,7 +12100,9 @@
       "township": "Mawlaik",
       "nearest_city": "Kyoke Thar",
       "place_type": "village",
-      "distance_km": 3.1
+      "distance_km": 3.1,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 14.77,
@@ -10942,7 +12134,9 @@
       "township": NaN,
       "nearest_city": "Kyauk Hta Yan",
       "place_type": "village",
-      "distance_km": 118.8
+      "distance_km": 118.8,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 21.252,
@@ -10974,7 +12168,9 @@
       "township": "Mongping",
       "nearest_city": "Kawng Pyet (2)",
       "place_type": "village",
-      "distance_km": 1.6
+      "distance_km": 1.6,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 24.98,
@@ -11006,7 +12202,9 @@
       "township": "Homalin",
       "nearest_city": "Khaw Kyu Wa",
       "place_type": "village",
-      "distance_km": 1.5
+      "distance_km": 1.5,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 22.26,
@@ -11038,7 +12236,9 @@
       "township": "Gangaw",
       "nearest_city": "Kyun Dat",
       "place_type": "village",
-      "distance_km": 1.6
+      "distance_km": 1.6,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 20.343,
@@ -11070,7 +12270,9 @@
       "township": "Langkho",
       "nearest_city": "Pang Pawng",
       "place_type": "village",
-      "distance_km": 7.9
+      "distance_km": 7.9,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 23.252,
@@ -11102,7 +12304,9 @@
       "township": "Hseni",
       "nearest_city": "Pang Hkam",
       "place_type": "village",
-      "distance_km": 5.6
+      "distance_km": 5.6,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 21.213,
@@ -11134,7 +12338,9 @@
       "township": "Kengtung",
       "nearest_city": "Kaw Hpang Pang",
       "place_type": "village",
-      "distance_km": 0.5
+      "distance_km": 0.5,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 21.599,
@@ -11166,7 +12372,9 @@
       "township": "Mongkhet",
       "nearest_city": "Wan Mai Pin Sar",
       "place_type": "village",
-      "distance_km": 1.8
+      "distance_km": 1.8,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 21.561,
@@ -11198,7 +12406,9 @@
       "township": "Mongping",
       "nearest_city": "Nam Pwe",
       "place_type": "village",
-      "distance_km": 1.1
+      "distance_km": 1.1,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 21.801,
@@ -11230,7 +12440,9 @@
       "township": "Matupi",
       "nearest_city": "Tingsi",
       "place_type": "village",
-      "distance_km": 3.2
+      "distance_km": 3.2,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 22.19,
@@ -11262,7 +12474,9 @@
       "township": "Kani",
       "nearest_city": "Kant That",
       "place_type": "village",
-      "distance_km": 13.8
+      "distance_km": 13.8,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 24.98,
@@ -11294,7 +12508,9 @@
       "township": "Homalin",
       "nearest_city": "Khaw Kyu Wa",
       "place_type": "village",
-      "distance_km": 1.5
+      "distance_km": 1.5,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 26.54,
@@ -11326,7 +12542,9 @@
       "township": "Tanai",
       "nearest_city": "Shin Long Gar",
       "place_type": "village",
-      "distance_km": 4.2
+      "distance_km": 4.2,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 17.018,
@@ -11358,7 +12576,9 @@
       "township": "Myawaddy",
       "nearest_city": "Ta Moe Khee Ta",
       "place_type": "village",
-      "distance_km": 2.4
+      "distance_km": 2.4,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 20.712,
@@ -11390,7 +12610,9 @@
       "township": "Tachileik",
       "nearest_city": "Tar Kyant",
       "place_type": "village",
-      "distance_km": 1.3
+      "distance_km": 1.3,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 23.0402,
@@ -11422,7 +12644,9 @@
       "township": "Kale",
       "nearest_city": "Sa Khan Gyi",
       "place_type": "village",
-      "distance_km": 9.0
+      "distance_km": 9.0,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 18.588,
@@ -11454,7 +12678,9 @@
       "township": "Mese",
       "nearest_city": "Ho Gyit",
       "place_type": "village",
-      "distance_km": 9.6
+      "distance_km": 9.6,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 26.88,
@@ -11486,7 +12712,9 @@
       "township": "Nanyun",
       "nearest_city": "Nanyun",
       "place_type": "town",
-      "distance_km": 11.2
+      "distance_km": 11.2,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 21.121,
@@ -11518,7 +12746,9 @@
       "township": "Mahlaing",
       "nearest_city": "Gaung Say Kan",
       "place_type": "village",
-      "distance_km": 0.5
+      "distance_km": 0.5,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 21.276,
@@ -11550,7 +12780,9 @@
       "township": "Kengtung",
       "nearest_city": "Hpar Ta",
       "place_type": "village",
-      "distance_km": 1.9
+      "distance_km": 1.9,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 24.9389,
@@ -11582,7 +12814,9 @@
       "township": "Homalin",
       "nearest_city": "Hway Hpa Lar",
       "place_type": "village",
-      "distance_km": 3.4
+      "distance_km": 3.4,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 20.1,
@@ -11614,7 +12848,9 @@
       "township": "Langkho",
       "nearest_city": "San Pu",
       "place_type": "village",
-      "distance_km": 7.7
+      "distance_km": 7.7,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 20.716,
@@ -11646,7 +12882,43 @@
       "township": "Tachileik",
       "nearest_city": "Ho Nar",
       "place_type": "village",
-      "distance_km": 1.4
+      "distance_km": 1.4,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
+    },
+    {
+      "latitude": 22.0856,
+      "longitude": 94.6654,
+      "depth": 112.46,
+      "mag": 4.1,
+      "magType": "mb",
+      "nst": NaN,
+      "gap": 173.0,
+      "dmin": 2.16,
+      "rms": 0.73,
+      "net": "us",
+      "id": "us6000d26s",
+      "updated": "2021-02-27T23:23:55.040Z",
+      "location": NaN,
+      "place": "48 km W of Monywa, Myanmar",
+      "country": "MM",
+      "continent": "Asia",
+      "type": "earthquake",
+      "timeAdded": 0,
+      "timestamp": 0,
+      "locationInferred": 1,
+      "state": NaN,
+      "initialPosition": NaN,
+      "time_utc": "2020-12-19 06:22:47",
+      "time_mmt": "2020-12-19 12:52:47",
+      "state_region": "Sagaing",
+      "district": "Yinmarbin",
+      "township": "Pale",
+      "nearest_city": "Kan Thar",
+      "place_type": "village",
+      "distance_km": 2.0,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 20.099,
@@ -11678,7 +12950,9 @@
       "township": "Hsihseng",
       "nearest_city": "Hti Neit (East)",
       "place_type": "village",
-      "distance_km": 0.6
+      "distance_km": 0.6,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 20.004,
@@ -11710,7 +12984,9 @@
       "township": "Hsihseng",
       "nearest_city": "Tat Tan (2)",
       "place_type": "village",
-      "distance_km": 1.3
+      "distance_km": 1.3,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 19.946,
@@ -11742,7 +13018,9 @@
       "township": "Loikaw",
       "nearest_city": "Thar Yu",
       "place_type": "village",
-      "distance_km": 4.1
+      "distance_km": 4.1,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 20.324,
@@ -11774,7 +13052,9 @@
       "township": "Magway",
       "nearest_city": "Tha Put Kone",
       "place_type": "village",
-      "distance_km": 1.4
+      "distance_km": 1.4,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 22.98,
@@ -11806,7 +13086,9 @@
       "township": "Falam",
       "nearest_city": "Tlangphai",
       "place_type": "village",
-      "distance_km": 1.1
+      "distance_km": 1.1,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 22.138,
@@ -11838,7 +13120,9 @@
       "township": "Mongyang",
       "nearest_city": "四一八乡",
       "place_type": "village",
-      "distance_km": 3.8
+      "distance_km": 3.8,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 21.085,
@@ -11870,7 +13154,9 @@
       "township": "Mahlaing",
       "nearest_city": "Khun Hnit Chet",
       "place_type": "village",
-      "distance_km": 0.8
+      "distance_km": 0.8,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 22.735,
@@ -11902,7 +13188,9 @@
       "township": "Narphan",
       "nearest_city": "永娃",
       "place_type": "village",
-      "distance_km": 2.5
+      "distance_km": 2.5,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 25.5546,
@@ -11934,7 +13222,9 @@
       "township": "Hkamti",
       "nearest_city": "Mauk Kha Lauk",
       "place_type": "village",
-      "distance_km": 8.4
+      "distance_km": 8.4,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 14.924,
@@ -11966,7 +13256,9 @@
       "township": NaN,
       "nearest_city": "Ban Nam Phu",
       "place_type": "village",
-      "distance_km": 10.3
+      "distance_km": 10.3,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 27.17,
@@ -11998,7 +13290,9 @@
       "township": "Nanyun",
       "nearest_city": NaN,
       "place_type": "village",
-      "distance_km": 2.0
+      "distance_km": 2.0,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 24.51,
@@ -12030,7 +13324,9 @@
       "township": "Paungbyin",
       "nearest_city": "Pe Khwin",
       "place_type": "village",
-      "distance_km": 2.3
+      "distance_km": 2.3,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 25.64,
@@ -12062,7 +13358,9 @@
       "township": "Hpakant",
       "nearest_city": "Man Pang",
       "place_type": "village",
-      "distance_km": 2.4
+      "distance_km": 2.4,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 25.1117,
@@ -12094,7 +13392,9 @@
       "township": "Homalin",
       "nearest_city": "Pet Ka Lar",
       "place_type": "village",
-      "distance_km": 2.0
+      "distance_km": 2.0,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 25.69,
@@ -12126,7 +13426,9 @@
       "township": "Hpakant",
       "nearest_city": "Sa Sein",
       "place_type": "village",
-      "distance_km": 3.5
+      "distance_km": 3.5,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 25.47,
@@ -12158,7 +13460,9 @@
       "township": "Hpakant",
       "nearest_city": "Hway Hkar",
       "place_type": "village",
-      "distance_km": 2.1
+      "distance_km": 2.1,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 26.06,
@@ -12190,7 +13494,9 @@
       "township": "Lahe",
       "nearest_city": "Arjain",
       "place_type": "village",
-      "distance_km": 0.9
+      "distance_km": 0.9,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 23.027,
@@ -12222,7 +13528,9 @@
       "township": "Pangwaun",
       "nearest_city": "杨莫",
       "place_type": "village",
-      "distance_km": 1.2
+      "distance_km": 1.2,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 22.46,
@@ -12254,7 +13562,9 @@
       "township": "Mongyai",
       "nearest_city": "Loke Tawng",
       "place_type": "village",
-      "distance_km": 3.0
+      "distance_km": 3.0,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 22.489,
@@ -12286,7 +13596,9 @@
       "township": "Mongyai",
       "nearest_city": "Ma Hing Tan",
       "place_type": "village",
-      "distance_km": 1.6
+      "distance_km": 1.6,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 18.76,
@@ -12318,7 +13630,9 @@
       "township": "Pyay",
       "nearest_city": "Pyin Pin Kaing",
       "place_type": "village",
-      "distance_km": 0.8
+      "distance_km": 0.8,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 17.028,
@@ -12350,7 +13664,9 @@
       "township": "Htantabin",
       "nearest_city": "Ta Mar Pin Su",
       "place_type": "village",
-      "distance_km": 1.5
+      "distance_km": 1.5,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 19.285,
@@ -12382,7 +13698,9 @@
       "township": "Aunglan",
       "nearest_city": "Ngar Yant Kyaw",
       "place_type": "village",
-      "distance_km": 2.7
+      "distance_km": 2.7,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     },
     {
       "latitude": 24.45,
@@ -12414,7 +13732,9 @@
       "township": "Paungbyin",
       "nearest_city": "In Dauk Thar",
       "place_type": "village",
-      "distance_km": 0.5
+      "distance_km": 0.5,
+      "shakemapURL": NaN,
+      "shakemapLastUpdated": NaN
     }
   ]
 }

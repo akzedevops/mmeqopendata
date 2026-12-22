@@ -1,5 +1,6 @@
 import logging
 import math
+import re
 import numpy as np
 import pandas as pd
 from typing import Tuple, Optional, Dict, List
@@ -185,17 +186,21 @@ def decluster_catalog(
     # that survives; ties broken by earlier origin time.
     df = df.sort_values(["mag", "time_utc"], ascending=[False, True]).reset_index(drop=True)
 
-    times = df["time_utc"].values
+    t_utc = pd.to_datetime(df["time_utc"], utc=True)
     lats = df["latitude"].values
     lons = df["longitude"].values
     mags = df["mag"].values
     n = len(df)
 
     is_mainshock = np.ones(n, dtype=bool)
-    day_ns = np.timedelta64(86_400_000_000_000, "ns")
+    if n > 0 and t_utc.notna().any():
+        t0 = t_utc.iloc[0] if pd.notna(t_utc.iloc[0]) else t_utc.dropna().iloc[0]
+        times_days = (t_utc - t0).dt.total_seconds().to_numpy(dtype=float) / 86400.0
+    else:
+        times_days = np.full(n, np.nan, dtype=float)
 
     for i in range(n):
-        if not is_mainshock[i]:
+        if not is_mainshock[i] or not np.isfinite(times_days[i]):
             continue
         mag_i = mags[i]
 
@@ -204,7 +209,7 @@ def decluster_catalog(
         else:
             win_km, win_days = gardner_knopoff_window(mag_i)
 
-        dt_days = (times - times[i]) / day_ns
+        dt_days = times_days - times_days[i]
         time_mask = (dt_days > 0) & (dt_days <= win_days)
         mag_mask = mags < mag_i
         candidates = np.where(time_mask & mag_mask & is_mainshock)[0]
@@ -253,3 +258,110 @@ def seismic_gap_analysis(df: pd.DataFrame, lon_range=(94, 98), lat_range=(16, 28
         0,
     )
     return result.reset_index()
+
+
+def infer_event_network(event_id: str, net: Optional[str] = None) -> str:
+    """Infer the reporting seismic network from ``net`` or an event ID prefix.
+
+    Uses a non-empty ``net`` value first (lowercased and stripped); otherwise
+    classifies ``event_id`` by known catalog prefixes. Eight-digit date-prefixed
+    IDs (``YYYYMMDD_...``, e.g. ``20150308_0000025``) are labeled ``"regional"``
+    because they carry no explicit ``net`` field in the combined export and
+    reflect legacy regional/EMSC-style feed entries (rows with explicit
+    ``net="us"`` are classified as ``"us"`` via the ``net`` check above).
+    """
+    if net is not None and not pd.isna(net):
+        cleaned = str(net).strip().lower()
+        if cleaned and cleaned != "nan":
+            return cleaned
+
+    eid = "" if event_id is None or pd.isna(event_id) else str(event_id).strip().lower()
+    if eid.startswith("th_"):
+        return "th"
+    if eid.startswith("in_"):
+        return "in"
+    if eid.startswith("ems"):
+        return "ems"
+    if eid.startswith("gfz"):
+        return "gfz"
+    if eid.startswith("gcmt"):
+        return "gcmt"
+    if eid.startswith("iscgem"):
+        return "iscgem"
+    if eid.startswith("us"):
+        return "us"
+    if re.match(r"^\d{8}_", eid):
+        return "regional"
+    return "unknown"
+
+
+def find_cross_network_duplicates(
+    df: pd.DataFrame,
+    window_s: float = 35.0,
+    dup_km: float = 250.0,
+) -> list[dict]:
+    """Find spatio-temporal candidate duplicate pairs without mutating ``df``.
+
+    Pairs events within ``window_s`` seconds and ``dup_km`` km (using a local
+    ``cos(lat) * 111.0`` approximation). Both same-network and cross-network
+    pairs are returned, flagged by ``cross_network``.
+    """
+    if df.empty or len(df) < 2:
+        return []
+
+    t_utc = pd.to_datetime(df["time_utc"], utc=True)
+    t_sec = (t_utc - pd.Timestamp("1970-01-01", tz="UTC")).dt.total_seconds().to_numpy(dtype=float)
+    lats = pd.to_numeric(df["latitude"], errors="coerce").to_numpy(dtype=float)
+    lons = pd.to_numeric(df["longitude"], errors="coerce").to_numpy(dtype=float)
+    mags = (
+        pd.to_numeric(df["mag"], errors="coerce").to_numpy(dtype=float)
+        if "mag" in df.columns
+        else np.full(len(df), np.nan)
+    )
+    ids = df["id"].to_numpy() if "id" in df.columns else np.full(len(df), "", dtype=object)
+    nets = df["net"].to_numpy() if "net" in df.columns else np.full(len(df), None, dtype=object)
+
+    valid_idx = np.flatnonzero(np.isfinite(t_sec) & np.isfinite(lats) & np.isfinite(lons))
+    if len(valid_idx) < 2:
+        return []
+
+    order = valid_idx[np.argsort(t_sec[valid_idx], kind="mergesort")]
+    n = len(order)
+    t_s = t_sec[order]
+    lat_s = lats[order]
+    lon_s = lons[order]
+    mag_s = mags[order]
+    id_s = ids[order]
+    net_s = nets[order]
+
+    inferred_nets = [infer_event_network(id_s[k], net_s[k]) for k in range(n)]
+    pairs: list[dict] = []
+
+    for i in range(n):
+        ti = t_s[i]
+        lati = lat_s[i]
+        loni = lon_s[i]
+        cos_lat = math.cos(math.radians(lati))
+        for j in range(i + 1, n):
+            dt_s = float(t_s[j] - ti)
+            if dt_s > window_s:
+                break
+            dlat = lat_s[j] - lati
+            dlon = (lon_s[j] - loni) * cos_lat
+            dist_km = math.hypot(dlat, dlon) * 111.0
+            if dist_km <= dup_km:
+                net_p = inferred_nets[i]
+                net_s_pair = inferred_nets[j]
+                pairs.append({
+                    "id_primary": str(id_s[i]),
+                    "id_secondary": str(id_s[j]),
+                    "net_primary": net_p,
+                    "net_secondary": net_s_pair,
+                    "cross_network": bool(net_p != net_s_pair),
+                    "dt_s": dt_s,
+                    "dist_km": float(dist_km),
+                    "mag_primary": float(mag_s[i]) if np.isfinite(mag_s[i]) else None,
+                    "mag_secondary": float(mag_s[j]) if np.isfinite(mag_s[j]) else None,
+                    "time_utc": t_utc.iloc[order[i]].isoformat(),
+                })
+    return pairs

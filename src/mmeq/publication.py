@@ -151,6 +151,17 @@ def publish(catalog_path: Path, site: Path, paper: Path, readme: Path, report_in
     values["LocalSample"] = str(local["count"])
     values["LocalExpected"] = f"{local['expected_30d']:.1f}"
     values["LocalObserved"] = str(local["observed_30d"])
+    coulomb_path = report / "coulomb_stress_dams.json"
+    coulomb_counts = {"Triggered": 0, "Shadow": 0, "Neutral": 0}
+    if coulomb_path.is_file():
+        coulomb_rows = json.loads(coulomb_path.read_text(encoding="utf8"))
+        for row in coulomb_rows:
+            reg = row.get("stress_regime")
+            if reg in coulomb_counts:
+                coulomb_counts[reg] += 1
+    values["CoulombTriggered"] = str(coulomb_counts["Triggered"])
+    values["CoulombShadow"] = str(coulomb_counts["Shadow"])
+    values["CoulombNeutral"] = str(coulomb_counts["Neutral"])
     provenance = {"inventory_sha256": digest(inventory), "rupture_sha256": digest(rupture),
                   "scenario_id": checks["scenario_id"], "rupture_id": checks["rupture_id"],
                   "risk_weights": config.RISK_WEIGHTS, "thresholds": config.RISK_GRADE_THRESHOLDS,
@@ -182,8 +193,52 @@ def publish(catalog_path: Path, site: Path, paper: Path, readme: Path, report_in
     (generated / "station_table.tex").write_text(station_table, encoding="utf-8")
     critical = risk[risk["risk_grade"] == "Critical"].sort_values("composite_risk", ascending=False).head(10)
     fields = ["name", "pga_g", "dist_to_fault_km", "composite_risk"]
+    hazard_slug_map = {}
+    try:
+        from mmeq.analysis.dam_risk import load_dams_df
+        inv_dams = load_dams_df()
+        if inv_dams is not None and not inv_dams.empty:
+            seen_names = set()
+            for _, drow in inv_dams.iterrows():
+                slug = re.sub(r"[^A-Za-z0-9_-]+", "_", str(drow["name"])).strip("_") or "dam"
+                base_slug, suffix = slug, 1
+                while slug.casefold() in seen_names:
+                    suffix += 1
+                    slug = f"{base_slug}_{suffix}"
+                seen_names.add(slug.casefold())
+                fname = f"{slug}.csv"
+                if (report / "hazard_curves" / fname).is_file():
+                    hazard_slug_map[(str(drow["name"]), round(float(drow["latitude"]), 4),
+                                     round(float(drow["longitude"]), 4))] = fname
+    except Exception:
+        pass
+    dam_screening = []
+    for _, r in risk.sort_values("composite_risk", ascending=False).iterrows():
+        name = str(r["name"])
+        fname = None
+        if "latitude" in r and "longitude" in r and pd.notna(r["latitude"]) and pd.notna(r["longitude"]):
+            fname = hazard_slug_map.get((name, round(float(r["latitude"]), 4), round(float(r["longitude"]), 4)))
+        if fname is None:
+            cand = (re.sub(r"[^A-Za-z0-9_-]+", "_", name).strip("_") or "dam") + ".csv"
+            if (report / "hazard_curves" / cand).is_file():
+                fname = cand
+        lo_score = float(r["composite_risk"])
+        hi_score = float(r["composite_risk_upper"]) if "composite_risk_upper" in risk.columns and pd.notna(r["composite_risk_upper"]) else lo_score
+        dam_screening.append({
+            "name": name,
+            "status": str(r["status"]) if "status" in risk.columns and pd.notna(r["status"]) else "",
+            "pga_g": float(r["pga_g"]),
+            "vs30": float(r["vs30"]) if "vs30" in risk.columns and pd.notna(r["vs30"]) else None,
+            "dist_to_fault_km": float(r["dist_to_fault_km"]),
+            "composite_risk": lo_score,
+            "risk_grade": str(r["risk_grade"]),
+            "composite_risk_upper": hi_score,
+            "risk_grade_upper": str(r["risk_grade_upper"]),
+            "hazard_curve_csv": fname,
+        })
     metadata = {"catalog_sha256": digest(catalog_path), "provenance": provenance, "values": values,
-                "critical_dams": critical[fields].to_dict(orient="records")}
+                "critical_dams": critical[fields].to_dict(orient="records"),
+                "dam_screening": dam_screening}
     (report / "publication.json").write_text(json.dumps(metadata, indent=2, allow_nan=False) + "\n", encoding="utf-8")
     homepage = site / "index.html"
     html = homepage.read_text(encoding="utf-8")
@@ -201,7 +256,8 @@ def publish(catalog_path: Path, site: Path, paper: Path, readme: Path, report_in
         f"under the two missing-exposure assumptions. Of {len(complete)} entries marked Complete in the source, "
         f"{values['CompleteLow']}–{values['CompleteHigh']} meet that threshold. "
         "These are sensitivity bounds for a heuristic score. They do not measure failure probability.\n\n"
-        f"Catalog-only 475-year PGA: **{values['HazardMin']}–{values['HazardMax']}g**, "
+        f"Depth-stratified catalog-only 475-year PGA (AS08 crustal < 50 km, AB03 global in-slab ≥ 50 km): "
+        f"**{values['HazardMin']}–{values['HazardMax']}g**, "
         f"mean {values['HazardMean']}g; {values['HazardAboveOne']} dams above 0.1g.\n\n"
         f"Scenario building exposure: {values['BuildingSevere']} Severe (VIII), "
         f"{values['BuildingVeryStrong']} Very Strong (VII), {values['BuildingStrong']} Strong (VI); "

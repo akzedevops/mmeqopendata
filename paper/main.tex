@@ -64,8 +64,10 @@ The inventory combines operating and proposed sites from multiple sources. Some 
 \subsection{Data Sources}
 
 The following sources are open inputs or supplementary datasets. The WorldPop
-raster is not tracked, and the archived finite-fault model is not used by the
-default Coulomb calculation; neither should be confused with a reproduced input.
+raster is not tracked; the archived 530-patch USGS finite-fault inversion
+(\texttt{complete\_inversion.fsp}) drives the default 3D Okada (1992) Coulomb
+stress calculation. Historical USGS $M \ge 4.0$ completeness backfill extends
+through November 2026 (\texttt{specs/008} and \texttt{specs/019} manifests).
 
 \begin{table}[htbp]
 \centering\small
@@ -235,17 +237,17 @@ Across \DrawCount{} uniform Dirichlet draws over four weights, the median fracti
 \section{Probabilistic Hazard}
 % ============================================================
 
-Beyond the single-event PGA, the Cornell-McGuire-style calculation integrates the G-R magnitude distribution and GMPE over the sampled M5--8 range, using 0.1-unit bins clipped at M8. The model evaluates shaking at bin midpoints, retaining the G-R mass within each bin without reallocating the tails. It uses fixed log-ground-motion variability ($\sigma_{ln} = 0.65$).
+Beyond the single-event PGA, the depth-stratified Cornell-McGuire-style calculation integrates the G-R magnitude distribution over the sampled M5--8 range, using 0.1-unit bins clipped at M8. Shallow crustal sources ($z < 50$\,km) use Abrahamson \& Silva (2008) with fixed log-ground-motion variability ($\sigma_{ln} = 0.65$), while deep sources ($z \ge 50$\,km, spanning the Indo-Burman intraslab region) use Atkinson \& Boore (2003, global in-slab) with 3D slant distance, rate-weighted bin depth, and $\sigma_{ln} = 0.27 \ln 10 \approx 0.622$. The model evaluates shaking at bin midpoints, retaining the G-R mass within each bin without reallocating the tails.
 
 The 475-year PGA (approximately 10\% chance of exceedance in 50 years under a stationary Poisson model) ranges from \HazardMin$g$ to \HazardMax$g$, with a mean of \HazardMean$g$. The Frankel (1995)-style smoothed-seismicity source model uses the declustered catalog ($b = \DeclusteredB$) and integrates over source-to-site distance.
-\HazardAboveOne{} sites exceed 0.1$g$ and \HazardAboveTwo{} exceed 0.2$g$. Annual exceedance \emph{rate} $\lambda$ is distinct from annual probability $1-e^{-\lambda}$; the export now distinguishes these fields.
-Of \SourceCount{} declustered events at or above $M_c$, \DeepSources{} are at least 70 km deep. The report compares three sites with and without these sources while holding $b$ and $M_c$ fixed. This depth screen cannot identify a tectonic setting.
-These are \emph{catalog-only estimates}: there is no fault-source recurrence term, and a single regional completeness model is applied despite network and temporal heterogeneity. AS08 is also extrapolated for distant source cells. Comparisons with Yang et al.\ (2023) and GEM are contextual only: their source models, locations, site conditions, and assumptions differ. Agreement in regional ranges does not validate this model or establish it as a lower bound.
+\HazardAboveOne{} sites exceed 0.1$g$ and \HazardAboveTwo{} exceed 0.2$g$. Annual exceedance \emph{rate} $\lambda$ is distinct from annual probability $1-e^{-\lambda}$; the export distinguishes these fields.
+Of \SourceCount{} declustered events at or above $M_c$, \DeepSources{} are at least 70\,km deep. Because Atkinson \& Boore (2003) global in-slab models higher high-frequency stress drops and classifies $V_{S30} \le 760$\,m/s as NEHRP Class~C, stratifying deep events raises catalog-only 475-year PGA relative to the legacy single-crustal-GMPE baseline (recorded alongside site comparisons in \texttt{scientific\_checks.json}).
+These remain \emph{catalog-only estimates}: there is no active-fault slip-rate recurrence term, and a single regional completeness model is applied despite network and temporal heterogeneity. AS08 is also extrapolated for distant source cells. Comparisons with Yang et al.\ (2023) and GEM are contextual only: their source models, locations, site conditions, and assumptions differ. Agreement or divergence in regional ranges does not independently validate this model.
 
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=0.85\textwidth]{figures/fig10_hazard_curves.png}
-    \caption{Hazard curves at representative dams. Dashed lines mark 475-year and 2,475-year return periods.}
+    \caption{Depth-stratified hazard curves (AS08 crustal, AB03 global in-slab) at representative dams. Dashed lines mark 475-year and 2,475-year return periods.}
     \label{fig:hazard}
 \end{figure}
 
@@ -256,15 +258,15 @@ These are \emph{catalog-only estimates}: there is no fault-source recurrence ter
 
 After a big earthquake, the stress field changes.
 Some areas get loaded (more likely to have aftershocks), others get unloaded (``stress shadow'').
-I modeled this using the point-source double-couple summation from Aki \& Richards (2002).
+I model static Coulomb failure stress change ($\Delta\mathrm{CFS} = \Delta\tau + \mu' \Delta\sigma_n$, with $\mu' = 0.4$ and $\mu = \lambda = 30$\,GPa) using the 3D Okada (1992) isotropic elastic half-space dislocation solution (\texttt{dc3d}).
 
-The default calculation does \emph{not} use the archived USGS 530-patch variable-slip solution. It constructs seven segments from an idealized Sagaing trace, divides them into patches, and assigns uniform slip from the M7.7 scalar moment (about 568\,km total length and 1.56\,m slip). This is a simplified point-source stress proxy, not a full elastic half-space solution.
-At $\pm$0.01\,MPa, 16 dam locations are labeled positive (``Triggered'') and 72 negative (``Shadow''). These describe the assumed crustal receiver geometry, not structural loading or a dam-failure probability. The four-lobed pattern and a symmetry test do not independently validate the stress amplitudes.
+The default calculation sums all 530 variable-slip rectangular subfaults across four fault segments from the USGS finite-fault inversion (\texttt{complete\_inversion.fsp}, $M_w \approx 7.77$), evaluated at 7.5\,km receiver depth on Sagaing-parallel right-lateral planes (strike $355^\circ$, dip $82^\circ$, rake $180^\circ$). The legacy idealized point-source proxy is retained in the codebase for reproducibility and side-by-side comparison in \texttt{scientific\_checks.json}.
+At $\pm$0.01\,MPa, \CoulombTriggered{} dam locations are labeled positive (``Triggered''), \CoulombShadow{} negative (``Shadow''), and \CoulombNeutral{} neutral. These describe assumed crustal receiver geometry in a homogeneous elastic half-space, not structural loading or a dam-failure probability.
 
 \begin{figure}[htbp]
     \centering
     \includegraphics[height=0.65\textheight]{figures/fig11_coulomb_stress.png}
-    \caption{Simplified stress proxy from the idealized rupture. Marker colors and legend both use the exported $\pm$0.01\,MPa classification.}
+    \caption{3D Okada (1992) Coulomb stress change at 7.5\,km receiver depth from the 530-patch USGS finite-fault inversion. Marker colors and legend both use the exported $\pm$0.01\,MPa classification.}
     \label{fig:coulomb}
 \end{figure}
 
@@ -378,7 +380,7 @@ This is a hobby project, not a professional PSHA. Key caveats:
     \item The AS08 model doesn't account for directivity (the supershear rupture would amplify PGA in the forward direction)
     \item Only \StationCount{} unflagged horizontal station pairs, with \InRangeStations{} within 200\,km; geometric-mean peaks approximate GMRotI50
     \item Mixed magnitude types, nonuniform completeness, simplified source depths and rupture geometry, and uncalibrated screening weights
-    \item The Coulomb model uses a simplified point-source approach, not the full Okada (1992) elastic half-space
+    \item The 3D Okada (1992) Coulomb model assumes a homogeneous isotropic elastic half-space and uniform regional receiver orientation rather than site-specific fault geometry or layered crustal structure
 \end{itemize}
 
 
@@ -410,6 +412,7 @@ Live dashboard: \url{https://akzedevops.github.io/mmeqopendata/}
 \begin{enumerate}
     \item Abrahamson, N.A.\ \& Silva, W.J.\ (2008). Summary of the Abrahamson \& Silva NGA ground-motion relations. \textit{Earthquake Spectra}, 24(1):67--97.
     \item Aki, K.\ \& Richards, P.G.\ (2002). \textit{Quantitative Seismology}, 2nd ed.
+    \item Atkinson, G.M.\ \& Boore, D.M.\ (2003). Empirical ground-motion relations for subduction-zone earthquakes and their application to Cascadia and other regions. \textit{BSSA}, 93(4):1703--1729.
     \item Ester, M.\ et al.\ (1996). A density-based algorithm for discovering clusters. \textit{KDD}, 226--231.
     \item Frankel, A.\ (1995). Mapping seismic hazard in the central and eastern United States. \textit{Seism.\ Res.\ Lett.}, 66(4):8--21.
     \item Gardner, J.K.\ \& Knopoff, L.\ (1974). Is the sequence of earthquakes in southern California, with aftershocks removed, Poissonian? \textit{BSSA}, 64(5):1363--1367.

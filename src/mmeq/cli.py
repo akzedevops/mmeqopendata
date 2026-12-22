@@ -136,10 +136,10 @@ def cmd_visualize(args) -> None:
     print(f"Map saved to {output_path}")
 
 
-def _build_interactive_map(df, output_dir, min_mag=0.0):
+def _build_interactive_map(df, output_dir, min_mag=0.0, risk_df=None):
     from mmeq.visualization.map import build_earthquake_map
     path = os.path.join(output_dir, "enhanced_earthquake_map.html")
-    build_earthquake_map(df, output_path=path, min_mag=min_mag, show_dams=True)
+    build_earthquake_map(df, output_path=path, min_mag=min_mag, show_dams=True, risk_df=risk_df)
     return path
 
 
@@ -319,7 +319,7 @@ def cmd_report(args) -> None:
 
     if not args.no_pdf:
         logging.info("Generating interactive map for report...")
-        _build_interactive_map(df, args.output, args.min_mag)
+        _build_interactive_map(df, args.output, args.min_mag, risk_df=risk_df)
 
         logging.info("Generating PDF report...")
         generate_pdf_report(
