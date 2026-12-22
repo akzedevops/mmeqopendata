@@ -1,0 +1,619 @@
+{
+  "type": "FeatureCollection",
+  "name": "mm_hydropowerdam_pt_v20250812",
+  "source": "https://geonode.themimu.info/geoserver/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=geonode:mm_hydropowerdam_pt_v20250812&outputFormat=application/json",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "mm_hydropowerdam_pt_v20250812.1",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          97.28685646790814,
+          19.648202364184364
+        ]
+      },
+      "geometry_name": "the_geom",
+      "properties": {
+        "codeEI": "e00368",
+        "cl_nmEng": "Baluchaung 1 dam",
+        "statOperat": "active",
+        "cl_tyFacil": "hydropower dam-intake"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "mm_hydropowerdam_pt_v20250812.2",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          97.35805367475493,
+          19.557425448306283
+        ]
+      },
+      "geometry_name": "the_geom",
+      "properties": {
+        "codeEI": "e00369",
+        "cl_nmEng": "Baluchaung 2 weir",
+        "statOperat": "active",
+        "cl_tyFacil": "hydropower dam-intake"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "mm_hydropowerdam_pt_v20250812.3",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          97.39643615295674,
+          19.54502425104301
+        ]
+      },
+      "geometry_name": "the_geom",
+      "properties": {
+        "codeEI": "e00370",
+        "cl_nmEng": "Baluchaung 3 intake",
+        "statOperat": "active",
+        "cl_tyFacil": "hydropower dam-intake"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "mm_hydropowerdam_pt_v20250812.4",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          96.78222050588735,
+          20.484648921869873
+        ]
+      },
+      "geometry_name": "the_geom",
+      "properties": {
+        "codeEI": "e00371",
+        "cl_nmEng": "Baluchaung (Upper) intake",
+        "statOperat": "under construction",
+        "cl_tyFacil": "hydropower dam-intake"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "mm_hydropowerdam_pt_v20250812.5",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.18423429486309,
+          25.80614536897001
+        ]
+      },
+      "geometry_name": "the_geom",
+      "properties": {
+        "codeEI": "e00372",
+        "cl_nmEng": "Chipwi Nge dam",
+        "statOperat": "active",
+        "cl_tyFacil": "hydropower dam-intake"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "mm_hydropowerdam_pt_v20250812.6",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          97.52528083364346,
+          24.421404341575784
+        ]
+      },
+      "geometry_name": "the_geom",
+      "properties": {
+        "codeEI": "e00373",
+        "cl_nmEng": "Dapein 1 dam",
+        "statOperat": "active",
+        "cl_tyFacil": "hydropower dam-intake"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "mm_hydropowerdam_pt_v20250812.7",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          96.22066730804346,
+          18.89630353843028
+        ]
+      },
+      "geometry_name": "the_geom",
+      "properties": {
+        "codeEI": "e00374",
+        "cl_nmEng": "Kabaung dam",
+        "statOperat": "active",
+        "cl_tyFacil": "hydropower dam-intake"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "mm_hydropowerdam_pt_v20250812.8",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.2933563438617,
+          20.598463587624952
+        ]
+      },
+      "geometry_name": "the_geom",
+      "properties": {
+        "codeEI": "e00375",
+        "cl_nmEng": "Keng Tawng dam",
+        "statOperat": "active",
+        "cl_tyFacil": "hydropower dam-intake"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "mm_hydropowerdam_pt_v20250812.9",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.184461532553,
+          20.74567524347802
+        ]
+      },
+      "geometry_name": "the_geom",
+      "properties": {
+        "codeEI": "e00376",
+        "cl_nmEng": "Keng Tawng (upper) dam",
+        "statOperat": "under construction",
+        "cl_tyFacil": "hydropower dam-intake"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "mm_hydropowerdam_pt_v20250812.10",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          96.32078227455192,
+          21.160661154615873
+        ]
+      },
+      "geometry_name": "the_geom",
+      "properties": {
+        "codeEI": "e00377",
+        "cl_nmEng": "Kinda dam",
+        "statOperat": "active",
+        "cl_tyFacil": "hydropower dam-intake"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "mm_hydropowerdam_pt_v20250812.11",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          96.36386395000513,
+          18.420569875980238
+        ]
+      },
+      "geometry_name": "the_geom",
+      "properties": {
+        "codeEI": "e00378",
+        "cl_nmEng": "Kun Chaung dam",
+        "statOperat": "active",
+        "cl_tyFacil": "hydropower dam-intake"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "mm_hydropowerdam_pt_v20250812.13",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          94.41739474738928,
+          20.331974178862566
+        ]
+      },
+      "geometry_name": "the_geom",
+      "properties": {
+        "codeEI": "e00380",
+        "cl_nmEng": "Kyeeon Kyeewa Dam",
+        "statOperat": "active",
+        "cl_tyFacil": "hydropower dam-intake"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "mm_hydropowerdam_pt_v20250812.14",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          100.3254755499091,
+          21.396753929466538
+        ]
+      },
+      "geometry_name": "the_geom",
+      "properties": {
+        "codeEI": "e00382",
+        "cl_nmEng": "Mongwa dam",
+        "statOperat": "active",
+        "cl_tyFacil": "hydropower dam-intake"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "mm_hydropowerdam_pt_v20250812.15",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          94.03598552032449,
+          21.99345610274228
+        ]
+      },
+      "geometry_name": "the_geom",
+      "properties": {
+        "codeEI": "e00383",
+        "cl_nmEng": "Myittha dam",
+        "statOperat": "active",
+        "cl_tyFacil": "hydropower dam-intake"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "mm_hydropowerdam_pt_v20250812.16",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          96.38289402034863,
+          21.46090576537381
+        ]
+      },
+      "geometry_name": "the_geom",
+      "properties": {
+        "codeEI": "e00384",
+        "cl_nmEng": "Myogyi dam",
+        "statOperat": "active",
+        "cl_tyFacil": "hydropower dam-intake"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "mm_hydropowerdam_pt_v20250812.17",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          96.45034572084448,
+          19.741755407318028
+        ]
+      },
+      "geometry_name": "the_geom",
+      "properties": {
+        "codeEI": "e00385",
+        "cl_nmEng": "Nancho dam",
+        "statOperat": "active",
+        "cl_tyFacil": "hydropower dam-intake"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "mm_hydropowerdam_pt_v20250812.18",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          96.33610435709768,
+          19.785700019124572
+        ]
+      },
+      "geometry_name": "the_geom",
+      "properties": {
+        "codeEI": "e00386",
+        "cl_nmEng": "Paung Laung (lower) dam",
+        "statOperat": "active",
+        "cl_tyFacil": "hydropower dam-intake"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "mm_hydropowerdam_pt_v20250812.19",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          96.59422043271661,
+          19.75631191467157
+        ]
+      },
+      "geometry_name": "the_geom",
+      "properties": {
+        "codeEI": "e00387",
+        "cl_nmEng": "Paung Laung (upper) dam",
+        "statOperat": "active",
+        "cl_tyFacil": "hydropower dam-intake"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "mm_hydropowerdam_pt_v20250812.20",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          96.3518080697109,
+          18.50658816728251
+        ]
+      },
+      "geometry_name": "the_geom",
+      "properties": {
+        "codeEI": "e00388",
+        "cl_nmEng": "Phyu Chaung dam",
+        "statOperat": "active",
+        "cl_tyFacil": "hydropower dam-intake"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "mm_hydropowerdam_pt_v20250812.21",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          96.32440502200397,
+          22.348740504818135
+        ]
+      },
+      "geometry_name": "the_geom",
+      "properties": {
+        "codeEI": "e00389",
+        "cl_nmEng": "Sedawgyi dam",
+        "statOperat": "active",
+        "cl_tyFacil": "hydropower dam-intake"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "mm_hydropowerdam_pt_v20250812.22",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          96.93569547291253,
+          17.97113730588423
+        ]
+      },
+      "geometry_name": "the_geom",
+      "properties": {
+        "codeEI": "e00390",
+        "cl_nmEng": "Shwegyin dam",
+        "statOperat": "active",
+        "cl_tyFacil": "hydropower dam-intake"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "mm_hydropowerdam_pt_v20250812.23",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          97.50630014401513,
+          23.698238548354848
+        ]
+      },
+      "geometry_name": "the_geom",
+      "properties": {
+        "codeEI": "e00391",
+        "cl_nmEng": "Shweli (1) dam",
+        "statOperat": "active",
+        "cl_tyFacil": "hydropower dam-intake"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "mm_hydropowerdam_pt_v20250812.24",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          94.38435899420395,
+          18.64118188696655
+        ]
+      },
+      "geometry_name": "the_geom",
+      "properties": {
+        "codeEI": "e00392",
+        "cl_nmEng": "Thahtay dam",
+        "statOperat": "under construction",
+        "cl_tyFacil": "hydropower dam-intake"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "mm_hydropowerdam_pt_v20250812.25",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          95.3540928054129,
+          23.306812528483665
+        ]
+      },
+      "geometry_name": "the_geom",
+      "properties": {
+        "codeEI": "e00393",
+        "cl_nmEng": "Thapanzeik dam",
+        "statOperat": "active",
+        "cl_tyFacil": "hydropower dam-intake"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "mm_hydropowerdam_pt_v20250812.26",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          96.61940653634296,
+          18.913792357430964
+        ]
+      },
+      "geometry_name": "the_geom",
+      "properties": {
+        "codeEI": "e00394",
+        "cl_nmEng": "Thauk Ye Khat 2 dam",
+        "statOperat": "active",
+        "cl_tyFacil": "hydropower dam-intake"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "mm_hydropowerdam_pt_v20250812.27",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          96.4459410706137,
+          18.086804839652242
+        ]
+      },
+      "geometry_name": "the_geom",
+      "properties": {
+        "codeEI": "e00395",
+        "cl_nmEng": "Yenwe dam",
+        "statOperat": "active",
+        "cl_tyFacil": "hydropower dam-intake"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "mm_hydropowerdam_pt_v20250812.28",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          96.47384734137196,
+          21.67475699658535
+        ]
+      },
+      "geometry_name": "the_geom",
+      "properties": {
+        "codeEI": "e00396",
+        "cl_nmEng": "Yeywa dam",
+        "statOperat": "active",
+        "cl_tyFacil": "hydropower dam-intake"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "mm_hydropowerdam_pt_v20250812.29",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          97.10195291774633,
+          22.24225550736343
+        ]
+      },
+      "geometry_name": "the_geom",
+      "properties": {
+        "codeEI": "e00397",
+        "cl_nmEng": "Yeywa (upper) dam",
+        "statOperat": "under construction",
+        "cl_tyFacil": "hydropower dam-intake"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "mm_hydropowerdam_pt_v20250812.30",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          96.19890959799898,
+          17.75506179208913
+        ]
+      },
+      "geometry_name": "the_geom",
+      "properties": {
+        "codeEI": "e00398",
+        "cl_nmEng": "Zaungtu dam",
+        "statOperat": "active",
+        "cl_tyFacil": "hydropower dam-intake"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "mm_hydropowerdam_pt_v20250812.31",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          96.89864704172956,
+          21.386999706938248
+        ]
+      },
+      "geometry_name": "the_geom",
+      "properties": {
+        "codeEI": "e00399",
+        "cl_nmEng": "Zawgyi 1 dam",
+        "statOperat": "active",
+        "cl_tyFacil": "hydropower dam-intake"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "mm_hydropowerdam_pt_v20250812.32",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          96.87372443427685,
+          21.56496372157276
+        ]
+      },
+      "geometry_name": "the_geom",
+      "properties": {
+        "codeEI": "e00400",
+        "cl_nmEng": "Zawgyi 2 dam/intake",
+        "statOperat": "active",
+        "cl_tyFacil": "hydropower dam-intake"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "mm_hydropowerdam_pt_v20250812.33",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          97.61359465796346,
+          24.984530025820757
+        ]
+      },
+      "geometry_name": "the_geom",
+      "properties": {
+        "codeEI": "e00402",
+        "cl_nmEng": "Mali dam",
+        "statOperat": "active",
+        "cl_tyFacil": "hydropower dam-intake"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "mm_hydropowerdam_pt_v20250812.34",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.59290287501686,
+          23.790215630170362
+        ]
+      },
+      "geometry_name": "the_geom",
+      "properties": {
+        "codeEI": "e00465",
+        "cl_nmEng": "[dam/weir, Xipa River Hydro]",
+        "statOperat": "active",
+        "cl_tyFacil": "hydropower dam-intake"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "mm_hydropowerdam_pt_v20250812.12",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          94.25860579856094,
+          20.478889931879184
+        ]
+      },
+      "geometry_name": "the_geom",
+      "properties": {
+        "codeEI": "e00468",
+        "cl_nmEng": "Mone Chaung dam",
+        "statOperat": "active",
+        "cl_tyFacil": "hydropower dam-intake"
+      }
+    }
+  ]
+}

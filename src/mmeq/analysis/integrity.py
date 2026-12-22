@@ -115,7 +115,7 @@ def sequence_checks(catalog, mainshock, segments):
     """Retrospective day-30 hindcasts with final geometry and revised records."""
     times = pd.to_datetime(catalog.time_utc, utc=True)
     start = pd.to_datetime(mainshock, utc=True)
-    if not segments or times.max() < start + pd.Timedelta(days=120):
+    if not segments or (times.max() - start).total_seconds() < 120.0 * 86400.0:
         raise ValueError("Need the rupture and catalog coverage through day 120")
     hours = (times - start).dt.total_seconds() / 3600
     sample = catalog.loc[(hours > 0) & (hours <= 120 * 24) & (catalog.mag >= 3)].copy()
@@ -199,13 +199,14 @@ def write_diagnostics(catalog, risk, output):
     for name in ("Meikhtila", "Kun Chaung", "Ta Nai Hka"):
         site = risk.loc[risk.name == name].iloc[0]
         row = {"name": name}
-        for key, sources, vs, sigma, stratified in (
-            ("baseline", dec, site.vs30, config.GMPE_SIGMA_LN, True),
-            ("legacy_single_crustal_gmpe", dec, site.vs30, config.GMPE_SIGMA_LN, False),
-            ("omit_depth_ge_70km", shallow, site.vs30, config.GMPE_SIGMA_LN, True),
-            ("rock_760", dec, 760, config.GMPE_SIGMA_LN, True),
-            ("sigma_minus_20pct", dec, site.vs30, config.GMPE_SIGMA_LN * 0.8, True),
-            ("sigma_plus_20pct", dec, site.vs30, config.GMPE_SIGMA_LN * 1.2, True),
+        for key, sources, vs, sigma, stratified, fault_on in (
+            ("baseline", dec, site.vs30, config.GMPE_SIGMA_LN, True, False),
+            ("legacy_single_crustal_gmpe", dec, site.vs30, config.GMPE_SIGMA_LN, False, False),
+            ("hybrid_sagaing_fault_18mmyr", dec, site.vs30, config.GMPE_SIGMA_LN, True, True),
+            ("omit_depth_ge_70km", shallow, site.vs30, config.GMPE_SIGMA_LN, True, False),
+            ("rock_760", dec, 760, config.GMPE_SIGMA_LN, True, False),
+            ("sigma_minus_20pct", dec, site.vs30, config.GMPE_SIGMA_LN * 0.8, True, False),
+            ("sigma_plus_20pct", dec, site.vs30, config.GMPE_SIGMA_LN * 1.2, True, False),
         ):
             curve = compute_hazard_curve(
                 site.latitude,
@@ -217,11 +218,113 @@ def write_diagnostics(catalog, risk, output):
                 years,
                 sigma_ln=sigma,
                 depth_stratified=stratified,
+                include_fault_sources=fault_on,
             )
             row[key] = pga_at_475(curve)
         comparisons.append(row)
+
     from mmeq.analysis.coulomb import compute_coulomb_at_dams
-    from mmeq.analysis.seismology import find_cross_network_duplicates
+    from mmeq.analysis.dam_provenance import MIMU_FILENAME, audit_dam_provenance
+    from mmeq.analysis.dam_risk import (
+        fault_moment_rate_nm_per_yr,
+        filter_off_fault_shallow_catalog,
+        vectorized_distance_to_segments,
+    )
+    from mmeq.analysis.gem_faults import load_sagaing_fault_trace, summarize_gem_slip_rates
+    from mmeq.analysis.seismology import (
+        evaluate_paired_magnitude_offsets,
+        find_cross_network_duplicates,
+        load_paired_magnitudes,
+        weichert_b_value,
+    )
+
+    sagaing = load_sagaing_fault_trace(step_km=5.0)
+    _, n_carved = filter_off_fault_shallow_catalog(
+        dec,
+        sagaing["segment_array"],
+        buffer_km=config.FAULT_BUFFER_KM,
+        min_mag=5.0,
+        depth_split_km=config.INTRASLAB_DEPTH_KM,
+    )
+    mo_dot = fault_moment_rate_nm_per_yr(
+        length_km=sagaing["total_length_km"],
+        width_km=config.FAULT_SEISMOGENIC_WIDTH_KM,
+        slip_rate_mm_yr=config.SAGAING_SLIP_RATE_MM_YR,
+        shear_modulus_pa=config.FAULT_SHEAR_MODULUS_PA,
+    )
+    hyb_vals = []
+    near_sagaing = []
+    for r in risk.itertuples():
+        d_sag = float(vectorized_distance_to_segments(r.latitude, r.longitude, sagaing["segment_array"]).min())
+        hyb_18 = pga_at_475(compute_hazard_curve(
+            r.latitude, r.longitude, r.vs30, dec, b, mc, years,
+            depth_stratified=True, include_fault_sources=True,
+            fault_slip_rate_mm_yr=config.SAGAING_SLIP_RATE_MM_YR,
+        ))
+        hyb_vals.append(hyb_18)
+        if d_sag <= 15.0:
+            base_val = pga_at_475(compute_hazard_curve(
+                r.latitude, r.longitude, r.vs30, dec, b, mc, years,
+                depth_stratified=True, include_fault_sources=False,
+            ))
+            hyb_16 = pga_at_475(compute_hazard_curve(
+                r.latitude, r.longitude, r.vs30, dec, b, mc, years,
+                depth_stratified=True, include_fault_sources=True,
+                fault_slip_rate_mm_yr=16.0,
+            ))
+            hyb_20 = pga_at_475(compute_hazard_curve(
+                r.latitude, r.longitude, r.vs30, dec, b, mc, years,
+                depth_stratified=True, include_fault_sources=True,
+                fault_slip_rate_mm_yr=20.0,
+            ))
+            near_sagaing.append({
+                "name": str(r.name),
+                "dist_to_sagaing_km": round(d_sag, 2),
+                "vs30": float(r.vs30),
+                "catalog_only_475_g": round(base_val, 4),
+                "hybrid_16mmyr_475_g": round(hyb_16, 4),
+                "hybrid_18mmyr_475_g": round(hyb_18, 4),
+                "hybrid_20mmyr_475_g": round(hyb_20, 4),
+            })
+    near_sagaing.sort(key=lambda item: item["dist_to_sagaing_km"])
+    hyb_arr = np.asarray(hyb_vals, dtype=float)
+    hybrid_fault_psha = {
+        "fault_id": sagaing["catalog_id"],
+        "fault_name": sagaing["name"],
+        "length_km": round(sagaing["total_length_km"], 2),
+        "width_km": float(config.FAULT_SEISMOGENIC_WIDTH_KM),
+        "slip_rate_mm_yr": float(config.SAGAING_SLIP_RATE_MM_YR),
+        "slip_rate_bounds_mm_yr": [16.0, 20.0],
+        "buffer_km": float(config.FAULT_BUFFER_KM),
+        "fault_b_value": float(config.FAULT_B_VALUE),
+        "moment_rate_nm_per_yr": float(mo_dot),
+        "carved_shallow_events_m_ge_5": int(n_carved),
+        "portfolio_475yr_g": {
+            "min": round(float(hyb_arr.min()), 4),
+            "max": round(float(hyb_arr.max()), 4),
+            "mean": round(float(hyb_arr.mean()), 4),
+            "above_0_1g": int((hyb_arr > 0.1).sum()),
+            "above_0_2g": int((hyb_arr > 0.2).sum()),
+            "above_0_5g": int((hyb_arr > 0.5).sum()),
+            "above_1_0g": int((hyb_arr > 1.0).sum()),
+        },
+        "near_sagaing_dams_le_15km": near_sagaing,
+        "gem_slip_rate_coverage": summarize_gem_slip_rates(),
+    }
+
+    _, dam_prov_summary = audit_dam_provenance()
+    mimu_file = Path(config.DATA_DIR) / "dams" / MIMU_FILENAME
+    if mimu_file.is_file():
+        dam_prov_summary["mimu_sha256"] = digest(mimu_file)
+
+    paired_file = Path(config.DATA_DIR) / "usgs_paired_magnitudes.csv"
+    paired_offsets = evaluate_paired_magnitude_offsets(load_paired_magnitudes(str(paired_file)))
+    if paired_file.is_file():
+        paired_offsets["paired_csv_sha256"] = digest(paired_file)
+
+    weichert_summary = weichert_b_value(dec)
+    weichert_summary["aki_declustered_b_at_4_0"] = float(b_value(dec.mag, 4.0)[0])
+    weichert_summary["aki_declustered_b_at_4_5"] = float(b_value(dec.mag, 4.5)[0])
 
     dup_pairs = find_cross_network_duplicates(catalog)
     coulomb_models = {}
@@ -250,6 +353,10 @@ def write_diagnostics(catalog, risk, output):
         "sources_depth_ge_50km": int(((dec.mag >= mc) & (dec.depth >= config.INTRASLAB_DEPTH_KM)).sum()),
         "sources_depth_ge_70km": int(((dec.mag >= mc) & (dec.depth >= 70)).sum()),
         "sensitivity_pga_475_g": comparisons,
+        "hybrid_fault_psha": hybrid_fault_psha,
+        "dam_provenance": dam_prov_summary,
+        "paired_magnitude_offsets": paired_offsets,
+        "weichert_recurrence": weichert_summary,
         "cross_network_duplicates": {
             "count": len(dup_pairs),
             "cross_network_count": sum(1 for p in dup_pairs if p["cross_network"]),

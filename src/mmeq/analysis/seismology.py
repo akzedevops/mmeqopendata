@@ -365,3 +365,273 @@ def find_cross_network_duplicates(
                     "time_utc": t_utc.iloc[order[i]].isoformat(),
                 })
     return pairs
+
+
+PAIRED_MAGNITUDE_COLUMNS = [
+    "cat_id",
+    "cat_net",
+    "cat_time_utc",
+    "cat_mag",
+    "cat_mag_type",
+    "usgs_id",
+    "usgs_mag",
+    "usgs_mag_type",
+    "dt_s",
+    "dist_km",
+]
+_MW_TYPES = frozenset({"mw", "mww", "mwc", "mwb", "mwr", "mwp"})
+
+
+def load_paired_magnitudes(path: Optional[str] = None) -> pd.DataFrame:
+    """Load the archived USGS-paired cross-network magnitude CSV, or an empty DataFrame."""
+    import os
+
+    from mmeq import config
+
+    target = os.path.normpath(path) if path else os.path.normpath(os.path.join(config.DATA_DIR, "usgs_paired_magnitudes.csv"))
+    if not os.path.exists(target):
+        return pd.DataFrame(columns=PAIRED_MAGNITUDE_COLUMNS)
+    df = pd.read_csv(target)
+    for col in PAIRED_MAGNITUDE_COLUMNS:
+        if col not in df.columns:
+            df[col] = np.nan
+    return df[PAIRED_MAGNITUDE_COLUMNS]
+
+
+def evaluate_paired_magnitude_offsets(
+    pairs_df: pd.DataFrame,
+    min_pairs: int = 10,
+    holdout_fraction: float = 0.25,
+) -> dict:
+    """Evaluate cross-network magnitude offsets with chronological holdout validation.
+
+    Preserves raw catalog magnitudes. Fits mean offset (``cat - usgs``) and OLS
+    (``usgs = alpha + beta * cat``) on the earliest ``1 - holdout_fraction`` rows of
+    each ``(cat_net, cat_mag_type, usgs_mag_type)`` stratum with at least ``min_pairs``
+    records, then evaluates RMSE/MAE/bias on the chronologically withheld tail.
+    """
+    if not (0.0 < holdout_fraction < 1.0):
+        raise ValueError("holdout_fraction must lie strictly between 0 and 1")
+    if pairs_df is None or pairs_df.empty:
+        return {
+            "total_pairs": 0,
+            "network_summary": {},
+            "strata": [],
+            "epoch_comparison": {},
+            "modeling_note": "No paired cross-network magnitude observations available.",
+        }
+
+    df = pairs_df.copy()
+    df["cat_mag"] = pd.to_numeric(df["cat_mag"], errors="coerce")
+    df["usgs_mag"] = pd.to_numeric(df["usgs_mag"], errors="coerce")
+    df["cat_time_utc"] = pd.to_datetime(df["cat_time_utc"], utc=True, errors="coerce")
+    df = df.dropna(subset=["cat_mag", "usgs_mag", "cat_time_utc"])
+    df["cat_net"] = df["cat_net"].fillna("unknown").astype(str).str.lower()
+    df["cat_mag_type"] = df["cat_mag_type"].fillna("unknown").astype(str).str.lower()
+    df["usgs_mag_type"] = df["usgs_mag_type"].fillna("unknown").astype(str).str.lower()
+
+    network_summary = {}
+    for net, grp in df.groupby("cat_net"):
+        network_summary[str(net)] = {
+            "total_pairs": int(len(grp)),
+            "usgs_mw_family_pairs": int(grp["usgs_mag_type"].isin(_MW_TYPES).sum()),
+            "usgs_mb_pairs": int((grp["usgs_mag_type"] == "mb").sum()),
+        }
+
+    strata = []
+    for (net, cmt, umt), grp in df.groupby(["cat_net", "cat_mag_type", "usgs_mag_type"]):
+        if len(grp) < min_pairs:
+            continue
+        g = grp.sort_values("cat_time_utc").reset_index(drop=True)
+        n_total = len(g)
+        n_train = max(1, min(n_total - 1, int(round(n_total * (1.0 - holdout_fraction)))))
+        train = g.iloc[:n_train]
+        test = g.iloc[n_train:]
+
+        diff_train = (train["cat_mag"] - train["usgs_mag"]).to_numpy(dtype=float)
+        mean_off = float(np.mean(diff_train))
+        std_off = float(np.std(diff_train, ddof=1)) if len(diff_train) > 1 else 0.0
+        med_off = float(np.median(diff_train))
+
+        x_tr = train["cat_mag"].to_numpy(dtype=float)
+        y_tr = train["usgs_mag"].to_numpy(dtype=float)
+        if np.std(x_tr) > 1e-12:
+            slope, intercept = np.polyfit(x_tr, y_tr, 1)
+            slope, intercept = float(slope), float(intercept)
+        else:
+            slope, intercept = 0.0, float(np.mean(y_tr))
+
+        x_te = test["cat_mag"].to_numpy(dtype=float)
+        y_te = test["usgs_mag"].to_numpy(dtype=float)
+        err_raw = x_te - y_te
+        err_off = (x_te - mean_off) - y_te
+        err_ols = (intercept + slope * x_te) - y_te
+
+        strata.append({
+            "cat_net": str(net),
+            "cat_mag_type": str(cmt),
+            "usgs_mag_type": str(umt),
+            "n_total": int(n_total),
+            "n_train": int(n_train),
+            "n_holdout": int(len(test)),
+            "mean_offset_cat_minus_usgs": round(mean_off, 4),
+            "std_offset": round(std_off, 4),
+            "median_offset": round(med_off, 4),
+            "ols_intercept": round(intercept, 4),
+            "ols_slope": round(slope, 4),
+            "rmse_uncorrected": round(float(np.sqrt(np.mean(err_raw ** 2))), 4),
+            "rmse_offset_corrected": round(float(np.sqrt(np.mean(err_off ** 2))), 4),
+            "rmse_ols": round(float(np.sqrt(np.mean(err_ols ** 2))), 4),
+            "mae_offset_corrected": round(float(np.mean(np.abs(err_off))), 4),
+            "bias_uncorrected": round(float(np.mean(err_raw)), 4),
+            "bias_offset_corrected": round(float(np.mean(err_off)), 4),
+            "train_end_utc": train["cat_time_utc"].max().strftime("%Y-%m-%dT%H:%M:%SZ"),
+            "holdout_start_utc": test["cat_time_utc"].min().strftime("%Y-%m-%dT%H:%M:%SZ"),
+        })
+
+    epoch_comparison = {}
+    for label, mask in (
+        ("pre_2020", df["cat_time_utc"].dt.year < 2020),
+        ("2020_plus", df["cat_time_utc"].dt.year >= 2020),
+    ):
+        sub = df.loc[mask]
+        ml_mb = sub[(sub["cat_mag_type"] == "ml") & (sub["usgs_mag_type"] == "mb")]
+        mb_mb = sub[(sub["cat_mag_type"] == "mb") & (sub["usgs_mag_type"] == "mb")]
+        epoch_comparison[label] = {
+            "total_pairs": int(len(sub)),
+            "ml_minus_usgs_mb_n": int(len(ml_mb)),
+            "ml_minus_usgs_mb_mean": round(float((ml_mb["cat_mag"] - ml_mb["usgs_mag"]).mean()), 4) if len(ml_mb) else None,
+            "mb_minus_usgs_mb_n": int(len(mb_mb)),
+            "mb_minus_usgs_mb_mean": round(float((mb_mb["cat_mag"] - mb_mb["usgs_mag"]).mean()), 4) if len(mb_mb) else None,
+        }
+
+    return {
+        "total_pairs": int(len(df)),
+        "min_pairs": int(min_pairs),
+        "holdout_fraction": float(holdout_fraction),
+        "network_summary": network_summary,
+        "strata": sorted(strata, key=lambda s: -s["n_total"]),
+        "epoch_comparison": epoch_comparison,
+        "modeling_note": (
+            "Raw catalog magnitudes are preserved unchanged; direct Mw-family pairs for "
+            "regional ml feeds are too sparse to justify an empirical ml->Mw conversion."
+        ),
+    }
+
+
+def weichert_b_value(
+    df: pd.DataFrame,
+    completeness_table: Optional[list[tuple[float, float]]] = None,
+    max_mag: float = 8.0,
+    delta_m: float = 0.1,
+    end_year: Optional[float] = None,
+) -> dict:
+    """Estimate Gutenberg-Richter ``b`` and annual rates under unequal observation windows.
+
+    Implements Weichert (1980, BSSA 70(4):1337-1346) maximum-likelihood estimation
+    across magnitude bins ``[m_lo, m_hi)`` using ``scipy.optimize.brentq`` on
+    Eq. (5), asymptotic ``sigma_b`` from Eq. (8), and annual rate ``lambda(M>=m_min)``
+    from Eq. (6).
+
+    By default, ``completeness_table = [(3.0, 2020), (4.0, 1970), (5.0, 1965), (6.0, 1950)]``
+    and ``end_epoch_year`` is computed as the fractional UTC year
+    ``year + (dayofyear - 1) / 365.25`` of the latest catalog timestamp unless
+    ``end_year`` is explicitly supplied.
+    """
+    from scipy.optimize import brentq
+
+    if delta_m <= 0 or not math.isfinite(delta_m):
+        raise ValueError("delta_m must be positive and finite")
+    if completeness_table is None:
+        table = [(3.0, 2020.0), (4.0, 1970.0), (5.0, 1965.0), (6.0, 1950.0)]
+    else:
+        if not completeness_table:
+            raise ValueError("completeness_table must not be empty")
+        table = sorted(((float(m), float(y)) for m, y in completeness_table), key=lambda x: x[0])
+
+    m_min = table[0][0]
+    if max_mag <= m_min:
+        raise ValueError("max_mag must exceed minimum completeness magnitude")
+    if df is None or df.empty:
+        raise ValueError("Input catalog must not be empty")
+
+    t_utc = pd.to_datetime(df["time_utc"], utc=True, errors="coerce")
+    mags = pd.to_numeric(df["mag"], errors="coerce")
+    valid = t_utc.notna() & np.isfinite(mags)
+    if not valid.any():
+        raise ValueError("No events with valid timestamps and magnitudes")
+
+    t_valid = t_utc.loc[valid]
+    m_valid = mags.loc[valid].to_numpy(dtype=float)
+    ev_years = (t_valid.dt.year + (t_valid.dt.dayofyear - 1.0) / 365.25).to_numpy(dtype=float)
+    end_epoch = float(end_year) if end_year is not None else float(ev_years.max())
+
+    edges = np.arange(m_min, max_mag, delta_m)
+    edges = np.append(edges[edges < max_mag - 1e-12], max_mag)
+    m_centers = 0.5 * (edges[:-1] + edges[1:])
+
+    n_k = np.zeros(len(m_centers), dtype=float)
+    t_k = np.zeros(len(m_centers), dtype=float)
+    bins_out = []
+    for k, (m_lo, m_hi, m_c) in enumerate(zip(edges[:-1], edges[1:], m_centers)):
+        start_yr = table[0][1]
+        for thr_m, thr_yr in table:
+            if thr_m <= m_lo + 1e-12:
+                start_yr = thr_yr
+        dur = end_epoch - start_yr
+        if dur <= 0:
+            raise ValueError(f"Non-positive observation duration for bin [{m_lo:.2f}, {m_hi:.2f}): {dur}")
+        t_k[k] = dur
+        if k == len(m_centers) - 1:
+            mask = (m_valid >= m_lo - 1e-12) & (m_valid <= m_hi + 1e-12) & (ev_years >= start_yr - 1e-9)
+        else:
+            mask = (m_valid >= m_lo - 1e-12) & (m_valid < m_hi - 1e-12) & (ev_years >= start_yr - 1e-9)
+        cnt = float(mask.sum())
+        n_k[k] = cnt
+        bins_out.append({
+            "m_lo": round(float(m_lo), 3),
+            "m_hi": round(float(m_hi), 3),
+            "m_mid": round(float(m_c), 3),
+            "start_year": float(start_yr),
+            "duration_yr": round(float(dur), 3),
+            "count": int(cnt),
+        })
+
+    n_total = float(n_k.sum())
+    if n_total < 10:
+        raise ValueError(f"Too few events ({int(n_total)}) inside completeness windows for Weichert MLE")
+
+    m_bar = float(np.sum(n_k * m_centers) / n_total)
+    dm = m_centers - m_min
+
+    def _score(beta: float) -> float:
+        w = t_k * np.exp(-beta * dm)
+        return float(np.sum(w * m_centers) / np.sum(w) - m_bar)
+
+    beta_hat = float(brentq(_score, -5.0, 15.0, xtol=1e-12))
+    w_hat = t_k * np.exp(-beta_hat * dm)
+    w_sum = float(np.sum(w_hat))
+    mean_hat = float(np.sum(w_hat * m_centers) / w_sum)
+    var_hat = float(np.sum(w_hat * (m_centers - mean_hat) ** 2) / w_sum)
+
+    ln10 = math.log(10.0)
+    b_hat = beta_hat / ln10
+    sigma_beta = 1.0 / math.sqrt(n_total * var_hat) if var_hat > 0 else float("inf")
+    sigma_b = sigma_beta / ln10
+    lam_min = float(n_total * np.sum(np.exp(-beta_hat * dm)) / w_sum)
+
+    return {
+        "b_value": float(b_hat),
+        "sigma_b": float(sigma_b),
+        "beta": float(beta_hat),
+        "n_events": int(n_total),
+        "m_min": float(m_min),
+        "max_mag": float(max_mag),
+        "delta_m": float(delta_m),
+        "end_epoch_year": round(float(end_epoch), 4),
+        "annual_rate_m_ge_min": lam_min,
+        "annual_rate_m_ge_4_5": float(lam_min * math.exp(-beta_hat * (4.5 - m_min))) if m_min <= 4.5 else None,
+        "annual_rate_m_ge_5_0": float(lam_min * math.exp(-beta_hat * (5.0 - m_min))) if m_min <= 5.0 else None,
+        "completeness_table": [[float(m), float(y)] for m, y in table],
+        "bins": bins_out,
+    }

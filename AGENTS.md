@@ -18,7 +18,7 @@ math is the top priority** — bugs here are silent and end up in published clai
    [`docs/scientific-integrity.md`](docs/scientific-integrity.md) (December 2026 audit,
    specs `013`–`018`).
 2. Non-trivial work is **spec-first**: write `specs/NNN-slug.md` before code and
-   read the existing specs (`001`–`019`; `005` rejected, `019` in progress until merge)
+   read the existing specs (`001`–`020`; `005` rejected, `020` in progress until merge)
    for the subsystem you're touching.
 
 ## Hard rules (most-violated first)

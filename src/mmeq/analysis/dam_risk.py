@@ -10,10 +10,15 @@ import json
 from mmeq.analysis.seismology import select_scenario_event
 from mmeq.config import (
     AB03_SLAB_SIGMA_LN,
+    FAULT_BUFFER_KM,
+    FAULT_B_VALUE,
+    FAULT_SEISMOGENIC_WIDTH_KM,
+    FAULT_SHEAR_MODULUS_PA,
     GMPE_SIGMA_LN,
     INTRASLAB_DEPTH_KM,
     RISK_GRADE_THRESHOLDS,
     RISK_WEIGHTS,
+    SAGAING_SLIP_RATE_MM_YR,
 )
 
 logger = logging.getLogger(__name__)
@@ -662,6 +667,118 @@ def magnitude_bins(mc, minimum, maximum, step, b):
     return (edges[:-1] + edges[1:]) / 2, -np.diff(survival)
 
 
+_OFF_FAULT_CACHE: dict = {}
+
+
+def vectorized_distance_to_segments(lat: float, lon: float, seg_array: np.ndarray) -> np.ndarray:
+    """Compute ``cos(lat)``-scaled point-to-segment distances (km) for ``(N, 2, 2)`` segments.
+
+    ``seg_array`` holds ``((lon1, lat1), (lon2, lat2))`` pairs in degrees; taking
+    ``.min()`` matches :func:`distance_to_nearest_fault`.
+    """
+    segs = np.asarray(seg_array, dtype=float)
+    if segs.size == 0:
+        return np.array([], dtype=float)
+    cos_lat = math.cos(math.radians(float(lat)))
+    px = float(lon) * cos_lat
+    py = float(lat)
+    ax = segs[:, 0, 0] * cos_lat
+    ay = segs[:, 0, 1]
+    bx = segs[:, 1, 0] * cos_lat
+    by = segs[:, 1, 1]
+    dx = bx - ax
+    dy = by - ay
+    denom = dx * dx + dy * dy
+    safe_denom = np.where(denom > 0.0, denom, 1.0)
+    t = np.where(denom > 0.0, np.clip(((px - ax) * dx + (py - ay) * dy) / safe_denom, 0.0, 1.0), 0.0)
+    return np.hypot(px - (ax + t * dx), py - (ay + t * dy)) * 111.0
+
+
+def fault_moment_rate_nm_per_yr(
+    length_km: float,
+    width_km: float,
+    slip_rate_mm_yr: float,
+    shear_modulus_pa: float = FAULT_SHEAR_MODULUS_PA,
+    coupling: float = 1.0,
+) -> float:
+    """Seismic moment rate ``c * mu * L * W * s_dot`` in N*m/yr."""
+    if min(length_km, width_km, slip_rate_mm_yr, shear_modulus_pa, coupling) < 0:
+        raise ValueError("Moment-rate inputs must be nonnegative")
+    return float(coupling) * float(shear_modulus_pa) * (float(length_km) * 1e3) * (float(width_km) * 1e3) * (float(slip_rate_mm_yr) * 1e-3)
+
+
+def filter_off_fault_shallow_catalog(
+    declustered_df: pd.DataFrame,
+    seg_array: np.ndarray,
+    buffer_km: float = FAULT_BUFFER_KM,
+    min_mag: float = 5.0,
+    depth_split_km: float = INTRASLAB_DEPTH_KM,
+) -> tuple[pd.DataFrame, int]:
+    """Remove shallow (``depth < depth_split_km`` or NaN) ``mag >= min_mag`` rows within ``buffer_km``.
+
+    Deep intraslab events (``depth >= depth_split_km``) are always retained even at
+    zero epicentral distance so fault carving never removes subduction seismicity.
+    Returns ``(filtered_df, n_removed)``.
+    """
+    if declustered_df.empty or np.asarray(seg_array).size == 0 or buffer_km <= 0:
+        return declustered_df, 0
+
+    mags = pd.to_numeric(declustered_df["mag"], errors="coerce").to_numpy(dtype=float)
+    if "depth" in declustered_df.columns:
+        depths = pd.to_numeric(declustered_df["depth"], errors="coerce").to_numpy(dtype=float)
+        is_shallow = np.isnan(depths) | (depths < float(depth_split_km))
+    else:
+        is_shallow = np.ones(len(declustered_df), dtype=bool)
+
+    candidate_idx = np.flatnonzero(is_shallow & np.isfinite(mags) & (mags >= float(min_mag)))
+    if len(candidate_idx) == 0:
+        return declustered_df, 0
+
+    lats = pd.to_numeric(declustered_df["latitude"], errors="coerce").to_numpy(dtype=float)
+    lons = pd.to_numeric(declustered_df["longitude"], errors="coerce").to_numpy(dtype=float)
+    drop_mask = np.zeros(len(declustered_df), dtype=bool)
+    for idx in candidate_idx:
+        if math.isfinite(lats[idx]) and math.isfinite(lons[idx]):
+            if float(vectorized_distance_to_segments(lats[idx], lons[idx], seg_array).min()) <= float(buffer_km):
+                drop_mask[idx] = True
+
+    n_removed = int(drop_mask.sum())
+    if n_removed == 0:
+        return declustered_df, 0
+    return declustered_df.loc[~drop_mask], n_removed
+
+
+def _cached_off_fault_catalog(
+    declustered_df: pd.DataFrame,
+    seg_array: np.ndarray,
+    buffer_km: float,
+    min_mag: float,
+    depth_split_km: float,
+) -> tuple[pd.DataFrame, int]:
+    cols = ["latitude", "longitude", "mag"] + (["depth"] if "depth" in declustered_df.columns else [])
+    key = (
+        declustered_df[cols].to_numpy(dtype=float).tobytes(),
+        np.asarray(seg_array, dtype=float).tobytes(),
+        float(buffer_km),
+        float(min_mag),
+        float(depth_split_km),
+    )
+    cached = _OFF_FAULT_CACHE.get(key)
+    if cached is not None:
+        return cached
+    result = filter_off_fault_shallow_catalog(
+        declustered_df,
+        seg_array,
+        buffer_km=buffer_km,
+        min_mag=min_mag,
+        depth_split_km=depth_split_km,
+    )
+    if len(_OFF_FAULT_CACHE) > 8:
+        _OFF_FAULT_CACHE.clear()
+    _OFF_FAULT_CACHE[key] = result
+    return result
+
+
 def _zero_hazard_curve(pga_levels: np.ndarray) -> pd.DataFrame:
     z = np.zeros(len(pga_levels))
     return pd.DataFrame({
@@ -691,6 +808,12 @@ def compute_hazard_curve(
     depth_stratified: bool = True,
     depth_split_km: float = INTRASLAB_DEPTH_KM,
     slab_sigma_ln: Optional[float] = None,
+    include_fault_sources: bool = False,
+    fault_slip_rate_mm_yr: float = SAGAING_SLIP_RATE_MM_YR,
+    fault_width_km: float = FAULT_SEISMOGENIC_WIDTH_KM,
+    fault_buffer_km: float = FAULT_BUFFER_KM,
+    fault_b_val: float = FAULT_B_VALUE,
+    fault_coupling: float = 1.0,
 ) -> pd.DataFrame:
     """
     Cornell-McGuire hazard curve (PGA vs annual exceedance rate) at a site,
@@ -715,15 +838,38 @@ def compute_hazard_curve(
     into shallow crustal (``depth < depth_split_km`` or missing, evaluated with
     ASK08) and deep intraslab (``depth >= depth_split_km``, evaluated with AB03
     using 3D slant distance and rate-weighted mean bin focal depth).
+
+    When ``include_fault_sources=True`` (opt-in, spec 020), shallow crustal
+    ``M >= min_mag`` catalog events within ``fault_buffer_km`` of the GEM
+    Sagaing Fault trace (``GAF_127``) are carved from the smoothed background
+    to prevent double counting, and moment-balanced floating strike-slip
+    ruptures (Wells & Coppersmith 1994 rupture length) are integrated with
+    vertical strike-slip AS08. Default ``pga_levels`` extend to ``10**0.5`` g
+    when fault sources are enabled so near-fault curves bracket 1/475 yr.
     """
-    from scipy.stats import norm
+    from scipy.special import ndtr
 
     if pga_levels is None:
-        pga_levels = np.logspace(-3, 0, 50)
+        pga_levels = np.logspace(-3, 0.5, 60) if include_fault_sources else np.logspace(-3, 0, 50)
+
+    fault_trace = None
+    bg_df = declustered_df
+    if include_fault_sources:
+        from mmeq.analysis.gem_faults import load_sagaing_fault_trace
+
+        fault_trace = load_sagaing_fault_trace(step_km=5.0)
+        bg_df, _ = _cached_off_fault_catalog(
+            declustered_df,
+            fault_trace["segment_array"],
+            buffer_km=fault_buffer_km,
+            min_mag=min_mag,
+            depth_split_km=depth_split_km,
+        )
 
     site_coslat = math.cos(math.radians(site_lat))
+    log_pga_targets = np.log(pga_levels)
 
-    def _integrate_shallow(smoothed, mags, frac_bin, log_pga_targets) -> np.ndarray:
+    def _integrate_shallow(smoothed, mags, frac_bin) -> np.ndarray:
         cell_lat, cell_lon, annual_rate_cell = smoothed
         d_km = np.sqrt(
             ((cell_lat - site_lat) * 111.0) ** 2
@@ -747,98 +893,145 @@ def compute_hazard_curve(
                     continue
                 if sigma_ln > 0:
                     eps = (log_pga_targets - math.log(pga_median)) / sigma_ln
-                    out += lam_r * frac * norm.sf(eps)
+                    out += lam_r * frac * ndtr(-eps)
                 else:
                     out += lam_r * frac * (pga_levels < pga_median)
         return out
 
-    if not depth_stratified or "depth" not in declustered_df.columns:
+    if not depth_stratified or "depth" not in bg_df.columns:
         # Preserve exact legacy single-GMPE path when depth is absent or disabled.
         smoothed = _smoothed_seismicity(
-            declustered_df, mc, catalog_years, cell_deg, smooth_sigma_km
+            bg_df, mc, catalog_years, cell_deg, smooth_sigma_km
         )
         if smoothed is None:
-            return _zero_hazard_curve(pga_levels)
-        mags, frac_bin = magnitude_bins(mc, min_mag, max_mag, delta_m, b_val)
-        log_pga_targets = np.log(pga_levels)
-        rates = _integrate_shallow(smoothed, mags, frac_bin, log_pga_targets)
+            rates = np.zeros(len(pga_levels))
+        else:
+            mags, frac_bin = magnitude_bins(mc, min_mag, max_mag, delta_m, b_val)
+            rates = _integrate_shallow(smoothed, mags, frac_bin)
     else:
-        ev = declustered_df.dropna(subset=["latitude", "longitude", "mag"])
+        ev = bg_df.dropna(subset=["latitude", "longitude", "mag"])
         ev = ev[ev["mag"] >= mc]
         if ev.empty or catalog_years <= 0:
-            return _zero_hazard_curve(pga_levels)
-
-        depth_vals = pd.to_numeric(ev["depth"], errors="coerce")
-        shallow_df = ev[depth_vals.isna() | (depth_vals < depth_split_km)]
-        slab_df = ev[depth_vals.notna() & (depth_vals >= depth_split_km)].assign(
-            depth=depth_vals[depth_vals.notna() & (depth_vals >= depth_split_km)]
-        )
-
-        shallow_smoothed = (
-            _smoothed_seismicity(shallow_df, mc, catalog_years, cell_deg, smooth_sigma_km)
-            if not shallow_df.empty
-            else None
-        )
-        slab_smoothed = (
-            _smoothed_seismicity_with_depth(slab_df, mc, catalog_years, cell_deg, smooth_sigma_km)
-            if not slab_df.empty
-            else None
-        )
-        if shallow_smoothed is None and slab_smoothed is None:
-            return _zero_hazard_curve(pga_levels)
-
-        # Integrate only [max(min_mag, Mc), Mmax]. Retain the original GR rate
-        # above Mc without redistributing the omitted tails. Evaluate at midpoints.
-        mags, frac_bin = magnitude_bins(mc, min_mag, max_mag, delta_m, b_val)
-        log_pga_targets = np.log(pga_levels)
-
-        shallow_rates = (
-            _integrate_shallow(shallow_smoothed, mags, frac_bin, log_pga_targets)
-            if shallow_smoothed is not None
-            else np.zeros(len(pga_levels))
-        )
-
-        slab_rates = np.zeros(len(pga_levels))
-        if slab_smoothed is not None:
-            s_lat, s_lon, s_rate, s_depth = slab_smoothed
-            d_horiz_km = np.sqrt(
-                ((s_lat - site_lat) * 111.0) ** 2
-                + ((s_lon - site_lon) * 111.0 * site_coslat) ** 2
+            rates = np.zeros(len(pga_levels))
+        else:
+            depth_vals = pd.to_numeric(ev["depth"], errors="coerce")
+            shallow_df = ev[depth_vals.isna() | (depth_vals < depth_split_km)]
+            slab_df = ev[depth_vals.notna() & (depth_vals >= depth_split_km)].assign(
+                depth=depth_vals[depth_vals.notna() & (depth_vals >= depth_split_km)]
             )
-            d_slant = np.sqrt(d_horiz_km ** 2 + s_depth ** 2)
-            r_min = max(float(d_slant.min()) * 0.99, 5.0)
-            r_max = max(float(d_slant.max()) * 1.01, r_min * 1.01, 10.0)
-            r_edges = np.logspace(np.log10(r_min), np.log10(r_max), 41)
-            r_idx = np.clip(np.digitize(d_slant, r_edges) - 1, 0, len(r_edges) - 2)
-            r_centers = np.sqrt(r_edges[:-1] * r_edges[1:])
-            rate_by_r = np.zeros(len(r_centers))
-            depth_sum_by_r = np.zeros(len(r_centers))
-            np.add.at(rate_by_r, r_idx, s_rate)
-            np.add.at(depth_sum_by_r, r_idx, s_rate * s_depth)
 
-            eff_slab_sigma = (
-                slab_sigma_ln
-                if slab_sigma_ln is not None
-                else (AB03_SLAB_SIGMA_LN * (sigma_ln / GMPE_SIGMA_LN))
+            shallow_smoothed = (
+                _smoothed_seismicity(shallow_df, mc, catalog_years, cell_deg, smooth_sigma_km)
+                if not shallow_df.empty
+                else None
             )
-            for ri, r in enumerate(r_centers):
-                lam_r = rate_by_r[ri]
-                if lam_r <= 0:
-                    continue
-                h_bin = depth_sum_by_r[ri] / lam_r
-                for m, frac in zip(mags, frac_bin):
-                    pga_median = estimate_pga_ab03_intraslab(
-                        mag=float(m), rrup_km=float(r), depth_km=float(h_bin), vs30=vs30
+            slab_smoothed = (
+                _smoothed_seismicity_with_depth(slab_df, mc, catalog_years, cell_deg, smooth_sigma_km)
+                if not slab_df.empty
+                else None
+            )
+            if shallow_smoothed is None and slab_smoothed is None:
+                rates = np.zeros(len(pga_levels))
+            else:
+                # Integrate only [max(min_mag, Mc), Mmax]. Retain the original GR rate
+                # above Mc without redistributing the omitted tails. Evaluate at midpoints.
+                mags, frac_bin = magnitude_bins(mc, min_mag, max_mag, delta_m, b_val)
+
+                shallow_rates = (
+                    _integrate_shallow(shallow_smoothed, mags, frac_bin)
+                    if shallow_smoothed is not None
+                    else np.zeros(len(pga_levels))
+                )
+
+                slab_rates = np.zeros(len(pga_levels))
+                if slab_smoothed is not None:
+                    s_lat, s_lon, s_rate, s_depth = slab_smoothed
+                    d_horiz_km = np.sqrt(
+                        ((s_lat - site_lat) * 111.0) ** 2
+                        + ((s_lon - site_lon) * 111.0 * site_coslat) ** 2
                     )
-                    if pga_median <= 0:
-                        continue
-                    if eff_slab_sigma > 0:
-                        eps = (log_pga_targets - math.log(pga_median)) / eff_slab_sigma
-                        slab_rates += lam_r * frac * norm.sf(eps)
-                    else:
-                        slab_rates += lam_r * frac * (pga_levels < pga_median)
+                    d_slant = np.sqrt(d_horiz_km ** 2 + s_depth ** 2)
+                    r_min = max(float(d_slant.min()) * 0.99, 5.0)
+                    r_max = max(float(d_slant.max()) * 1.01, r_min * 1.01, 10.0)
+                    r_edges = np.logspace(np.log10(r_min), np.log10(r_max), 41)
+                    r_idx = np.clip(np.digitize(d_slant, r_edges) - 1, 0, len(r_edges) - 2)
+                    r_centers = np.sqrt(r_edges[:-1] * r_edges[1:])
+                    rate_by_r = np.zeros(len(r_centers))
+                    depth_sum_by_r = np.zeros(len(r_centers))
+                    np.add.at(rate_by_r, r_idx, s_rate)
+                    np.add.at(depth_sum_by_r, r_idx, s_rate * s_depth)
 
-        rates = shallow_rates + slab_rates
+                    eff_slab_sigma = (
+                        slab_sigma_ln
+                        if slab_sigma_ln is not None
+                        else (AB03_SLAB_SIGMA_LN * (sigma_ln / GMPE_SIGMA_LN))
+                    )
+                    for ri, r in enumerate(r_centers):
+                        lam_r = rate_by_r[ri]
+                        if lam_r <= 0:
+                            continue
+                        h_bin = depth_sum_by_r[ri] / lam_r
+                        for m, frac in zip(mags, frac_bin):
+                            pga_median = estimate_pga_ab03_intraslab(
+                                mag=float(m), rrup_km=float(r), depth_km=float(h_bin), vs30=vs30
+                            )
+                            if pga_median <= 0:
+                                continue
+                            if eff_slab_sigma > 0:
+                                eps = (log_pga_targets - math.log(pga_median)) / eff_slab_sigma
+                                slab_rates += lam_r * frac * ndtr(-eps)
+                            else:
+                                slab_rates += lam_r * frac * (pga_levels < pga_median)
+
+                rates = shallow_rates + slab_rates
+
+    if include_fault_sources and fault_trace is not None and fault_slip_rate_mm_yr > 0 and fault_coupling > 0:
+        total_len_km = fault_trace["total_length_km"]
+        ds_km = fault_trace["step_km"]
+        mo_dot = fault_moment_rate_nm_per_yr(
+            length_km=total_len_km,
+            width_km=fault_width_km,
+            slip_rate_mm_yr=fault_slip_rate_mm_yr,
+            shear_modulus_pa=FAULT_SHEAR_MODULUS_PA,
+            coupling=fault_coupling,
+        )
+        f_mags, f_weights = magnitude_bins(min_mag, min_mag, max_mag, delta_m, fault_b_val)
+        pmf = f_weights / f_weights.sum()
+        mean_m0 = float(np.sum(pmf * (10.0 ** (1.5 * f_mags + 9.05))))
+        lam_fault = mo_dot / mean_m0
+
+        seg_dists = vectorized_distance_to_segments(site_lat, site_lon, fault_trace["segment_array"])
+        r_edges = np.logspace(np.log10(1.0), np.log10(max(float(seg_dists.max()) * 1.01, 10.0)), 41)
+        r_centers = np.sqrt(r_edges[:-1] * r_edges[1:])
+        fault_rates = np.zeros(len(pga_levels))
+        for m, p_m in zip(f_mags, pmf):
+            # Wells & Coppersmith (1994) strike-slip surface rupture length (km).
+            l_rup = min(total_len_km, 10.0 ** (-2.57 + 0.62 * float(m)))
+            w_n = max(1, min(len(seg_dists), int(round(l_rup / ds_km))))
+            windows = np.lib.stride_tricks.sliding_window_view(seg_dists, w_n)
+            r_rups = np.maximum(windows.min(axis=1), 1.0)
+            r_idx = np.clip(np.digitize(r_rups, r_edges) - 1, 0, len(r_centers) - 1)
+            rate_by_r = np.zeros(len(r_centers))
+            np.add.at(rate_by_r, r_idx, (lam_fault * float(p_m)) / len(r_rups))
+            for ri in np.flatnonzero(rate_by_r > 0):
+                pga_median = estimate_pga_ask08(
+                    mag=float(m),
+                    rrup_km=float(r_centers[ri]),
+                    vs30=vs30,
+                    rake=180.0,
+                    dip=90.0,
+                )
+                if pga_median <= 0:
+                    continue
+                if sigma_ln > 0:
+                    eps = (log_pga_targets - math.log(pga_median)) / sigma_ln
+                    fault_rates += rate_by_r[ri] * ndtr(-eps)
+                else:
+                    fault_rates += rate_by_r[ri] * (pga_levels < pga_median)
+        rates = rates + fault_rates
+
+    if np.all(rates == 0) and not include_fault_sources:
+        return _zero_hazard_curve(pga_levels)
 
     prob_50yr = -np.expm1(-rates * 50)
     return pd.DataFrame({

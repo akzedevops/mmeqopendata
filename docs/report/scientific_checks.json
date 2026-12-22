@@ -314,32 +314,1009 @@
   "sensitivity_pga_475_g": [
     {
       "name": "Meikhtila",
-      "baseline": 0.1941950360743883,
-      "legacy_single_crustal_gmpe": 0.12931891667805473,
-      "omit_depth_ge_70km": 0.11801211332188151,
-      "rock_760": 0.16182405390882773,
-      "sigma_minus_20pct": 0.16913122518532595,
-      "sigma_plus_20pct": 0.229459121670774
+      "baseline": 0.1941998398442811,
+      "legacy_single_crustal_gmpe": 0.12932128021012418,
+      "hybrid_sagaing_fault_18mmyr": 0.3131761038953844,
+      "omit_depth_ge_70km": 0.1180141167858829,
+      "rock_760": 0.1618288412774486,
+      "sigma_minus_20pct": 0.16913535344533936,
+      "sigma_plus_20pct": 0.22946450350230524
     },
     {
       "name": "Kun Chaung",
-      "baseline": 0.13872039306339157,
-      "legacy_single_crustal_gmpe": 0.1316163738884042,
-      "omit_depth_ge_70km": 0.13253359378507032,
-      "rock_760": 0.12392851116978067,
-      "sigma_minus_20pct": 0.11765759436632006,
-      "sigma_plus_20pct": 0.1684839741157508
+      "baseline": 0.13872259091044045,
+      "legacy_single_crustal_gmpe": 0.13161871712969442,
+      "hybrid_sagaing_fault_18mmyr": 0.25623637179339187,
+      "omit_depth_ge_70km": 0.13253599642987793,
+      "rock_760": 0.12393138992958995,
+      "sigma_minus_20pct": 0.11765944935214091,
+      "sigma_plus_20pct": 0.1684878120616496
     },
     {
       "name": "Ta Nai Hka",
-      "baseline": 0.24986916589297012,
-      "legacy_single_crustal_gmpe": 0.18688164614855693,
-      "omit_depth_ge_70km": 0.18047730661206848,
-      "rock_760": 0.20483705629724058,
-      "sigma_minus_20pct": 0.212428284585503,
-      "sigma_plus_20pct": 0.3040641198466222
+      "baseline": 0.24987520883382963,
+      "legacy_single_crustal_gmpe": 0.18688530309814755,
+      "hybrid_sagaing_fault_18mmyr": 0.25078823079313994,
+      "omit_depth_ge_70km": 0.18047995112375842,
+      "rock_760": 0.20484136050012344,
+      "sigma_minus_20pct": 0.2124337171230431,
+      "sigma_plus_20pct": 0.3040704637314066
     }
   ],
+  "hybrid_fault_psha": {
+    "fault_id": "GAF_127",
+    "fault_name": "Sagaing Fault",
+    "length_km": 950.05,
+    "width_km": 15.0,
+    "slip_rate_mm_yr": 18.0,
+    "slip_rate_bounds_mm_yr": [
+      16.0,
+      20.0
+    ],
+    "buffer_km": 15.0,
+    "fault_b_value": 0.9,
+    "moment_rate_nm_per_yr": 7.695439454250815e+18,
+    "carved_shallow_events_m_ge_5": 12,
+    "portfolio_475yr_g": {
+      "min": 0.0028,
+      "max": 1.1136,
+      "mean": 0.2437,
+      "above_0_1g": 221,
+      "above_0_2g": 145,
+      "above_0_5g": 8,
+      "above_1_0g": 1
+    },
+    "near_sagaing_dams_le_15km": [
+      {
+        "name": "Thettaw",
+        "dist_to_sagaing_km": 1.37,
+        "vs30": 316.0,
+        "catalog_only_475_g": 0.1908,
+        "hybrid_16mmyr_475_g": 1.0661,
+        "hybrid_18mmyr_475_g": 1.1136,
+        "hybrid_20mmyr_475_g": 1.1517
+      },
+      {
+        "name": "Samon",
+        "dist_to_sagaing_km": 3.02,
+        "vs30": 229.0,
+        "catalog_only_475_g": 0.1871,
+        "hybrid_16mmyr_475_g": 0.9415,
+        "hybrid_18mmyr_475_g": 0.981,
+        "hybrid_20mmyr_475_g": 1.0127
+      },
+      {
+        "name": "Paung Laung (lower)",
+        "dist_to_sagaing_km": 3.2,
+        "vs30": 554.0,
+        "catalog_only_475_g": 0.1353,
+        "hybrid_16mmyr_475_g": 0.8871,
+        "hybrid_18mmyr_475_g": 0.9175,
+        "hybrid_20mmyr_475_g": 0.9525
+      },
+      {
+        "name": "Dam near 20.58N 96.17E",
+        "dist_to_sagaing_km": 5.04,
+        "vs30": 242.0,
+        "catalog_only_475_g": 0.2806,
+        "hybrid_16mmyr_475_g": 0.8318,
+        "hybrid_18mmyr_475_g": 0.8644,
+        "hybrid_20mmyr_475_g": 0.8907
+      },
+      {
+        "name": "Nancho",
+        "dist_to_sagaing_km": 7.85,
+        "vs30": 618.0,
+        "catalog_only_475_g": 0.1177,
+        "hybrid_16mmyr_475_g": 0.5806,
+        "hybrid_18mmyr_475_g": 0.6022,
+        "hybrid_20mmyr_475_g": 0.6228
+      },
+      {
+        "name": "Kyee Ni",
+        "dist_to_sagaing_km": 7.99,
+        "vs30": 241.0,
+        "catalog_only_475_g": 0.1779,
+        "hybrid_16mmyr_475_g": 0.673,
+        "hybrid_18mmyr_475_g": 0.6947,
+        "hybrid_20mmyr_475_g": 0.7177
+      },
+      {
+        "name": "Thauk Ye Khat 2",
+        "dist_to_sagaing_km": 8.01,
+        "vs30": 438.0,
+        "catalog_only_475_g": 0.126,
+        "hybrid_16mmyr_475_g": 0.6254,
+        "hybrid_18mmyr_475_g": 0.6532,
+        "hybrid_20mmyr_475_g": 0.6754
+      },
+      {
+        "name": "Male-Nattaung",
+        "dist_to_sagaing_km": 9.25,
+        "vs30": 329.0,
+        "catalog_only_475_g": 0.2673,
+        "hybrid_16mmyr_475_g": 0.6074,
+        "hybrid_18mmyr_475_g": 0.6302,
+        "hybrid_20mmyr_475_g": 0.6522
+      },
+      {
+        "name": "Bawgata",
+        "dist_to_sagaing_km": 14.8,
+        "vs30": 514.0,
+        "catalog_only_475_g": 0.1025,
+        "hybrid_16mmyr_475_g": 0.3815,
+        "hybrid_18mmyr_475_g": 0.3959,
+        "hybrid_20mmyr_475_g": 0.4075
+      }
+    ],
+    "gem_slip_rate_coverage": {
+      "total_features": 395,
+      "with_net_slip_rate": 13,
+      "without_net_slip_rate": 382,
+      "breakdown": [
+        {
+          "catalog_name": "Bird 2003",
+          "slip_type": "Dextral_Transform",
+          "total": 2,
+          "with_net_slip_rate": 2
+        },
+        {
+          "catalog_name": "Bird 2003",
+          "slip_type": "Spreading_Ridge",
+          "total": 4,
+          "with_net_slip_rate": 4
+        },
+        {
+          "catalog_name": "Bird 2003",
+          "slip_type": "Subduction_Thrust",
+          "total": 2,
+          "with_net_slip_rate": 2
+        },
+        {
+          "catalog_name": "EOS_SE_Asia",
+          "slip_type": "Dextral",
+          "total": 137,
+          "with_net_slip_rate": 0
+        },
+        {
+          "catalog_name": "EOS_SE_Asia",
+          "slip_type": "Normal",
+          "total": 36,
+          "with_net_slip_rate": 0
+        },
+        {
+          "catalog_name": "EOS_SE_Asia",
+          "slip_type": "Reverse",
+          "total": 19,
+          "with_net_slip_rate": 0
+        },
+        {
+          "catalog_name": "EOS_SE_Asia",
+          "slip_type": "Sinistral",
+          "total": 128,
+          "with_net_slip_rate": 0
+        },
+        {
+          "catalog_name": "EOS_SE_Asia",
+          "slip_type": "Subduction_Thrust",
+          "total": 2,
+          "with_net_slip_rate": 0
+        },
+        {
+          "catalog_name": "HimaTibetMap",
+          "slip_type": "Anticline",
+          "total": 2,
+          "with_net_slip_rate": 0
+        },
+        {
+          "catalog_name": "HimaTibetMap",
+          "slip_type": "Dextral",
+          "total": 13,
+          "with_net_slip_rate": 0
+        },
+        {
+          "catalog_name": "HimaTibetMap",
+          "slip_type": "Normal",
+          "total": 2,
+          "with_net_slip_rate": 0
+        },
+        {
+          "catalog_name": "HimaTibetMap",
+          "slip_type": "Reverse",
+          "total": 28,
+          "with_net_slip_rate": 5
+        },
+        {
+          "catalog_name": "HimaTibetMap",
+          "slip_type": "Sinistral",
+          "total": 20,
+          "with_net_slip_rate": 0
+        }
+      ],
+      "rated_features": [
+        {
+          "catalog_id": "GAF_544",
+          "catalog_name": "HimaTibetMap",
+          "fs_name": "Main Frontal Thrust",
+          "slip_type": "Reverse",
+          "net_slip_rate_mm_yr": 15.0
+        },
+        {
+          "catalog_id": "GAF_545",
+          "catalog_name": "HimaTibetMap",
+          "fs_name": "Main Frontal Thrust",
+          "slip_type": "Reverse",
+          "net_slip_rate_mm_yr": 15.0
+        },
+        {
+          "catalog_id": "GAF_546",
+          "catalog_name": "HimaTibetMap",
+          "fs_name": "Main Frontal Thrust",
+          "slip_type": "Reverse",
+          "net_slip_rate_mm_yr": 15.0
+        },
+        {
+          "catalog_id": "GAF_547",
+          "catalog_name": "HimaTibetMap",
+          "fs_name": "Main Frontal Thrust",
+          "slip_type": "Reverse",
+          "net_slip_rate_mm_yr": 15.0
+        },
+        {
+          "catalog_id": "GAF_548",
+          "catalog_name": "HimaTibetMap",
+          "fs_name": null,
+          "slip_type": "Reverse",
+          "net_slip_rate_mm_yr": 15.0
+        },
+        {
+          "catalog_id": "PB_4130.0",
+          "catalog_name": "Bird 2003",
+          "fs_name": null,
+          "slip_type": "Spreading_Ridge",
+          "net_slip_rate_mm_yr": 33.1
+        },
+        {
+          "catalog_id": "PB_4131.0",
+          "catalog_name": "Bird 2003",
+          "fs_name": null,
+          "slip_type": "Spreading_Ridge",
+          "net_slip_rate_mm_yr": 35.2
+        },
+        {
+          "catalog_id": "PB_4132.0",
+          "catalog_name": "Bird 2003",
+          "fs_name": null,
+          "slip_type": "Spreading_Ridge",
+          "net_slip_rate_mm_yr": 37.4
+        },
+        {
+          "catalog_id": "PB_4133.0",
+          "catalog_name": "Bird 2003",
+          "fs_name": null,
+          "slip_type": "Spreading_Ridge",
+          "net_slip_rate_mm_yr": 39.5
+        },
+        {
+          "catalog_id": "PB_4134.0",
+          "catalog_name": "Bird 2003",
+          "fs_name": null,
+          "slip_type": "Dextral_Transform",
+          "net_slip_rate_mm_yr": 40.6
+        },
+        {
+          "catalog_id": "PB_4137.0",
+          "catalog_name": "Bird 2003",
+          "fs_name": null,
+          "slip_type": "Dextral_Transform",
+          "net_slip_rate_mm_yr": 42.6
+        },
+        {
+          "catalog_id": "PB_4163.0",
+          "catalog_name": "Bird 2003",
+          "fs_name": null,
+          "slip_type": "Subduction_Thrust",
+          "net_slip_rate_mm_yr": 12.4
+        },
+        {
+          "catalog_id": "PB_4164.0",
+          "catalog_name": "Bird 2003",
+          "fs_name": null,
+          "slip_type": "Subduction_Thrust",
+          "net_slip_rate_mm_yr": 11.3
+        }
+      ],
+      "modeling_note": "Only vertical crustal strike-slip Sagaing Fault (GAF_127, 18 mm/yr cited from Vigny et al. 2003 / Maurin et al. 2010 / Wang et al. 2014 / Yang et al. 2023) is active in the OpenQuake-verified vertical strike-slip AS08 kernel; dipping thrusts (e.g., Main Frontal Thrust) and offshore spreading/subduction features (Bird 2003) are excluded."
+    }
+  },
+  "dam_provenance": {
+    "total_entries": 254,
+    "disposition_counts": {
+      "assigned_illustrative": 47,
+      "withheld_source_conflict": 2,
+      "withheld_ambiguous_type": 6,
+      "withheld_missing_type": 199
+    },
+    "size_missingness": {
+      "complete_all_3": 68,
+      "missing_at_least_1": 186,
+      "missing_all_3": 82
+    },
+    "mimu_feature_count": 34,
+    "mimu_features_within_1km": 32,
+    "mimu_match_radius_km": 1.0,
+    "mimu_match_counts": {
+      "within_1km_unique": 27,
+      "within_1km_ambiguous": 10,
+      "unmatched_gt_1km": 217
+    },
+    "mimu_sha256": "8cbffd99b09d7603116579a7e099c18914af9cf6eadf078d6270063ea05313d6"
+  },
+  "paired_magnitude_offsets": {
+    "total_pairs": 412,
+    "min_pairs": 10,
+    "holdout_fraction": 0.25,
+    "network_summary": {
+      "ems": {
+        "total_pairs": 106,
+        "usgs_mw_family_pairs": 3,
+        "usgs_mb_pairs": 103
+      },
+      "gfz": {
+        "total_pairs": 39,
+        "usgs_mw_family_pairs": 6,
+        "usgs_mb_pairs": 33
+      },
+      "in": {
+        "total_pairs": 188,
+        "usgs_mw_family_pairs": 3,
+        "usgs_mb_pairs": 185
+      },
+      "is": {
+        "total_pairs": 2,
+        "usgs_mw_family_pairs": 2,
+        "usgs_mb_pairs": 0
+      },
+      "regional": {
+        "total_pairs": 26,
+        "usgs_mw_family_pairs": 0,
+        "usgs_mb_pairs": 26
+      },
+      "th": {
+        "total_pairs": 50,
+        "usgs_mw_family_pairs": 0,
+        "usgs_mb_pairs": 50
+      },
+      "unknown": {
+        "total_pairs": 1,
+        "usgs_mw_family_pairs": 0,
+        "usgs_mb_pairs": 1
+      }
+    },
+    "strata": [
+      {
+        "cat_net": "in",
+        "cat_mag_type": "ml",
+        "usgs_mag_type": "mb",
+        "n_total": 136,
+        "n_train": 102,
+        "n_holdout": 34,
+        "mean_offset_cat_minus_usgs": -0.3039,
+        "std_offset": 0.3656,
+        "median_offset": -0.4,
+        "ols_intercept": 3.4394,
+        "ols_slope": 0.2186,
+        "rmse_uncorrected": 0.3334,
+        "rmse_offset_corrected": 0.3634,
+        "rmse_ols": 0.1575,
+        "mae_offset_corrected": 0.2903,
+        "bias_uncorrected": -0.1176,
+        "bias_offset_corrected": 0.1863,
+        "train_end_utc": "2025-08-07T14:31:00Z",
+        "holdout_start_utc": "2025-08-20T12:46:24Z"
+      },
+      {
+        "cat_net": "ems",
+        "cat_mag_type": "mb",
+        "usgs_mag_type": "mb",
+        "n_total": 56,
+        "n_train": 42,
+        "n_holdout": 14,
+        "mean_offset_cat_minus_usgs": 0.0143,
+        "std_offset": 0.0608,
+        "median_offset": 0.0,
+        "ols_intercept": 0.1185,
+        "ols_slope": 0.9708,
+        "rmse_uncorrected": 0.1091,
+        "rmse_offset_corrected": 0.1096,
+        "rmse_ols": 0.1021,
+        "mae_offset_corrected": 0.0638,
+        "bias_uncorrected": 0.0036,
+        "bias_offset_corrected": -0.0107,
+        "train_end_utc": "2023-06-30T05:44:04Z",
+        "holdout_start_utc": "2023-08-21T10:42:06Z"
+      },
+      {
+        "cat_net": "in",
+        "cat_mag_type": "mb",
+        "usgs_mag_type": "mb",
+        "n_total": 49,
+        "n_train": 37,
+        "n_holdout": 12,
+        "mean_offset_cat_minus_usgs": 0.0054,
+        "std_offset": 0.0705,
+        "median_offset": 0.0,
+        "ols_intercept": 0.2348,
+        "ols_slope": 0.9457,
+        "rmse_uncorrected": 0.1624,
+        "rmse_offset_corrected": 0.1589,
+        "rmse_ols": 0.1534,
+        "mae_offset_corrected": 0.1033,
+        "bias_uncorrected": 0.1042,
+        "bias_offset_corrected": 0.0988,
+        "train_end_utc": "2026-03-23T17:27:41Z",
+        "holdout_start_utc": "2026-03-25T16:01:23Z"
+      },
+      {
+        "cat_net": "ems",
+        "cat_mag_type": "ml",
+        "usgs_mag_type": "mb",
+        "n_total": 47,
+        "n_train": 35,
+        "n_holdout": 12,
+        "mean_offset_cat_minus_usgs": -0.0743,
+        "std_offset": 0.2638,
+        "median_offset": 0.0,
+        "ols_intercept": 2.5185,
+        "ols_slope": 0.4361,
+        "rmse_uncorrected": 0.3958,
+        "rmse_offset_corrected": 0.364,
+        "rmse_ols": 0.2219,
+        "mae_offset_corrected": 0.2876,
+        "bias_uncorrected": -0.2,
+        "bias_offset_corrected": -0.1257,
+        "train_end_utc": "2025-11-03T01:33:03Z",
+        "holdout_start_utc": "2025-11-17T01:04:38Z"
+      },
+      {
+        "cat_net": "th",
+        "cat_mag_type": "ml",
+        "usgs_mag_type": "mb",
+        "n_total": 31,
+        "n_train": 23,
+        "n_holdout": 8,
+        "mean_offset_cat_minus_usgs": -0.2087,
+        "std_offset": 0.3642,
+        "median_offset": -0.2,
+        "ols_intercept": 3.7713,
+        "ols_slope": 0.1292,
+        "rmse_uncorrected": 0.8016,
+        "rmse_offset_corrected": 0.6756,
+        "rmse_ols": 0.2529,
+        "mae_offset_corrected": 0.5707,
+        "bias_uncorrected": -0.55,
+        "bias_offset_corrected": -0.3413,
+        "train_end_utc": "2023-09-23T20:23:15Z",
+        "holdout_start_utc": "2024-10-05T15:41:48Z"
+      },
+      {
+        "cat_net": "gfz",
+        "cat_mag_type": "mb",
+        "usgs_mag_type": "mb",
+        "n_total": 28,
+        "n_train": 21,
+        "n_holdout": 7,
+        "mean_offset_cat_minus_usgs": 0.0057,
+        "std_offset": 0.067,
+        "median_offset": 0.0,
+        "ols_intercept": 0.0923,
+        "ols_slope": 0.9798,
+        "rmse_uncorrected": 0.0546,
+        "rmse_offset_corrected": 0.0545,
+        "rmse_ols": 0.0546,
+        "mae_offset_corrected": 0.0353,
+        "bias_uncorrected": 0.0043,
+        "bias_offset_corrected": -0.0014,
+        "train_end_utc": "2024-04-28T20:45:38Z",
+        "holdout_start_utc": "2024-06-02T08:44:58Z"
+      },
+      {
+        "cat_net": "regional",
+        "cat_mag_type": "mb",
+        "usgs_mag_type": "mb",
+        "n_total": 19,
+        "n_train": 14,
+        "n_holdout": 5,
+        "mean_offset_cat_minus_usgs": 0.0429,
+        "std_offset": 0.1342,
+        "median_offset": 0.0,
+        "ols_intercept": 1.1981,
+        "ols_slope": 0.7268,
+        "rmse_uncorrected": 0.1,
+        "rmse_offset_corrected": 0.1164,
+        "rmse_ols": 0.1616,
+        "mae_offset_corrected": 0.0857,
+        "bias_uncorrected": -0.02,
+        "bias_offset_corrected": -0.0629,
+        "train_end_utc": "2017-04-18T09:13:12Z",
+        "holdout_start_utc": "2017-05-06T14:48:50Z"
+      },
+      {
+        "cat_net": "th",
+        "cat_mag_type": "mb",
+        "usgs_mag_type": "mb",
+        "n_total": 19,
+        "n_train": 14,
+        "n_holdout": 5,
+        "mean_offset_cat_minus_usgs": 0.0,
+        "std_offset": 0.0679,
+        "median_offset": 0.0,
+        "ols_intercept": 0.7962,
+        "ols_slope": 0.8228,
+        "rmse_uncorrected": 0.0894,
+        "rmse_offset_corrected": 0.0894,
+        "rmse_ols": 0.0889,
+        "mae_offset_corrected": 0.08,
+        "bias_uncorrected": 0.04,
+        "bias_offset_corrected": 0.04,
+        "train_end_utc": "2021-08-06T20:16:06Z",
+        "holdout_start_utc": "2021-11-08T02:18:33Z"
+      }
+    ],
+    "epoch_comparison": {
+      "pre_2020": {
+        "total_pairs": 69,
+        "ml_minus_usgs_mb_n": 9,
+        "ml_minus_usgs_mb_mean": -0.0889,
+        "mb_minus_usgs_mb_n": 49,
+        "mb_minus_usgs_mb_mean": 0.0143
+      },
+      "2020_plus": {
+        "total_pairs": 343,
+        "ml_minus_usgs_mb_n": 211,
+        "ml_minus_usgs_mb_mean": -0.2335,
+        "mb_minus_usgs_mb_n": 123,
+        "mb_minus_usgs_mb_mean": 0.0191
+      }
+    },
+    "modeling_note": "Raw catalog magnitudes are preserved unchanged; direct Mw-family pairs for regional ml feeds are too sparse to justify an empirical ml->Mw conversion.",
+    "paired_csv_sha256": "4d5ab5c6e5aae2a84f6a2a375e1596e70bfca7ca2626bd52fd080d643a4abb2d"
+  },
+  "weichert_recurrence": {
+    "b_value": 0.7237191478158779,
+    "sigma_b": 0.009762211033810279,
+    "beta": 1.666424921275195,
+    "n_events": 3118,
+    "m_min": 3.0,
+    "max_mag": 8.0,
+    "delta_m": 0.1,
+    "end_epoch_year": 2026.9665,
+    "annual_rate_m_ge_min": 186.95719489775564,
+    "annual_rate_m_ge_4_5": 15.351946970349378,
+    "annual_rate_m_ge_5_0": 6.672735153152338,
+    "completeness_table": [
+      [
+        3.0,
+        2020.0
+      ],
+      [
+        4.0,
+        1970.0
+      ],
+      [
+        5.0,
+        1965.0
+      ],
+      [
+        6.0,
+        1950.0
+      ]
+    ],
+    "bins": [
+      {
+        "m_lo": 3.0,
+        "m_hi": 3.1,
+        "m_mid": 3.05,
+        "start_year": 2020.0,
+        "duration_yr": 6.966,
+        "count": 120
+      },
+      {
+        "m_lo": 3.1,
+        "m_hi": 3.2,
+        "m_mid": 3.15,
+        "start_year": 2020.0,
+        "duration_yr": 6.966,
+        "count": 104
+      },
+      {
+        "m_lo": 3.2,
+        "m_hi": 3.3,
+        "m_mid": 3.25,
+        "start_year": 2020.0,
+        "duration_yr": 6.966,
+        "count": 108
+      },
+      {
+        "m_lo": 3.3,
+        "m_hi": 3.4,
+        "m_mid": 3.35,
+        "start_year": 2020.0,
+        "duration_yr": 6.966,
+        "count": 125
+      },
+      {
+        "m_lo": 3.4,
+        "m_hi": 3.5,
+        "m_mid": 3.45,
+        "start_year": 2020.0,
+        "duration_yr": 6.966,
+        "count": 144
+      },
+      {
+        "m_lo": 3.5,
+        "m_hi": 3.6,
+        "m_mid": 3.55,
+        "start_year": 2020.0,
+        "duration_yr": 6.966,
+        "count": 126
+      },
+      {
+        "m_lo": 3.6,
+        "m_hi": 3.7,
+        "m_mid": 3.65,
+        "start_year": 2020.0,
+        "duration_yr": 6.966,
+        "count": 133
+      },
+      {
+        "m_lo": 3.7,
+        "m_hi": 3.8,
+        "m_mid": 3.75,
+        "start_year": 2020.0,
+        "duration_yr": 6.966,
+        "count": 97
+      },
+      {
+        "m_lo": 3.8,
+        "m_hi": 3.9,
+        "m_mid": 3.85,
+        "start_year": 2020.0,
+        "duration_yr": 6.966,
+        "count": 111
+      },
+      {
+        "m_lo": 3.9,
+        "m_hi": 4.0,
+        "m_mid": 3.95,
+        "start_year": 2020.0,
+        "duration_yr": 6.966,
+        "count": 95
+      },
+      {
+        "m_lo": 4.0,
+        "m_hi": 4.1,
+        "m_mid": 4.05,
+        "start_year": 1970.0,
+        "duration_yr": 56.966,
+        "count": 136
+      },
+      {
+        "m_lo": 4.1,
+        "m_hi": 4.2,
+        "m_mid": 4.15,
+        "start_year": 1970.0,
+        "duration_yr": 56.966,
+        "count": 146
+      },
+      {
+        "m_lo": 4.2,
+        "m_hi": 4.3,
+        "m_mid": 4.25,
+        "start_year": 1970.0,
+        "duration_yr": 56.966,
+        "count": 174
+      },
+      {
+        "m_lo": 4.3,
+        "m_hi": 4.4,
+        "m_mid": 4.35,
+        "start_year": 1970.0,
+        "duration_yr": 56.966,
+        "count": 211
+      },
+      {
+        "m_lo": 4.4,
+        "m_hi": 4.5,
+        "m_mid": 4.45,
+        "start_year": 1970.0,
+        "duration_yr": 56.966,
+        "count": 218
+      },
+      {
+        "m_lo": 4.5,
+        "m_hi": 4.6,
+        "m_mid": 4.55,
+        "start_year": 1970.0,
+        "duration_yr": 56.966,
+        "count": 223
+      },
+      {
+        "m_lo": 4.6,
+        "m_hi": 4.7,
+        "m_mid": 4.65,
+        "start_year": 1970.0,
+        "duration_yr": 56.966,
+        "count": 191
+      },
+      {
+        "m_lo": 4.7,
+        "m_hi": 4.8,
+        "m_mid": 4.75,
+        "start_year": 1970.0,
+        "duration_yr": 56.966,
+        "count": 158
+      },
+      {
+        "m_lo": 4.8,
+        "m_hi": 4.9,
+        "m_mid": 4.85,
+        "start_year": 1970.0,
+        "duration_yr": 56.966,
+        "count": 119
+      },
+      {
+        "m_lo": 4.9,
+        "m_hi": 5.0,
+        "m_mid": 4.95,
+        "start_year": 1970.0,
+        "duration_yr": 56.966,
+        "count": 86
+      },
+      {
+        "m_lo": 5.0,
+        "m_hi": 5.1,
+        "m_mid": 5.05,
+        "start_year": 1965.0,
+        "duration_yr": 61.966,
+        "count": 50
+      },
+      {
+        "m_lo": 5.1,
+        "m_hi": 5.2,
+        "m_mid": 5.15,
+        "start_year": 1965.0,
+        "duration_yr": 61.966,
+        "count": 62
+      },
+      {
+        "m_lo": 5.2,
+        "m_hi": 5.3,
+        "m_mid": 5.25,
+        "start_year": 1965.0,
+        "duration_yr": 61.966,
+        "count": 36
+      },
+      {
+        "m_lo": 5.3,
+        "m_hi": 5.4,
+        "m_mid": 5.35,
+        "start_year": 1965.0,
+        "duration_yr": 61.966,
+        "count": 27
+      },
+      {
+        "m_lo": 5.4,
+        "m_hi": 5.5,
+        "m_mid": 5.45,
+        "start_year": 1965.0,
+        "duration_yr": 61.966,
+        "count": 14
+      },
+      {
+        "m_lo": 5.5,
+        "m_hi": 5.6,
+        "m_mid": 5.55,
+        "start_year": 1965.0,
+        "duration_yr": 61.966,
+        "count": 23
+      },
+      {
+        "m_lo": 5.6,
+        "m_hi": 5.7,
+        "m_mid": 5.65,
+        "start_year": 1965.0,
+        "duration_yr": 61.966,
+        "count": 16
+      },
+      {
+        "m_lo": 5.7,
+        "m_hi": 5.8,
+        "m_mid": 5.75,
+        "start_year": 1965.0,
+        "duration_yr": 61.966,
+        "count": 14
+      },
+      {
+        "m_lo": 5.8,
+        "m_hi": 5.9,
+        "m_mid": 5.85,
+        "start_year": 1965.0,
+        "duration_yr": 61.966,
+        "count": 11
+      },
+      {
+        "m_lo": 5.9,
+        "m_hi": 6.0,
+        "m_mid": 5.95,
+        "start_year": 1965.0,
+        "duration_yr": 61.966,
+        "count": 9
+      },
+      {
+        "m_lo": 6.0,
+        "m_hi": 6.1,
+        "m_mid": 6.05,
+        "start_year": 1950.0,
+        "duration_yr": 76.966,
+        "count": 4
+      },
+      {
+        "m_lo": 6.1,
+        "m_hi": 6.2,
+        "m_mid": 6.15,
+        "start_year": 1950.0,
+        "duration_yr": 76.966,
+        "count": 5
+      },
+      {
+        "m_lo": 6.2,
+        "m_hi": 6.3,
+        "m_mid": 6.25,
+        "start_year": 1950.0,
+        "duration_yr": 76.966,
+        "count": 3
+      },
+      {
+        "m_lo": 6.3,
+        "m_hi": 6.4,
+        "m_mid": 6.35,
+        "start_year": 1950.0,
+        "duration_yr": 76.966,
+        "count": 2
+      },
+      {
+        "m_lo": 6.4,
+        "m_hi": 6.5,
+        "m_mid": 6.45,
+        "start_year": 1950.0,
+        "duration_yr": 76.966,
+        "count": 2
+      },
+      {
+        "m_lo": 6.5,
+        "m_hi": 6.6,
+        "m_mid": 6.55,
+        "start_year": 1950.0,
+        "duration_yr": 76.966,
+        "count": 2
+      },
+      {
+        "m_lo": 6.6,
+        "m_hi": 6.7,
+        "m_mid": 6.65,
+        "start_year": 1950.0,
+        "duration_yr": 76.966,
+        "count": 1
+      },
+      {
+        "m_lo": 6.7,
+        "m_hi": 6.8,
+        "m_mid": 6.75,
+        "start_year": 1950.0,
+        "duration_yr": 76.966,
+        "count": 0
+      },
+      {
+        "m_lo": 6.8,
+        "m_hi": 6.9,
+        "m_mid": 6.85,
+        "start_year": 1950.0,
+        "duration_yr": 76.966,
+        "count": 3
+      },
+      {
+        "m_lo": 6.9,
+        "m_hi": 7.0,
+        "m_mid": 6.95,
+        "start_year": 1950.0,
+        "duration_yr": 76.966,
+        "count": 3
+      },
+      {
+        "m_lo": 7.0,
+        "m_hi": 7.1,
+        "m_mid": 7.05,
+        "start_year": 1950.0,
+        "duration_yr": 76.966,
+        "count": 3
+      },
+      {
+        "m_lo": 7.1,
+        "m_hi": 7.2,
+        "m_mid": 7.15,
+        "start_year": 1950.0,
+        "duration_yr": 76.966,
+        "count": 0
+      },
+      {
+        "m_lo": 7.2,
+        "m_hi": 7.3,
+        "m_mid": 7.25,
+        "start_year": 1950.0,
+        "duration_yr": 76.966,
+        "count": 0
+      },
+      {
+        "m_lo": 7.3,
+        "m_hi": 7.4,
+        "m_mid": 7.35,
+        "start_year": 1950.0,
+        "duration_yr": 76.966,
+        "count": 1
+      },
+      {
+        "m_lo": 7.4,
+        "m_hi": 7.5,
+        "m_mid": 7.45,
+        "start_year": 1950.0,
+        "duration_yr": 76.966,
+        "count": 0
+      },
+      {
+        "m_lo": 7.5,
+        "m_hi": 7.6,
+        "m_mid": 7.55,
+        "start_year": 1950.0,
+        "duration_yr": 76.966,
+        "count": 0
+      },
+      {
+        "m_lo": 7.6,
+        "m_hi": 7.7,
+        "m_mid": 7.65,
+        "start_year": 1950.0,
+        "duration_yr": 76.966,
+        "count": 0
+      },
+      {
+        "m_lo": 7.7,
+        "m_hi": 7.8,
+        "m_mid": 7.75,
+        "start_year": 1950.0,
+        "duration_yr": 76.966,
+        "count": 2
+      },
+      {
+        "m_lo": 7.8,
+        "m_hi": 7.9,
+        "m_mid": 7.85,
+        "start_year": 1950.0,
+        "duration_yr": 76.966,
+        "count": 0
+      },
+      {
+        "m_lo": 7.9,
+        "m_hi": 8.0,
+        "m_mid": 7.95,
+        "start_year": 1950.0,
+        "duration_yr": 76.966,
+        "count": 0
+      }
+    ],
+    "aki_declustered_b_at_4_0": 0.6937384788587503,
+    "aki_declustered_b_at_4_5": 1.045268676780889
+  },
   "cross_network_duplicates": {
     "count": 27,
     "cross_network_count": 20,

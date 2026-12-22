@@ -75,6 +75,13 @@ GMPE_SIGMA_LN = float(os.environ.get("MMEQ_GMPE_SIGMA_LN", "0.65"))
 INTRASLAB_DEPTH_KM = float(os.environ.get("MMEQ_INTRASLAB_DEPTH_KM", "50.0"))
 # 0.27 * ln(10), Atkinson & Boore (2003) Table 2 in-slab PGA sigma_log10 = 0.27.
 AB03_SLAB_SIGMA_LN = float(os.environ.get("MMEQ_AB03_SLAB_SIGMA_LN", "0.621698"))
+# Opt-in active-fault PSHA constants for the vertical strike-slip Sagaing Fault
+# (GAF_127; Vigny et al. 2003, Maurin et al. 2010, Wang et al. 2014, Yang et al. 2023).
+SAGAING_SLIP_RATE_MM_YR = float(os.environ.get("MMEQ_SAGAING_SLIP_RATE_MM_YR", "18.0"))
+FAULT_SEISMOGENIC_WIDTH_KM = float(os.environ.get("MMEQ_FAULT_SEISMOGENIC_WIDTH_KM", "15.0"))
+FAULT_SHEAR_MODULUS_PA = float(os.environ.get("MMEQ_FAULT_SHEAR_MODULUS_PA", "3.0e10"))
+FAULT_BUFFER_KM = float(os.environ.get("MMEQ_FAULT_BUFFER_KM", "15.0"))
+FAULT_B_VALUE = float(os.environ.get("MMEQ_FAULT_B_VALUE", "0.9"))
 
 # Pin the scenario ("major") event used by dam-risk scoring and the aftershock
 # forecast to an explicit catalog id. When unset, the maximum-magnitude event

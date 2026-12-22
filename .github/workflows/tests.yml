@@ -65,3 +65,83 @@ jobs:
           cd go
           go vet ./...
           go test -race ./...
+
+  browser-ui:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+
+      - name: Cache pip
+        uses: actions/cache@v6
+        with:
+          path: ~/.cache/pip
+          key: ${{ runner.os }}-pip-${{ hashFiles('pyproject.toml') }}
+          restore-keys: |
+            ${{ runner.os }}-pip-
+
+      - name: Cache Playwright browsers
+        uses: actions/cache@v6
+        with:
+          path: ~/.cache/ms-playwright
+          key: ${{ runner.os }}-ms-playwright-1.52.0
+
+      - name: Install package and Playwright Chromium
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+          npm install --prefix /tmp/mmeq-pw --no-save playwright@1.52.0
+          npx --prefix /tmp/mmeq-pw playwright install --with-deps chromium
+
+      - name: Check committed maps and Dam Screening Explorer
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          import pandas as pd
+
+          events = pd.read_csv("quake_exports/csv/combined/earthquakes_combined.csv", low_memory=False)
+          years = pd.to_datetime(events["time_utc"], utc=True, errors="coerce", format="mixed").dt.year.dropna().astype(int)
+          Path("/tmp/mmeq-year-counts.json").write_text(json.dumps(years.value_counts().to_dict()))
+          PY
+          NODE_PATH=/tmp/mmeq-pw/node_modules node tools/check_map_filters.cjs docs/report /tmp/mmeq-year-counts.json
+
+      - name: Check freshly generated maps with a gap year
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          import pandas as pd
+          from mmeq.visualization.animated_map import build_animated_map
+          from mmeq.visualization.map import build_earthquake_map
+
+          out_dir = Path("/tmp/mmeq-fresh-report")
+          out_dir.mkdir(parents=True, exist_ok=True)
+          rows = []
+          for idx, year in enumerate([2021] * 20 + [2023] * 20 + [2024] * 20):
+              month = (idx % 12) + 1
+              day = (idx % 20) + 1
+              rows.append({
+                  "id": f"syn_{idx}",
+                  "time_utc": f"{year}-{month:02d}-{day:02d}T12:00:00Z",
+                  "time_mmt": f"{year}-{month:02d}-{day:02d} 18:30:00",
+                  "latitude": 19.0 + (idx % 10) * 0.5,
+                  "longitude": 95.5 + (idx % 5) * 0.2,
+                  "depth": 10.0 + (idx % 4) * 15.0,
+                  "mag": 3.5 + (idx % 5) * 0.6,
+              })
+          df = pd.DataFrame(rows)
+          build_earthquake_map(df, output_path=str(out_dir / "enhanced_earthquake_map.html"))
+          build_animated_map(df, output_path=str(out_dir / "animated_earthquake_map.html"))
+          counts = pd.to_datetime(df["time_utc"], utc=True).dt.year.value_counts().to_dict()
+          (out_dir / "expected.json").write_text(json.dumps({str(k): int(v) for k, v in counts.items()}))
+          PY
+          NODE_PATH=/tmp/mmeq-pw/node_modules node tools/check_map_filters.cjs /tmp/mmeq-fresh-report
+

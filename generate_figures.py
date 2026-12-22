@@ -409,11 +409,9 @@ df_dec = decluster_catalog(df)
 cat_years = max((df["time_utc"].max() - df["time_utc"].min()).days / 365.25, 1.0)
 b_val_fig, a_val_fig, mc_fig = calc_bval(df_dec["mag"])
 
-fig, ax = plt.subplots(figsize=(9, 7))
+fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(14, 5.8), sharey=True)
 
-# (site_lat, site_lon, vs30) — spec 006: hazard is now computed at the dam
-# coordinates with the smoothed-seismicity source model, not at a single
-# collapsed nearest-fault distance.
+# (a) Baseline depth-stratified catalog-only curves at 6 representative dams.
 representative_dams = []
 for name in ("Kun Chaung", "Taungnyo", "Dam near 21.77N 95.89E", "Ta Nai Hka",
              "Meikhtila", "Dam near 20.85N 96.03E"):
@@ -431,24 +429,65 @@ for i, (name, dlat, dlon, vs30) in enumerate(representative_dams):
     )
     valid = hc[hc["return_period_yr"] < 1e5]
     if len(valid) > 2:
-        ax.plot(valid["pga_g"], valid["return_period_yr"], line_styles[i % len(line_styles)],
-                linewidth=2, color=colors_hc[i], label=f"{name} ({dlat:.1f}N, Vs30={vs30})")
+        ax1.plot(valid["pga_g"], valid["return_period_yr"], line_styles[i % len(line_styles)],
+                 linewidth=2, color=colors_hc[i], label=f"{name} ({dlat:.1f}N, Vs30={vs30:.0f})")
 
-ax.axhline(475, color="gray", linestyle="--", alpha=0.5, label="475 yr (10% in 50 yr)")
-ax.axhline(2475, color="gray", linestyle=":", alpha=0.5, label="2475 yr (2% in 50 yr)")
-ax.set_xscale("log")
-ax.set_yscale("log")
-ax.set_xlabel("Peak Ground Acceleration (g)")
-ax.set_ylabel("Return Period (years)")
-ax.set_title("Seismic Hazard Curves at Representative Dam Sites")
-ax.legend(loc="lower right", fontsize=8)
-ax.set_xlim(0.01, 3)
-ax.set_ylim(1, 1e4)
-ax.grid(True, which="both", alpha=0.3)
+ax1.axhline(475, color="gray", linestyle="--", alpha=0.5, label="475 yr (10% in 50 yr)")
+ax1.axhline(2475, color="gray", linestyle=":", alpha=0.5, label="2475 yr (2% in 50 yr)")
+ax1.set_xscale("log")
+ax1.set_yscale("log")
+ax1.set_xlabel("Peak Ground Acceleration (g)")
+ax1.set_ylabel("Return Period (years)")
+ax1.set_title("(a) Catalog-Only Depth-Stratified PSHA")
+ax1.legend(loc="lower right", fontsize=7.5)
+ax1.set_xlim(0.01, 3)
+ax1.set_ylim(1, 1e4)
+ax1.grid(True, which="both", alpha=0.3)
+
+# (b) Near-Sagaing active-fault sensitivity (18 mm/yr GAF_127 + 15 km carved background).
+from mmeq.analysis.dam_risk import vectorized_distance_to_segments
+from mmeq.analysis.gem_faults import load_sagaing_fault_trace
+
+sag_trace = load_sagaing_fault_trace(step_km=5.0)
+sens_names = ["Thettaw", "Paung Laung (lower)", "Meikhtila", "Ta Nai Hka"]
+sens_colors = ["#d62728", "#ff7f0e", "#2ca02c", "#1f77b4"]
+sens_pga_grid = np.logspace(-2.5, 0.5, 80)
+for name, col in zip(sens_names, sens_colors):
+    row = risk.loc[risk.name == name].iloc[0]
+    d_sag = float(vectorized_distance_to_segments(row.latitude, row.longitude, sag_trace["segment_array"]).min())
+    hc_cat = compute_hazard_curve(
+        site_lat=row.latitude, site_lon=row.longitude, vs30=row.vs30, declustered_df=df_dec,
+        b_val=b_val_fig, mc=mc_fig, catalog_years=cat_years,
+        pga_levels=sens_pga_grid, include_fault_sources=False,
+    )
+    hc_hyb = compute_hazard_curve(
+        site_lat=row.latitude, site_lon=row.longitude, vs30=row.vs30, declustered_df=df_dec,
+        b_val=b_val_fig, mc=mc_fig, catalog_years=cat_years,
+        pga_levels=sens_pga_grid, include_fault_sources=True,
+    )
+    v_cat = hc_cat[hc_cat["return_period_yr"] < 1e5]
+    v_hyb = hc_hyb[hc_hyb["return_period_yr"] < 1e5]
+    ax2.plot(v_cat["pga_g"], v_cat["return_period_yr"], "-", linewidth=1.8, color=col, alpha=0.85,
+             label=f"{name} ({d_sag:.1f} km) — catalog")
+    ax2.plot(v_hyb["pga_g"], v_hyb["return_period_yr"], "--", linewidth=2.0, color=col,
+             label=f"{name} — hybrid 18 mm/yr")
+
+ax2.axhline(475, color="gray", linestyle="--", alpha=0.5)
+ax2.axhline(2475, color="gray", linestyle=":", alpha=0.5)
+ax2.set_xscale("log")
+ax2.set_yscale("log")
+ax2.set_xlabel("Peak Ground Acceleration (g)")
+ax2.set_title("(b) Sagaing Fault (18 mm/yr) vs Catalog-Only")
+ax2.legend(loc="lower right", fontsize=7.0)
+ax2.set_xlim(0.01, 3.2)
+ax2.set_ylim(1, 1e4)
+ax2.grid(True, which="both", alpha=0.3)
+
+fig.tight_layout(w_pad=2.0)
 fig.savefig(f"{OUT}/fig10_hazard_curves.pdf")
 fig.savefig(f"{OUT}/fig10_hazard_curves.png")
 plt.close()
-print("Figure 10: Hazard curves")
+print("Figure 10: Hazard curves (2-panel catalog vs hybrid Sagaing)")
 
 # ========== Figure 11: Coulomb stress transfer map ==========
 from mmeq.analysis.coulomb import compute_coulomb_grid, compute_coulomb_at_dams

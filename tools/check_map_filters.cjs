@@ -111,7 +111,97 @@ async function main() {
                 assert.ok(bounds && bounds.x >= 0 && bounds.y >= 0 && bounds.x + bounds.width <= 390 && bounds.y + bounds.height <= 844, selector);
             }
             assert.deepEqual(errors, []);
+            if (!animated) {
+                await page.setViewportSize({ width: 1200, height: 800 });
+                const osmToggle = page.locator('.leaflet-control-layers-overlays label', { hasText: /OSM Buildings/i });
+                if (await osmToggle.count() > 0) {
+                    const beforeTotal = await page.evaluate(() => {
+                        window.__osmHydrated = null;
+                        testMap.once('overlayadd', e => {
+                            window.__osmHydrated = {
+                                count: e.layer && e.layer.getLayers ? e.layer.getLayers().length : -1,
+                            };
+                        });
+                        return Object.keys(testMap._layers).length;
+                    });
+                    const checkbox = osmToggle.locator('input[type="checkbox"]');
+                    assert.equal(await checkbox.isChecked(), false, 'OSM overlay should start unchecked (lazy)');
+                    await page.locator('.leaflet-control-layers').hover();
+                    await checkbox.waitFor({ state: 'visible' });
+                    await checkbox.click();
+                    const osmResult = await page.evaluate(() => ({
+                        hydrated: window.__osmHydrated,
+                        afterTotal: Object.keys(testMap._layers).length,
+                    }));
+                    assert.ok(osmResult.hydrated && osmResult.hydrated.count > 0, 'OSM overlay failed to hydrate on overlayadd');
+                    assert.ok(osmResult.afterTotal > beforeTotal);
+                    await page.locator('.leaflet-control-layers').hover();
+                    await checkbox.waitFor({ state: 'visible' });
+                    await checkbox.click();
+                    assert.deepEqual(errors, []);
+                    console.log('PASS', filename, 'lazy OSM hydration check (unchecked -> hydrated ' + osmResult.hydrated.count + ' markers)');
+                }
+            }
             console.log('PASS', filename, 'year filters, reset, counts, controls, and playback');
+            await page.close();
+        }
+
+        const siteDir = path.resolve(directory, '..');
+        const indexPath = path.join(siteDir, 'index.html');
+        const pubPath = path.join(directory, 'publication.json');
+        if (fs.existsSync(indexPath) && fs.existsSync(pubPath)) {
+            const pub = JSON.parse(fs.readFileSync(pubPath, 'utf8'));
+            const screening = Array.isArray(pub.dam_screening) ? pub.dam_screening : [];
+            const page = await browser.newPage({ viewport: { width: 1200, height: 800 } });
+            const errors = [];
+            page.on('pageerror', error => errors.push(error.message));
+            await page.route('**/*', async route => {
+                const url = new URL(route.request().url());
+                if (url.hostname === 'map-test.invalid' && url.pathname.startsWith('/__site__/')) {
+                    const rel = decodeURIComponent(url.pathname.slice('/__site__/'.length));
+                    const local = path.resolve(siteDir, '.' + path.sep + rel);
+                    if (local.startsWith(siteDir + path.sep) && fs.existsSync(local)) {
+                        return route.fulfill({ path: local });
+                    }
+                }
+                return route.abort();
+            });
+            await page.goto('https://map-test.invalid/__site__/index.html');
+            await page.waitForFunction(() => document.querySelectorAll('#risk-tbody tr').length > 0);
+            const expectedCount = (gradeChoice, statusChoice, query) => screening.filter(dam => {
+                const name = String(dam.name || '');
+                const status = String(dam.status || '');
+                const lo = dam.risk_grade || '';
+                const hi = dam.risk_grade_upper || lo;
+                if (query && !(`${name} ${status}`).toLowerCase().includes(query.toLowerCase())) return false;
+                if (statusChoice === 'Complete' && status !== 'Complete') return false;
+                if (statusChoice === 'other' && status === 'Complete') return false;
+                if (gradeChoice === 'high_lower' && lo !== 'High' && lo !== 'Critical') return false;
+                if (gradeChoice === 'high_upper' && hi !== 'High' && hi !== 'Critical') return false;
+                if (gradeChoice === 'critical_lower' && lo !== 'Critical') return false;
+                return true;
+            }).length;
+
+            if (screening.length > 0) {
+                for (const gradeChoice of ['high_lower', 'high_upper', 'critical_lower', 'all']) {
+                    await page.selectOption('#dam-grade-filter', gradeChoice);
+                    for (const statusChoice of ['all', 'Complete', 'other']) {
+                        await page.selectOption('#dam-status-filter', statusChoice);
+                        const rows = await page.locator('#risk-tbody tr').count();
+                        const exp = expectedCount(gradeChoice, statusChoice, '');
+                        assert.equal(rows, exp === 0 ? 1 : exp, `Mismatch for ${gradeChoice}/${statusChoice}`);
+                    }
+                }
+                await page.selectOption('#dam-grade-filter', 'all');
+                await page.selectOption('#dam-status-filter', 'all');
+                const sampleName = String(screening[0].name || '').slice(0, 6);
+                await page.fill('#dam-search', sampleName);
+                const rows = await page.locator('#risk-tbody tr').count();
+                const expSearch = expectedCount('all', 'all', sampleName);
+                assert.equal(rows, expSearch === 0 ? 1 : expSearch, 'Search filter count mismatch');
+            }
+            assert.deepEqual(errors, []);
+            console.log('PASS index.html Dam Screening Explorer filters and search (' + screening.length + ' dams)');
             await page.close();
         }
     } finally {

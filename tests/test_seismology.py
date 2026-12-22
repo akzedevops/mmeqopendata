@@ -197,9 +197,10 @@ class TestSelectScenarioEvent:
         rng = np.random.default_rng(7)
         ms = pd.Timestamp("2025-03-28 06:20:52")
         hours = np.sort(rng.uniform(0.2, 30 * 24, 60))
+        from datetime import timedelta
         after = pd.DataFrame({
             "id": [f"as{i}" for i in range(60)],
-            "time_utc": [ms + pd.Timedelta(hours=h) for h in hours],
+            "time_utc": [ms + timedelta(hours=float(h)) for h in hours],
             "latitude": 21.9, "longitude": 95.9, "depth": 10.0,
             "mag": rng.uniform(3.0, 5.0, 60),
         })
