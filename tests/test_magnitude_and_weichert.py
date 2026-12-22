@@ -113,3 +113,69 @@ def test_evaluate_paired_magnitude_offsets_archived_and_synthetic():
     assert st["rmse_offset_corrected"] == pytest.approx(0.0, abs=1e-4)
     with pytest.raises(ValueError):
         evaluate_paired_magnitude_offsets(syn, holdout_fraction=1.0)
+
+
+def test_weichert_excludes_events_after_end_year():
+    rng = np.random.default_rng(7)
+    mags_pre = _sample_gr_magnitudes(rng, 1000, m_min=4.0, b=1.0, delta_m=0.1)
+    mags_pre = mags_pre[mags_pre < 7.95]
+    t_pre = pd.to_datetime(
+        [f"{1970 + int(y)}-06-15" for y in rng.integers(0, 50, len(mags_pre))],
+        utc=True,
+    )
+    df_pre = pd.DataFrame({"time_utc": t_pre, "mag": mags_pre})
+
+    mags_post = _sample_gr_magnitudes(rng, 1000, m_min=4.0, b=1.0, delta_m=0.1)
+    mags_post = mags_post[mags_post < 7.95]
+    t_post = pd.to_datetime(["2025-06-15"] * len(mags_post), utc=True)
+    df_both = pd.concat([df_pre, pd.DataFrame({"time_utc": t_post, "mag": mags_post})], ignore_index=True)
+
+    res_pre = weichert_b_value(df_pre, completeness_table=[(4.0, 1970)], max_mag=8.0, delta_m=0.1, end_year=2020.0)
+    res_both = weichert_b_value(df_both, completeness_table=[(4.0, 1970)], max_mag=8.0, delta_m=0.1, end_year=2020.0)
+    assert res_both["n_events"] == res_pre["n_events"]
+    assert res_both["b_value"] == pytest.approx(res_pre["b_value"], abs=1e-12)
+    assert res_both["annual_rate_m_ge_min"] == pytest.approx(res_pre["annual_rate_m_ge_min"], abs=1e-12)
+
+
+def test_build_pairs_retains_existing_usgs_reference_for_regional_match(tmp_path):
+    import sys
+
+    tools_dir = str((__import__("pathlib").Path(__file__).resolve().parents[1] / "tools"))
+    if tools_dir not in sys.path:
+        sys.path.insert(0, tools_dir)
+    from build_paired_magnitudes import build_pairs
+
+    cat_csv = tmp_path / "cat.csv"
+    pd.DataFrame([
+        {
+            "id": "us123",
+            "net": "us",
+            "time_utc": "2024-05-01T10:00:00Z",
+            "latitude": 21.0,
+            "longitude": 96.0,
+            "mag": 4.8,
+            "magType": "mb",
+        },
+        {
+            "id": "th_123",
+            "net": None,
+            "time_utc": "2024-05-01T10:00:02Z",
+            "latitude": 21.02,
+            "longitude": 96.01,
+            "mag": 4.5,
+            "magType": "ml",
+        },
+    ]).to_csv(cat_csv, index=False)
+
+    t_ms = int(pd.Timestamp("2024-05-01T10:00:00Z").timestamp() * 1000)
+    features = [{
+        "id": "us123",
+        "properties": {"time": t_ms, "mag": 4.8, "magType": "mb"},
+        "geometry": {"coordinates": [96.0, 21.0, 10.0]},
+    }]
+    paired = build_pairs(str(cat_csv), features, window_s=35.0, dup_km=250.0)
+    assert len(paired) == 1
+    assert paired.loc[0, "cat_id"] == "th_123"
+    assert paired.loc[0, "cat_net"] == "th"
+    assert paired.loc[0, "usgs_id"] == "us123"
+

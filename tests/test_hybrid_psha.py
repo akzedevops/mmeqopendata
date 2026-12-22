@@ -136,14 +136,14 @@ def test_hybrid_psha_behavior_near_and_far_field():
     assert pga_at_475(base_far) > 0.15
     assert abs(pga_at_475(hyb_far) - pga_at_475(base_far)) < 0.005
 
-    # Zero slip rate reduces strictly to the carved residual background.
+    # Zero slip rate reduces strictly to the carved residual background (at min(mc, min_mag)).
     zero_slip = compute_hazard_curve(
         near_lat, near_lon, 316.0, cat, 0.9, 4.7, 50.0,
         pga_levels=base_near["pga_g"].to_numpy(),
         include_fault_sources=True,
         fault_slip_rate_mm_yr=0.0,
     )
-    carved, _ = filter_off_fault_shallow_catalog(cat, trace["segment_array"], buffer_km=15.0, min_mag=5.0)
+    carved, _ = filter_off_fault_shallow_catalog(cat, trace["segment_array"], buffer_km=15.0, min_mag=4.7)
     res_only = compute_hazard_curve(
         near_lat, near_lon, 316.0, carved, 0.9, 4.7, 50.0,
         pga_levels=base_near["pga_g"].to_numpy(),
@@ -151,3 +151,22 @@ def test_hybrid_psha_behavior_near_and_far_field():
     )
     np.testing.assert_allclose(zero_slip["annual_rate"], res_only["annual_rate"], rtol=0.0, atol=1e-15)
     assert math.isfinite(pga_hyb_near)
+
+
+def test_hybrid_psha_carves_between_mc_and_min_mag():
+    trace = load_sagaing_fault_trace(step_km=5.0)
+    mid_seg = trace["segments"][len(trace["segments"]) // 2]
+    on_lat, on_lon = mid_seg[0][1], mid_seg[0][0]
+    cat = pd.DataFrame({
+        "latitude": [on_lat],
+        "longitude": [on_lon],
+        "depth": [10.0],
+        "mag": [4.8],
+    })
+    # With mc=4.7 and min_mag=5.0, a shallow on-fault M4.8 must be carved when fault sources are enabled.
+    hc = compute_hazard_curve(
+        on_lat, on_lon, 316.0, cat, 0.9, 4.7, 50.0,
+        include_fault_sources=True,
+        fault_slip_rate_mm_yr=0.0,
+    )
+    assert float(hc["annual_rate"].max()) == 0.0

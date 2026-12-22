@@ -862,7 +862,7 @@ def compute_hazard_curve(
             declustered_df,
             fault_trace["segment_array"],
             buffer_km=fault_buffer_km,
-            min_mag=min_mag,
+            min_mag=min(float(mc), float(min_mag)),
             depth_split_km=depth_split_km,
         )
 
@@ -1039,7 +1039,12 @@ def compute_hazard_curve(
         "annual_rate": rates,
         "annual_prob": -np.expm1(-rates),
         "prob_50yr": prob_50yr,
-        "return_period_yr": np.where(rates > 0, 1.0 / rates, np.inf),
+        "return_period_yr": np.divide(
+            1.0,
+            rates,
+            out=np.full_like(rates, np.inf, dtype=float),
+            where=rates > 0,
+        ),
     })
 
 

@@ -583,9 +583,19 @@ def weichert_b_value(
             raise ValueError(f"Non-positive observation duration for bin [{m_lo:.2f}, {m_hi:.2f}): {dur}")
         t_k[k] = dur
         if k == len(m_centers) - 1:
-            mask = (m_valid >= m_lo - 1e-12) & (m_valid <= m_hi + 1e-12) & (ev_years >= start_yr - 1e-9)
+            mask = (
+                (m_valid >= m_lo - 1e-12)
+                & (m_valid <= m_hi + 1e-12)
+                & (ev_years >= start_yr - 1e-9)
+                & (ev_years <= end_epoch + 1e-9)
+            )
         else:
-            mask = (m_valid >= m_lo - 1e-12) & (m_valid < m_hi - 1e-12) & (ev_years >= start_yr - 1e-9)
+            mask = (
+                (m_valid >= m_lo - 1e-12)
+                & (m_valid < m_hi - 1e-12)
+                & (ev_years >= start_yr - 1e-9)
+                & (ev_years <= end_epoch + 1e-9)
+            )
         cnt = float(mask.sum())
         n_k[k] = cnt
         bins_out.append({

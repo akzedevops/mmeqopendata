@@ -1,6 +1,7 @@
 """Tests for the non-destructive dam provenance and MIMU 2025 spatial audit."""
 
 from pathlib import Path
+from urllib.parse import urlparse
 
 from mmeq.analysis.dam_provenance import audit_dam_provenance, load_mimu_hydropower
 from mmeq.analysis.integrity import digest
@@ -36,10 +37,11 @@ def test_dam_provenance_audit_counts_and_citations():
         assert row["fragility_class"] == "unknown"
         assert row["literature_reference_url"].startswith("https://")
     paung = conflicts[conflicts["name"] == "Paung Laung (lower)"].iloc[0]
-    assert "openjicareport.jica.go.jp" in paung["literature_reference_url"]
-    assert "moep.gov.mm" in paung["literature_reference_url"]
+    paung_hosts = {urlparse(u.strip()).hostname for u in paung["literature_reference_url"].split(";") if u.strip()}
+    assert paung_hosts == {"openjicareport.jica.go.jp", "www.moep.gov.mm"}
     thauk = conflicts[conflicts["name"] == "Thauk Ye Khat 2"].iloc[0]
-    assert "burmalibrary.org" in thauk["literature_reference_url"]
+    thauk_hosts = {urlparse(u.strip()).hostname for u in thauk["literature_reference_url"].split(";") if u.strip()}
+    assert thauk_hosts == {"www.burmalibrary.org", "doi.org"}
 
     # Raw inventory file remains valid and unaltered with 254 entries.
     assert digest(REPO_ROOT / "myanmar_dams.geojson")

@@ -239,11 +239,12 @@ def write_diagnostics(catalog, risk, output):
     )
 
     sagaing = load_sagaing_fault_trace(step_km=5.0)
+    carve_min_mag = min(float(mc), 5.0)
     _, n_carved = filter_off_fault_shallow_catalog(
         dec,
         sagaing["segment_array"],
         buffer_km=config.FAULT_BUFFER_KM,
-        min_mag=5.0,
+        min_mag=carve_min_mag,
         depth_split_km=config.INTRASLAB_DEPTH_KM,
     )
     mo_dot = fault_moment_rate_nm_per_yr(
@@ -298,7 +299,8 @@ def write_diagnostics(catalog, risk, output):
         "buffer_km": float(config.FAULT_BUFFER_KM),
         "fault_b_value": float(config.FAULT_B_VALUE),
         "moment_rate_nm_per_yr": float(mo_dot),
-        "carved_shallow_events_m_ge_5": int(n_carved),
+        "carve_threshold_mag": round(carve_min_mag, 2),
+        "carved_shallow_events_m_ge_mc": int(n_carved),
         "portfolio_475yr_g": {
             "min": round(float(hyb_arr.min()), 4),
             "max": round(float(hyb_arr.max()), 4),

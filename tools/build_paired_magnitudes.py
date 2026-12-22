@@ -75,17 +75,19 @@ def build_pairs(
 ) -> pd.DataFrame:
     cat = pd.read_csv(catalog_path, low_memory=False)
     cat["net_inf"] = [infer_event_network(i, n) for i, n in zip(cat["id"], cat["net"])]
+    cat = cat[cat["net_inf"] != "us"].reset_index(drop=True)
+    if cat.empty:
+        return pd.DataFrame(columns=OUTPUT_COLUMNS)
     t_utc = pd.to_datetime(cat["time_utc"], utc=True)
     ct = (t_utc - pd.Timestamp("1970-01-01", tz="UTC")).dt.total_seconds().to_numpy(dtype=float)
     clat = pd.to_numeric(cat["latitude"], errors="coerce").to_numpy(dtype=float)
     clon = pd.to_numeric(cat["longitude"], errors="coerce").to_numpy(dtype=float)
-    cat_ids = set(cat["id"].astype(str))
 
     rows = []
     seen_pairs = set()
     for feat in features:
         uid = str(feat.get("id") or "")
-        if not uid or uid in cat_ids:
+        if not uid:
             continue
         props = feat.get("properties") or {}
         if props.get("time") is None or props.get("mag") is None:
@@ -106,8 +108,6 @@ def build_pairs(
             continue
         best = int(ok[np.argmin(dt[ok])])
         crow = cat.iloc[best]
-        if crow["net_inf"] == "us":
-            continue
         cat_mag = pd.to_numeric(crow["mag"], errors="coerce")
         if not np.isfinite(cat_mag):
             continue
