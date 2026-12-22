@@ -1,5 +1,5 @@
 {
-  "catalog_sha256": "017caf2715f7d11ee4d8de84e1f83075d8e18cc5a47449e31c623f4084621173",
+  "catalog_sha256": "ca3c2650f91e1fbb03e3b5a033667719eb3d5dea66f772bde5b458d3821c1c64",
   "provenance": {
     "inventory_sha256": "c81ce56376f85e89776cdb486bbc2070e03a7003056cd3fcf94b1b6dfa4c9890",
     "rupture_sha256": "6e256168653aa263821e227d40e70ef00df73a8a26767c2e7f9c485d7ada6dcb",
@@ -32,8 +32,8 @@
     "SensitivityLow": "19.3",
     "SensitivityHigh": "68.7",
     "DrawCount": "100",
-    "CatalogCount": "10,277",
-    "CatalogLatest": "2026-12-20",
+    "CatalogCount": "10,281",
+    "CatalogLatest": "2026-12-21",
     "MeanMagnitude": "3.22",
     "LargeFive": "393",
     "LargeSeven": "6",
