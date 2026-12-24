@@ -1,5 +1,5 @@
 {
-  "catalog_sha256": "5f56c5560c7ad163c057544318d02896462790eb0abd034b5688696de6c94763",
+  "catalog_sha256": "92c7073e638cc0f5a9c6020195525e4ea605e0890de67fdbb86639c1a62b11c3",
   "provenance": {
     "inventory_sha256": "c81ce56376f85e89776cdb486bbc2070e03a7003056cd3fcf94b1b6dfa4c9890",
     "rupture_sha256": "6e256168653aa263821e227d40e70ef00df73a8a26767c2e7f9c485d7ada6dcb",
@@ -32,7 +32,7 @@
     "SensitivityLow": "19.3",
     "SensitivityHigh": "68.7",
     "DrawCount": "100",
-    "CatalogCount": "10,284",
+    "CatalogCount": "10,288",
     "CatalogLatest": "2026-12-22",
     "MeanMagnitude": "3.21",
     "LargeFive": "393",
@@ -54,7 +54,7 @@
     "HazardMax": "0.472",
     "HazardMean": "0.189",
     "HazardAboveOne": "197",
-    "HazardAboveTwo": "110",
+    "HazardAboveTwo": "109",
     "BuildingCount": "34,224",
     "BuildingSevere": "3,395",
     "BuildingVeryStrong": "5,864",

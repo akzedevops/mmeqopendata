@@ -4,7 +4,7 @@
 [![Daily Fetch](https://github.com/akzedevops/mmeqopendata/actions/workflows/daily_data_fetch.yml/badge.svg)](https://github.com/akzedevops/mmeqopendata/actions/workflows/daily_data_fetch.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Python 3.9+](https://img.shields.io/badge/Python-3.9+-green.svg)](https://python.org)
-[![Events](https://img.shields.io/badge/Earthquakes-10%2C284-orange.svg)](https://akzedevops.github.io/mmeqopendata/)
+[![Events](https://img.shields.io/badge/Earthquakes-10%2C288-orange.svg)](https://akzedevops.github.io/mmeqopendata/)
 
 A hobby project for collecting, analyzing, and visualizing historical and recent earthquake data in Myanmar. Built on the [Myanmar Earthquake API](https://mmeq.akze.net); coverage depends on the available catalog and network history.
 
@@ -175,7 +175,7 @@ The station diagnostic uses USGS event-specific rupture distances, station Vs30,
 **Generated results** — synchronized by `mmeq publish` on every report build:
 
 <!-- BEGIN PUBLICATION -->
-Catalog through **2026-12-22**: **10,284 events**, mean M 3.21; 393 M≥5 and 6 M≥7.
+Catalog through **2026-12-22**: **10,288 events**, mean M 3.21; 393 M≥5 and 6 M≥7.
 
 **Inventory screening** places **80–167 of 254 records** in High or Critical under the two missing-exposure assumptions. Of 160 entries marked Complete in the source, 71–142 meet that threshold. These are sensitivity bounds for a heuristic score. They do not measure failure probability.
 
