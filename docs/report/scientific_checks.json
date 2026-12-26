@@ -110,7 +110,7 @@
     }
   ],
   "magnitude_types": {
-    "ml": 7526,
+    "ml": 7528,
     "mb": 2386,
     "unknown": 128,
     "mw": 76,
@@ -296,15 +296,15 @@
   ],
   "declustering": {
     "raw": {
-      "n": 10290,
+      "n": 10292,
       "b_at_4_5": 1.0862881804595834
     },
     "GK_forward": {
-      "n": 5055,
+      "n": 5056,
       "b_at_4_5": 1.045268676780889
     },
     "fixed_100km_30d": {
-      "n": 3584,
+      "n": 3585,
       "b_at_4_5": 1.0389820141226138
     }
   },
@@ -314,30 +314,30 @@
   "sensitivity_pga_475_g": [
     {
       "name": "Meikhtila",
-      "baseline": 0.19418062476470974,
-      "legacy_single_crustal_gmpe": 0.12931182608184638,
-      "omit_depth_ge_70km": 0.11800610292987711,
-      "rock_760": 0.16180969180296534,
-      "sigma_minus_20pct": 0.16911884040528583,
-      "sigma_plus_20pct": 0.2294429761761799
+      "baseline": 0.19417582099481687,
+      "legacy_single_crustal_gmpe": 0.12930946254977682,
+      "omit_depth_ge_70km": 0.11800409946587559,
+      "rock_760": 0.1618049044343444,
+      "sigma_minus_20pct": 0.1691147121452725,
+      "sigma_plus_20pct": 0.22943759434464847
     },
     {
       "name": "Kun Chaung",
-      "baseline": 0.13871379952224513,
-      "legacy_single_crustal_gmpe": 0.1316093441645335,
-      "omit_depth_ge_70km": 0.1325263858506479,
-      "rock_760": 0.12391987489035257,
-      "sigma_minus_20pct": 0.1176520294088577,
-      "sigma_plus_20pct": 0.16847246027805451
+      "baseline": 0.13871160167519633,
+      "legacy_single_crustal_gmpe": 0.1316070009232433,
+      "omit_depth_ge_70km": 0.1325239832058404,
+      "rock_760": 0.1239169961305433,
+      "sigma_minus_20pct": 0.11765017442303695,
+      "sigma_plus_20pct": 0.1684686223321557
     },
     {
       "name": "Ta Nai Hka",
-      "baseline": 0.2498510370703906,
-      "legacy_single_crustal_gmpe": 0.18687067529978527,
-      "omit_depth_ge_70km": 0.18046937307699878,
-      "rock_760": 0.20482414368859211,
-      "sigma_minus_20pct": 0.21241198697288222,
-      "sigma_plus_20pct": 0.30404508819226894
+      "baseline": 0.24984499412953076,
+      "legacy_single_crustal_gmpe": 0.18686701835019442,
+      "omit_depth_ge_70km": 0.1804667285653088,
+      "rock_760": 0.20481983948570917,
+      "sigma_minus_20pct": 0.21240655443534195,
+      "sigma_plus_20pct": 0.30403874430748434
     }
   ],
   "cross_network_duplicates": {
