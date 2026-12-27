@@ -110,7 +110,7 @@
     }
   ],
   "magnitude_types": {
-    "ml": 7528,
+    "ml": 7529,
     "mb": 2386,
     "unknown": 128,
     "mw": 76,
@@ -296,7 +296,7 @@
   ],
   "declustering": {
     "raw": {
-      "n": 10292,
+      "n": 10293,
       "b_at_4_5": 1.0862881804595834
     },
     "GK_forward": {
@@ -314,30 +314,30 @@
   "sensitivity_pga_475_g": [
     {
       "name": "Meikhtila",
-      "baseline": 0.19417582099481687,
-      "legacy_single_crustal_gmpe": 0.12930946254977682,
-      "omit_depth_ge_70km": 0.11800409946587559,
-      "rock_760": 0.1618049044343444,
-      "sigma_minus_20pct": 0.1691147121452725,
-      "sigma_plus_20pct": 0.22943759434464847
+      "baseline": 0.19417101722492408,
+      "legacy_single_crustal_gmpe": 0.12930709901770743,
+      "omit_depth_ge_70km": 0.11800209600187415,
+      "rock_760": 0.1618001170657237,
+      "sigma_minus_20pct": 0.16911058388525912,
+      "sigma_plus_20pct": 0.22943221251311718
     },
     {
       "name": "Kun Chaung",
-      "baseline": 0.13871160167519633,
-      "legacy_single_crustal_gmpe": 0.1316070009232433,
-      "omit_depth_ge_70km": 0.1325239832058404,
-      "rock_760": 0.1239169961305433,
-      "sigma_minus_20pct": 0.11765017442303695,
-      "sigma_plus_20pct": 0.1684686223321557
+      "baseline": 0.1387094038281475,
+      "legacy_single_crustal_gmpe": 0.13160465768195312,
+      "omit_depth_ge_70km": 0.13252158056103294,
+      "rock_760": 0.12391411737073396,
+      "sigma_minus_20pct": 0.11764831943721614,
+      "sigma_plus_20pct": 0.16846478438625698
     },
     {
       "name": "Ta Nai Hka",
-      "baseline": 0.24984499412953076,
-      "legacy_single_crustal_gmpe": 0.18686701835019442,
-      "omit_depth_ge_70km": 0.1804667285653088,
-      "rock_760": 0.20481983948570917,
-      "sigma_minus_20pct": 0.21240655443534195,
-      "sigma_plus_20pct": 0.30403874430748434
+      "baseline": 0.249838951188671,
+      "legacy_single_crustal_gmpe": 0.186863361400604,
+      "omit_depth_ge_70km": 0.1804640840536189,
+      "rock_760": 0.2048155352828262,
+      "sigma_minus_20pct": 0.21240112189780155,
+      "sigma_plus_20pct": 0.3040324004227001
     }
   ],
   "cross_network_duplicates": {
